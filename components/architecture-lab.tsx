@@ -46,6 +46,13 @@ function HardwareGlyph({id}:{id:PartId}) {
  </svg>;
 }
 
+function TraceSet({points}:{points:Record<PartId,Point>}) {
+ return <g>
+  {(["memory","storage","io","power"] as PartId[]).map((id,i)=>{const a=points.cpu,b=points[id],mid=(a.x+b.x)/2,d="M "+a.x+" "+a.y+" C "+mid+" "+a.y+", "+mid+" "+b.y+", "+b.x+" "+b.y;return <g key={id}><path d={d} className="trace-base"/><path d={d} className="trace-flow" style={{animationDelay:(i*.23)+"s"}}/><path d={d} className="trace-packet"/><circle r="4" fill="#c4e978"><animateMotion dur="1.7s" repeatCount="indefinite" begin={(i*.23)+"s"}><mpath href={"#route-"+id+"-"+points.cpu.y}/></animateMotion></circle><path id={"route-"+id+"-"+points.cpu.y} d={d} fill="none" stroke="none"/></g>})}
+  <path className="board-spine" d={"M "+points.fabric.x+" "+points.fabric.y+" L "+points.cpu.x+" "+points.cpu.y}/>
+ </g>;
+}
+
 export function ArchitectureLab(){
  const [active,setActive]=useState<PartId>("cpu"),[view,setView]=useState<"compact"|"exploded">("compact"),[running,setRunning]=useState(false),[load,setLoad]=useState(24),[memory,setMemory]=useState(48);
  const positions=view==="compact"?compact:exploded,selected=parts.find(p=>p.id===active)!;
@@ -58,8 +65,8 @@ export function ArchitectureLab(){
   <div className={"machine-stage "+view+(running?" processing":"")}>
    <div className="stage-grid" aria-hidden="true"/>
    <svg className="machine-traces" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
-    {(["memory","storage","io","power"] as PartId[]).map((id,i)=>{const a=positions.cpu,b=positions[id],mid=(a.x+b.x)/2;const d="M "+a.x+" "+a.y+" C "+mid+" "+a.y+", "+mid+" "+b.y+", "+b.x+" "+b.y;return <g key={id} className="trace"><path d={d} className="trace-base"/><path d={d} className="trace-flow" style={{animationDelay:(i*.23)+"s"}}/><path d={d} className="trace-packet"><animate attributeName="stroke-dashoffset" from="120" to="-120" dur="1.8s" repeatCount="indefinite" begin={(i*.23)+"s"}/></path><circle r="4" fill="#c4e978"><animateMotion dur="1.7s" repeatCount="indefinite" begin={(i*.23)+"s"}><mpath href={"#route-"+id}/></animateMotion></circle><path id={"route-"+id} d={d} fill="none" stroke="none"/></g>})}
-    <path className="board-spine" d={"M "+positions.fabric.x+" "+positions.fabric.y+" L "+positions.cpu.x+" "+positions.cpu.y}/>
+    <g className={view==="compact"?"trace-layout trace-visible":"trace-layout"}><TraceSet points={compact}/></g>
+    <g className={view==="exploded"?"trace-layout trace-visible":"trace-layout"}><TraceSet points={exploded}/></g>
    </svg>
    {parts.map((part,index)=>{const point=positions[part.id];return <button key={part.id} className={"hardware-node node-"+part.id+(active===part.id?" is-active":"")} style={{"--node-x":(point.x/10)+"%","--node-y":(point.y/6.2)+"%","--node-delay":(index*45)+"ms"} as React.CSSProperties} onClick={()=>setActive(part.id)} aria-pressed={active===part.id}>
     <span className="hardware-body"><HardwareGlyph id={part.id}/><span className="node-light"/></span><span className="node-name">{part.short}</span><span className="node-role">{part.role}</span>
