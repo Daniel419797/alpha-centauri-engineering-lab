@@ -367,6 +367,15 @@ export function CommandConsole() {
       if (event.shiftKey) return;
       const typed = value.trim().toLowerCase();
       if (!typed) return;
+      // Repeated Tab presses cycle through the alternatives already offered.
+      if (completions && completions.length > 1) {
+        const offeredIndex = completions.indexOf(typed);
+        if (offeredIndex !== -1) {
+          event.preventDefault();
+          setValue(completions[(offeredIndex + 1) % completions.length]);
+          return;
+        }
+      }
       const matches = COMMANDS.filter((command) => command.startsWith(typed));
       if (matches.length === 0) return;
       event.preventDefault();
@@ -375,9 +384,7 @@ export function CommandConsole() {
         setCompletions(null);
         return;
       }
-      const currentIndex = matches.indexOf(typed);
-      const next = matches[(currentIndex + 1) % matches.length];
-      setValue(next);
+      setValue(matches[0]);
       setCompletions(matches);
       return;
     }

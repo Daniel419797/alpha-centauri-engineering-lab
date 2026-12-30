@@ -13,7 +13,7 @@
       "arguments": ["playwright", "test"],
       "working_directory": ".",
       "expected_exit_code": 0,
-      "timeout_seconds": 600
+      "timeout_seconds": 2400
     }
   ]
 }

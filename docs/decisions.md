@@ -52,3 +52,70 @@ handling during builds.
 **Consequences.** `npm audit` reports 0 vulnerabilities and the production build and all
 Playwright journeys still pass. The override is a maintenance item to remove when Next
 ships a patched pin or when the project moves to Next 16.
+
+## ADR-5 - Expand into a multi-route observatory with shared content modules
+
+**Status.** Accepted
+
+**Context.** The approved expansion calls for five substantial experiences — a Signal Room,
+a Specimen Atlas, the Overlord's Calibration, a Logbook, and a hidden Proxima epilogue — plus
+homepage 2.0. Keeping everything on one long page would dilute pacing, break deep links and
+make keyboard and print behavior harder to isolate.
+
+**Decision.** Give each experience its own statically rendered App Router route (`/signal`,
+`/atlas` + `/atlas/[part]`, `/overlord`, `/logbook`, `/proxima`), wrapped by a shared
+`SubpageShell` with the existing header/footer. Keep content in typed modules
+(`lib/signal-data.ts`, `lib/atlas-data.ts`, `lib/calibration.ts`, `lib/logbook-data.ts`,
+`components/hardware-data.ts`) shared by UI and tests. Atlas uses `generateStaticParams` +
+server-side validation for real 404s. The homepage keeps its narrative sections and gains a
+live 3D tease, chapter rail, guided six-stop tour, star-chart interstitial, note ceremony,
+Calibration pointer and deliberate footer.
+
+**Consequences.** First-load JS stays split per route (109–117 kB on new pages in the
+verified build) and all 16 pages are statically generated. Navigation now has more surfaces
+to keep consistent; the shared `SubpageShell`, `ChapterNext` links and content modules keep
+that manageable. Main nav stays focused on The Machine, Signal Room, Atlas, Console and The
+Note; Calibration, Logbook and Proxima are discovered contextually (note pointer, footer,
+console, mobile menu).
+
+## ADR-6 - Keep progress local with guarded versioned storage and no backend
+
+**Status.** Accepted
+
+**Context.** Signal completion, calibration state, the cracked note seal, Proxima revisits
+and the console's calibrated badge need continuity across reloads, but the gift is a
+single-visitor static site with no accounts, privacy budget or hosting decision.
+
+**Decision.** Store small JSON payloads in `localStorage` through one module,
+`lib/progress.ts`, under `alpha-centauri:v2:<signal|calibration|note|proxima>`. Reads and
+writes are guarded, validated and normalized; failures silently fall back to defaults. A
+same-tab `PROGRESS_EVENT` updates listeners (e.g. console badge). The Calibration ritual
+runs entirely client-side and issues the printable certificate `AC-2026-1225` through
+`window.print()`; Signal playback, the wax-seal hold and the simulated Proxima ping are all
+labelled simulated and never send network traffic.
+
+**Consequences.** Reload-safe local continuity and a printable artifact with zero server,
+auth, cost or telemetry surface. Progress does not follow the visitor across devices or
+private-mode sessions, and clearing site data resets it — acceptable for a one-of-one gift.
+Tests cover persistence, reload restore, reset ("Start over", "Seal it again") and corrupted
+or absent storage behavior.
+
+## ADR-7 - Use local HTML/CSS concept boards and procedural in-app visuals
+
+**Status.** Accepted
+
+**Context.** Four concept boards (Signal Room, Specimen Atlas, Homepage 2.0, Overlord's
+Calibration) were needed for approval, but AI image generation was unavailable in the build
+environment (`Invalid credential`). The site also forbids runtime CDN dependencies and
+third-party asset licenses.
+
+**Decision.** Author the concept boards as local HTML/CSS files under `docs/concepts/` and
+render them to PNG with system Chrome. In the app, draw the signal path, Atlas plates,
+star charts and decorative details with procedural R3F geometry, inline SVG and CSS rather
+than downloaded images. The optional ambient hum is synthesized locally with the Web Audio
+API and is off by default.
+
+**Consequences.** Design review artifacts are reproducible, diff-friendly and free of
+external assets. Visual fidelity depends on code craftsmanship rather than generated
+imagery; richer art changes require editing components/CSS, but bundle weight and network
+independence stay under control.

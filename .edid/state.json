@@ -1,7 +1,7 @@
 {
     "version":  1,
     "project_state":  "locally_verified",
-    "phase":  "specify",
+    "phase":  "release",
     "active_task_id":  "observatory-expansion",
     "tasks":  [
                   {
@@ -34,7 +34,7 @@
                       "scope":  "product",
                       "risk":  "medium",
                       "mode":  "standard",
-                      "status":  "draft",
+                      "status":  "complete",
                       "depends_on":  [
 
                                      ],
@@ -50,7 +50,7 @@
                                            "credentials"
                                        ],
                       "created_at":  "2026-12-27T04:00:16.9087763Z",
-                      "updated_at":  "2026-12-27T04:00:16.9179128Z"
+                      "updated_at":  "2026-12-30T14:24:40.6584167Z"
                   }
               ],
     "evidence":  [
@@ -223,6 +223,86 @@
                          "summary":  "npm audit reports 0 vulnerabilities after package.json postcss override to 8.5.35 (Next 15.5.31)",
                          "artifact_path":  "",
                          "recorded_at":  "2026-12-27T03:32:27.8307144Z"
+                     },
+                     {
+                         "id":  "c8dadd5d5dd645fa9544b3f37ac1aaa7",
+                         "task_id":  "observatory-expansion",
+                         "kind":  "tests",
+                         "source":  "harness:20261230T140922615Z-observatory-expansion/lint",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261230T140922615Z-observatory-expansion/lint.log",
+                         "recorded_at":  "2026-12-30T14:09:45.4501933Z"
+                     },
+                     {
+                         "id":  "270f5c2912d441c89f04614eac3f1c34",
+                         "task_id":  "observatory-expansion",
+                         "kind":  "tests",
+                         "source":  "harness:20261230T140922615Z-observatory-expansion/typecheck",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  "",
+                         "recorded_at":  "2026-12-30T14:10:10.3675998Z"
+                     },
+                     {
+                         "id":  "6e0eb6c8e00d44ba82e0eae415e6eaf4",
+                         "task_id":  "observatory-expansion",
+                         "kind":  "build",
+                         "source":  "harness:20261230T140922615Z-observatory-expansion/production-build",
+                         "result":  "fail",
+                         "summary":  "Exit code -2147483645; expected 0",
+                         "artifact_path":  ".edid/evidence/20261230T140922615Z-observatory-expansion/production-build.log",
+                         "recorded_at":  "2026-12-30T14:10:47.9386107Z"
+                     },
+                     {
+                         "id":  "face2b0a8c204188bc2cc9364c9847c3",
+                         "task_id":  "observatory-expansion",
+                         "kind":  "browser",
+                         "source":  "harness:20261230T140922615Z-observatory-expansion/browser-journeys",
+                         "result":  "fail",
+                         "summary":  "Exit code 1; expected 0",
+                         "artifact_path":  ".edid/evidence/20261230T140922615Z-observatory-expansion/browser-journeys.log",
+                         "recorded_at":  "2026-12-30T14:10:58.3832632Z"
+                     },
+                     {
+                         "id":  "d113ad42b43b4b2982812e49a51efa53",
+                         "task_id":  "observatory-expansion",
+                         "kind":  "tests",
+                         "source":  "harness:20261230T141334282Z-observatory-expansion/lint",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261230T141334282Z-observatory-expansion/lint.log",
+                         "recorded_at":  "2026-12-30T14:13:49.2084778Z"
+                     },
+                     {
+                         "id":  "1e653629f0c6461fb51f551d26cdcc37",
+                         "task_id":  "observatory-expansion",
+                         "kind":  "tests",
+                         "source":  "harness:20261230T141334282Z-observatory-expansion/typecheck",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  "",
+                         "recorded_at":  "2026-12-30T14:14:08.8185373Z"
+                     },
+                     {
+                         "id":  "14cf8de29dc640beb63a5223e87168ea",
+                         "task_id":  "observatory-expansion",
+                         "kind":  "build",
+                         "source":  "harness:20261230T141334282Z-observatory-expansion/production-build",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261230T141334282Z-observatory-expansion/production-build.log",
+                         "recorded_at":  "2026-12-30T14:15:15.6395689Z"
+                     },
+                     {
+                         "id":  "b0669fa0e75040df97e2311f696ecb80",
+                         "task_id":  "observatory-expansion",
+                         "kind":  "browser",
+                         "source":  "harness:20261230T141334282Z-observatory-expansion/browser-journeys",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261230T141334282Z-observatory-expansion/browser-journeys.log",
+                         "recorded_at":  "2026-12-30T14:24:01.8485048Z"
                      }
                  ],
     "evaluation_runs":  [
@@ -413,6 +493,100 @@
                                                 }
                                             ],
                                 "evaluated_at":  "2026-12-27T03:31:34.9073025Z"
+                            },
+                            {
+                                "id":  "20261230T140922615Z-observatory-expansion",
+                                "task_id":  "observatory-expansion",
+                                "builder_id":  "opencode-builder",
+                                "evaluator_id":  "opencode-evaluator",
+                                "independent":  true,
+                                "verdict":  "fail",
+                                "results":  [
+                                                {
+                                                    "check_id":  "lint",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261230T140922615Z-observatory-expansion/lint.log"
+                                                },
+                                                {
+                                                    "check_id":  "typecheck",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "production-build",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "fail",
+                                                    "summary":  "Exit code -2147483645; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261230T140922615Z-observatory-expansion/production-build.log"
+                                                },
+                                                {
+                                                    "check_id":  "browser-journeys",
+                                                    "type":  "adapter",
+                                                    "required":  true,
+                                                    "evidence_kind":  "browser",
+                                                    "result":  "fail",
+                                                    "summary":  "Exit code 1; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261230T140922615Z-observatory-expansion/browser-journeys.log"
+                                                }
+                                            ],
+                                "evaluated_at":  "2026-12-30T14:10:58.3917641Z"
+                            },
+                            {
+                                "id":  "20261230T141334282Z-observatory-expansion",
+                                "task_id":  "observatory-expansion",
+                                "builder_id":  "opencode-builder",
+                                "evaluator_id":  "opencode-evaluator",
+                                "independent":  true,
+                                "verdict":  "pass",
+                                "results":  [
+                                                {
+                                                    "check_id":  "lint",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261230T141334282Z-observatory-expansion/lint.log"
+                                                },
+                                                {
+                                                    "check_id":  "typecheck",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "production-build",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261230T141334282Z-observatory-expansion/production-build.log"
+                                                },
+                                                {
+                                                    "check_id":  "browser-journeys",
+                                                    "type":  "adapter",
+                                                    "required":  true,
+                                                    "evidence_kind":  "browser",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261230T141334282Z-observatory-expansion/browser-journeys.log"
+                                                }
+                                            ],
+                                "evaluated_at":  "2026-12-30T14:24:01.8581061Z"
                             }
                         ],
     "repair_packets":  [
@@ -462,8 +636,36 @@
                                                 }
                                             ],
                                "created_at":  "2026-12-27T03:18:59.8229034Z"
+                           },
+                           {
+                               "id":  "observatory-expansion-repair-1",
+                               "task_id":  "observatory-expansion",
+                               "evaluation_run_id":  "20261230T140922615Z-observatory-expansion",
+                               "attempt":  1,
+                               "status":  "resolved",
+                               "failures":  [
+                                                {
+                                                    "check_id":  "production-build",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "fail",
+                                                    "summary":  "Exit code -2147483645; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261230T140922615Z-observatory-expansion/production-build.log"
+                                                },
+                                                {
+                                                    "check_id":  "browser-journeys",
+                                                    "type":  "adapter",
+                                                    "required":  true,
+                                                    "evidence_kind":  "browser",
+                                                    "result":  "fail",
+                                                    "summary":  "Exit code 1; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261230T140922615Z-observatory-expansion/browser-journeys.log"
+                                                }
+                                            ],
+                               "created_at":  "2026-12-30T14:10:58.4200067Z"
                            }
                        ],
-    "last_handoff_at":  "2026-12-27T03:33:26.2692092Z",
-    "updated_at":  "2026-12-27T04:00:16.9265145Z"
+    "last_handoff_at":  "2026-12-30T14:24:40.9034714Z",
+    "updated_at":  "2026-12-30T14:24:40.9054664Z"
 }

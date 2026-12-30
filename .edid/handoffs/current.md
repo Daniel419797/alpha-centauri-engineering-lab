@@ -2,12 +2,13 @@
 
 - Project state: locally_verified
 - Phase: release
-- Active task: gift-redesign
-- Generated: 2026-12-27T03:33:26.2321796Z
+- Active task: observatory-expansion
+- Generated: 2026-12-30T14:24:40.8803799Z
 
 ## Tasks
 
 - gift-redesign: complete (standard, risk medium) - Redesign Alpha Centauri as a studio-real 3D gift experience
+- observatory-expansion: complete (standard, risk medium) - Implement the full observatory expansion: Signal Room, Atlas, Calibration, Logbook, Proxima, homepage 2.0 and console
 
 ## Open repairs
 

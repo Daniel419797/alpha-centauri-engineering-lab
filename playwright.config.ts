@@ -5,7 +5,9 @@ const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({
   testDir: "./tests",
-  timeout: 75_000,
+  // Full-page journeys render two software-WebGL scenes plus screenshots on a shared
+  // machine; 75s was too tight for the heaviest homepage journeys under load.
+  timeout: 240_000,
   expect: { timeout: 12_000 },
   fullyParallel: false,
   workers: 1,

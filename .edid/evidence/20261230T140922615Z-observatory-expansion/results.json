@@ -1,0 +1,47 @@
+{
+    "id":  "20261230T140922615Z-observatory-expansion",
+    "task_id":  "observatory-expansion",
+    "builder_id":  "opencode-builder",
+    "evaluator_id":  "opencode-evaluator",
+    "independent":  true,
+    "verdict":  "fail",
+    "results":  [
+                    {
+                        "check_id":  "lint",
+                        "type":  "command",
+                        "required":  true,
+                        "evidence_kind":  "tests",
+                        "result":  "pass",
+                        "summary":  "Exit code 0; expected 0",
+                        "artifact_path":  ".edid/evidence/20261230T140922615Z-observatory-expansion/lint.log"
+                    },
+                    {
+                        "check_id":  "typecheck",
+                        "type":  "command",
+                        "required":  true,
+                        "evidence_kind":  "tests",
+                        "result":  "pass",
+                        "summary":  "Exit code 0; expected 0",
+                        "artifact_path":  null
+                    },
+                    {
+                        "check_id":  "production-build",
+                        "type":  "command",
+                        "required":  true,
+                        "evidence_kind":  "build",
+                        "result":  "fail",
+                        "summary":  "Exit code -2147483645; expected 0",
+                        "artifact_path":  ".edid/evidence/20261230T140922615Z-observatory-expansion/production-build.log"
+                    },
+                    {
+                        "check_id":  "browser-journeys",
+                        "type":  "adapter",
+                        "required":  true,
+                        "evidence_kind":  "browser",
+                        "result":  "fail",
+                        "summary":  "Exit code 1; expected 0",
+                        "artifact_path":  ".edid/evidence/20261230T140922615Z-observatory-expansion/browser-journeys.log"
+                    }
+                ],
+    "evaluated_at":  "2026-12-30T14:10:58.3917641Z"
+}

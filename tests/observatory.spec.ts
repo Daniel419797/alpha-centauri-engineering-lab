@@ -101,7 +101,7 @@ test("signal room plays, scrubs, completes and remembers its place", async ({ pa
   await expect(page.locator(".signal-time")).toContainText("00:14");
   await expect(page.locator(".signal-range")).toHaveAttribute(
     "aria-valuetext",
-    /chapter 4, Persist/,
+    /chapter 04, Persist/,
   );
 
   // Play advances the simulated clock; pause stops it.
@@ -265,7 +265,9 @@ test("specimen atlas deep-links, turns with arrow keys, prints and handles unkno
     "/atlas",
   );
 
-  expect(errors).toEqual([]);
+  // Navigating to a missing plate logs the expected 404 resource entry; nothing else may fail.
+  expect(errors).toHaveLength(1);
+  expect(errors[0]).toContain("404 (Not Found)");
   expect(externalRequests).toEqual([]);
 });
 
@@ -436,7 +438,8 @@ test("logbook, hidden Proxima and footer links connect the observatory", async (
   await expect(page.locator(".proxima-note blockquote")).toContainText("keep looking up.");
   await expect(page.locator(".proxima-return")).toHaveCount(0);
 
-  const ping = page.getByRole("button", { name: "Send a simulated ping" });
+  const ping = page.locator(".proxima-ping");
+  await expect(ping).toHaveAccessibleName("Send a simulated ping");
   await ping.click();
   await expect(ping).toBeDisabled();
   await expect(ping).toContainText("A simulated ping drifts outward…");
@@ -503,9 +506,32 @@ test("hero hands off to the workbench and the guided tour walks all six stops", 
   await shot(page, "obs-09-home-hero");
 
   // Explore the machine: cinematic handoff, hash updated, stage wakes.
+  // Both handoff classes are intentionally brief, so observe them instead of racing them.
+  await page.evaluate(() => {
+    const host = window as unknown as { __handoffSaw?: { hero: boolean; stage: boolean } };
+    const saw = { hero: false, stage: false };
+    host.__handoffSaw = saw;
+    const watch = (selector: string, className: string, key: "hero" | "stage") => {
+      const element = document.querySelector(selector);
+      if (!element) return;
+      if (element.classList.contains(className)) saw[key] = true;
+      new MutationObserver(() => {
+        if (element.classList.contains(className)) saw[key] = true;
+      }).observe(element, { attributes: true, attributeFilter: ["class"] });
+    };
+    watch(".hero", "is-handoff", "hero");
+    watch(".workbench-stage", "is-receiving", "stage");
+  });
   await page.getByRole("link", { name: /Explore the machine/i }).click();
-  await expect(page.locator(".hero")).toHaveClass(/is-handoff/);
-  await expect(page.locator(".workbench-stage")).toHaveClass(/is-receiving/);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as unknown as { __handoffSaw?: { hero: boolean; stage: boolean } })
+            .__handoffSaw,
+      ),
+    )
+    .toEqual({ hero: true, stage: true });
   await expect(page).toHaveURL(/#machine$/);
   await expect
     .poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 })
@@ -623,9 +649,14 @@ test("console supports new commands, rich cards, tab completion, history and the
   await expect(input).toHaveValue("hardware.inspect");
   await input.fill("s");
   await input.press("Tab");
-  await expect(input).toHaveValue("schema.status");
+  await expect(input).toHaveValue("system.scan");
+  await expect(page.locator(".terminal-completions")).toContainText("system.scan");
   await expect(page.locator(".terminal-completions")).toContainText("schema.status");
   await expect(page.locator(".terminal-completions")).toContainText("signal");
+  await input.press("Tab");
+  await expect(input).toHaveValue("schema.status");
+  await input.press("Tab");
+  await expect(input).toHaveValue("signal");
   await input.press("Escape");
   await expect(page.locator(".terminal-completions")).toHaveCount(0);
   await input.fill("");

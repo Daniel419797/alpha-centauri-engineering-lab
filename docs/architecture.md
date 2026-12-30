@@ -130,3 +130,84 @@ Candidate C (hand-written WebGL without R3F) was rejected: more code, worse main
 - Architecture verification plan: `npm run lint`, `npx tsc --noEmit`, `npm run build`,
   Playwright journeys (desktop, mobile, no-WebGL fallback, reduced motion, console, note),
   visual screenshot review at 1440px and 390px.
+
+## Observatory expansion (task `observatory-expansion`)
+
+### Routes and ownership
+
+| Route / surface | Render mode | Owner |
+|---|---|---|
+| `/` | static server page + client islands | `app/page.tsx` composes `Hero`, `MachineSection`, `SignalInterstitial`, `ConsoleSection`, `NoteSection`, `CalibrationPointer`, `ChapterRail`, `SiteFooter` |
+| `/signal` | static route | `app/signal/page.tsx` → `SignalRoom` → dynamic `SignalScene` (client-only R3F) |
+| `/atlas`, `/atlas/[part]` | static + `generateStaticParams` (6 plates) | `app/atlas/[part]/page.tsx` server shell blocks invalid parts with `notFound()`; `AtlasView` handles navigation; `AtlasArt` draws procedural SVG |
+| `/overlord` | static route | `app/overlord/page.tsx` → `CalibrationView` |
+| `/logbook` | static route (server) | `app/logbook/page.tsx` → `LogbookView` from `lib/logbook-data.ts` |
+| `/proxima` | static route | `app/proxima/page.tsx` → `ProximaView` |
+| unknown paths | custom 404 | `app/not-found.tsx` inside `SubpageShell` |
+
+All subpages use `SubpageShell` (shared `SiteHeader`, `SiteFooter`, `<main id="main-content">`).
+Navigation links are ordinary `next/link` anchors plus homepage hashes. The main nav exposes
+The Machine, Signal Room, Specimen Atlas, Console and The Note; Calibration is discovered via
+the note's post-note pointer, the console `overlord` command, and footer/mobile-menu links;
+Logbook lives in the footer and mobile menu; Proxima is only linked from the footer star map
+and the console.
+
+### Shared contracts and state
+
+- **Typed content:** `lib/signal-data.ts` (5 chapters, 22 s duration, beacons/captions),
+  `lib/atlas-data.ts` (6 plates + derived order), `lib/calibration.ts` (instrument ranges,
+  targets and certificate copy incl. `CERTIFICATE_ID = "AC-2026-1225"`),
+  `lib/logbook-data.ts` (entries + artifacts), `components/hardware-data.ts` (shared six
+  components + tour copy). Page UI and tests read these modules instead of duplicating copy.
+- **Progress persistence:** `lib/progress.ts` is the single storage boundary. Keys are
+  namespaced `alpha-centauri:v2:<signal|calibration|note|proxima>`; reads/writes are wrapped
+  in try/catch and validated/sanitised, so private-mode or cleared/corrupt storage degrades
+  to defaults. A same-tab `PROGRESS_EVENT` lets the console badge refresh immediately when
+  calibration completes or resets. No data crosses the network.
+- **Events:** `lib/gift-events.ts` keeps the cross-island pub/sub (`OPEN_NOTE_EVENT`,
+  `HANDOFF_EVENT`/`requestHandoff`/`subscribeToHandoff`) so hero, console, note and workbench
+  collaborate without prop drilling.
+- **3D scenes:** `HeroTeaseScene` (homepage hero), existing `MachineScene` (workbench), and
+  `SignalScene` (`CHAPTER_BEACONS`, `SignalBeacon`, `SignalCamera`) are all client-only
+  dynamic imports. Each has a DOM fallback: `[data-testid='machine-fallback']` and
+  `[data-testid='signal-fallback']` respectively.
+- **Reduced motion:** CSS disables decorative animation; Signal Room replaces continuous
+  playback with chapter-by-chapter stepping; the Calibration seal completes on a single
+  press instead of a timed hold; note/Proxima/certificate animations resolve immediately.
+- **Print:** `@media print` isolates the Atlas plate (`.atlas-main`) and the Calibration
+  certificate, hiding header/footer/chrome; each print button calls `window.print()` only.
+
+### Calibration state machine
+
+1. `clock` aligns when the slider enters 72 ± 2 MHz and then locks.
+2. `fabric` balances when the slider enters 50 ± 3 and then locks.
+3. Only when both are aligned does the wax seal arm; a press held for ~700 ms seals it
+   (`pointerdown`/keyboard hold with progress), releasing early shows "Nearly — keep holding
+   until the wax gives way." and leaves the seal unsealed.
+4. Completing the seal writes `{ clock, fabric, schema, completed, completedAt, certificateId }`
+   to `alpha-centauri:v2:calibration`, renders the certificate and exposes Print / Start over.
+5. Start over clears that key and returns to the locked preview with default sliders.
+
+### Security, reliability and tradeoffs
+
+- **Security/privacy:** static rendering only; no API routes, secrets, cookies, analytics or
+  external requests. React escapes all copy and console lines. External GitHub link keeps
+  `rel="noreferrer"`. Ambient audio uses local Web Audio oscillators/noise only after user
+  action and releases its `AudioContext` on disable/unmount.
+- **Correctness:** Atlas static params plus server-side `isAtlasId` guard produce real 404s
+  for invalid parts; calibration thresholds live in one module used by UI and tests; signal
+  timeline clamping keeps chapter/time/caption coherent.
+- **Reliability/failure:** missing WebGL falls back to DOM schematics on workbench and Signal
+  Room; storage failures are swallowed; unknown routes render the 404 page with escape links.
+- **Performance:** individual static routes; three.js remains in dynamic chunks; image-free
+  visuals are SVG/canvas/CSS; no font CDN.
+- **Alternatives considered:** single long page for every experience (rejected: dilutes
+  pacing and deep links); client-side global store/backend for progress (rejected: unnecessary
+  for one visitor, adds privacy/ops surface); CSS 3D/canvas-only Signal Room (rejected:
+  inconsistent with established R3F language). Local storage + static pages won on
+  simplicity, reversibility and zero cost.
+- **Reassessment triggers:** if a deployment target requires SSR-only hosting or progress
+  sync across devices, introduce a server/auth layer behind the existing `lib/progress.ts`
+  boundary; if 3D chunk weight/FPS regresses on physical devices, simplify `SignalScene`
+  first. AI image generation was unavailable in this environment, so approved concept boards
+  are local HTML/CSS; visuals in-app are procedural code, keeping the no-external-assets rule.
