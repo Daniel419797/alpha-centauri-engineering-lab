@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "task_id": "observatory-expansion",
+  "title": "Implement the full observatory expansion: Signal Room, Atlas, Calibration, Logbook, Proxima, homepage 2.0 and console",
+  "contract_revision": "1",
+  "requirements": ["FR-1", "FR-2", "FR-3", "FR-4", "FR-5", "FR-6", "FR-7", "FR-8", "NFR-1", "NFR-2", "NFR-3"],
+  "checks": [
+    {
+      "id": "lint",
+      "type": "command",
+      "required": true,
+      "evidence_kind": "tests",
+      "requirement_ids": ["NFR-3"],
+      "executable": "npm.cmd",
+      "arguments": ["run", "lint"],
+      "working_directory": ".",
+      "expected_exit_code": 0
+    },
+    {
+      "id": "typecheck",
+      "type": "command",
+      "required": true,
+      "evidence_kind": "tests",
+      "requirement_ids": ["NFR-1", "NFR-3"],
+      "executable": "npx.cmd",
+      "arguments": ["tsc", "--noEmit"],
+      "working_directory": ".",
+      "expected_exit_code": 0
+    },
+    {
+      "id": "production-build",
+      "type": "command",
+      "required": true,
+      "evidence_kind": "build",
+      "requirement_ids": ["NFR-1", "NFR-3"],
+      "executable": "npm.cmd",
+      "arguments": ["run", "build"],
+      "working_directory": ".",
+      "expected_exit_code": 0
+    },
+    {
+      "id": "browser-journeys",
+      "type": "adapter",
+      "adapter": "browser",
+      "required": true,
+      "evidence_kind": "browser",
+      "requirement_ids": ["FR-1", "FR-2", "FR-3", "FR-4", "FR-5", "FR-6", "FR-7", "FR-8", "NFR-2"]
+    }
+  ],
+  "quality_gates": {
+    "security": "required",
+    "correctness": "required",
+    "reliability": "required",
+    "performance": "required",
+    "accessibility": "required",
+    "operability": "not_applicable"
+  }
+}

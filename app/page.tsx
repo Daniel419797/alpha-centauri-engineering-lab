@@ -1,16 +1,85 @@
-"use client";
-import { ArchitectureLab } from "@/components/architecture-lab";
+import { CalibrationPointer } from "@/components/calibration-pointer";
+import { ChapterNext } from "@/components/chapter-next";
+import { ChapterRail } from "@/components/chapter-rail";
 import { CommandConsole } from "@/components/command-console";
-import { useState } from "react";
-export default function Home(){
- const [noteOpen,setNoteOpen]=useState(false);
- return <main>
-  <header className="site-header"><a className="wordmark" href="#" aria-label="Alpha Centauri home"><span>α</span> ALPHA CENTAURI</a><nav aria-label="Main navigation"><a href="#systems">Systems</a><a href="#console">Console</a><a href="#note">A note</a></nav><a className="github-link" href="https://github.com/agadiajeffrey12" target="_blank" rel="noreferrer">GitHub <span>↗</span></a></header>
-  <section className="hero"><div className="hero-copy"><p className="eyebrow">JEFFREY AGADIA · SOFTWARE ENGINEER</p><h1>Alpha<br/><span>Centauri.</span></h1><div className="identity-line"><span className="status-mark"/> SCHEMA OVERLORD</div></div><div className="chip-art" aria-hidden="true"><div className="chip-outer"><div className="chip-inner"><span>α</span><small>AC / 01</small></div></div></div><div className="hero-foot"><span>JEFFREY AGADIA</span><span>ENGINEERING, WITH INTENT.</span></div></section>
-  <section className="systems-section" id="systems"><div className="section-heading"><h2>Inside the machine</h2><p>Explore the architecture.</p></div><ArchitectureLab/></section>
-  <section className="console-section" id="console"><div className="section-heading"><h2>Command line</h2><p>Try a command.</p></div><CommandConsole/></section>
-  <section className="note-section" id="note"><div><p className="eyebrow">FROM DANIEL TO JEFFREY</p><h2>A small thing<br/>made with care.</h2></div><button className="note-trigger" onClick={()=>setNoteOpen(true)}>Open note <span>↗</span></button></section>
-  <footer className="site-footer"><a className="wordmark" href="#"><span>α</span> ALPHA CENTAURI</a><span>Made by Daniel · Christmas 2026</span></footer>
-  {noteOpen&&<div className="note-backdrop" role="presentation" onClick={()=>setNoteOpen(false)}><article className="note-modal" role="dialog" aria-modal="true" aria-labelledby="note-title" onClick={e=>e.stopPropagation()}><button className="note-close" onClick={()=>setNoteOpen(false)} aria-label="Close note">×</button><p className="eyebrow">CHRISTMAS · 25 DECEMBER 2026</p><h2 id="note-title">Jeffrey,</h2><p>Merry Christmas, bro.</p><p>I wanted to make you something different. A little corner of the internet shaped around the things you enjoy: engineering, systems, and understanding how things work beneath the surface.</p><p>Keep questioning things. Keep building. Keep pushing beyond what is ordinary. I hope the coming year brings you bigger problems to solve, better ideas to explore, and the opportunity to bring them to life.</p><p className="note-sign">Daniel</p></article></div>}
- </main>;
+import { Hero } from "@/components/hero";
+import { MachineSection } from "@/components/machine-section";
+import { NoteSection } from "@/components/note-section";
+import { Reveal } from "@/components/reveal";
+import { SignalInterstitial } from "@/components/signal-interstitial";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+
+export default function Home() {
+  return (
+    <>
+      <a className="skip-link" href="#machine">
+        Skip to the machine
+      </a>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <MachineSection />
+        <SignalInterstitial />
+        <section
+          className="console-section"
+          id="console"
+          data-chapter="console"
+          aria-labelledby="console-title"
+        >
+          <div className="console-inner">
+            <div className="console-grid">
+              <Reveal className="console-intro">
+                <p className="eyebrow">
+                  <span className="eyebrow-index">02</span> THE CONSOLE
+                </p>
+                <h2 id="console-title">
+                  Ask the <em>machine.</em>
+                </h2>
+                <p className="console-lede">
+                  A small, real terminal that lives in this page. Type a command, press
+                  Enter, and see what the observatory has to say. Not sure where to start?
+                  Try one of these — Tab completes, ↑ recalls history.
+                </p>
+                <ul className="console-tips">
+                  <li>
+                    <code>system.scan</code>
+                    <span>Overview of the concept machine</span>
+                  </li>
+                  <li>
+                    <code>hardware.inspect</code>
+                    <span>Rich specimen cards for all six parts</span>
+                  </li>
+                  <li>
+                    <code>overlord</code>
+                    <span>Check — or begin — the Overlord&apos;s Calibration</span>
+                  </li>
+                  <li>
+                    <code>signal</code>
+                    <span>Open the Signal Room, chapter by chapter</span>
+                  </li>
+                </ul>
+                <p className="console-fine">
+                  This console runs locally in your browser. Nothing is sent anywhere.
+                </p>
+              </Reveal>
+              <Reveal delay={110}>
+                <CommandConsole />
+              </Reveal>
+            </div>
+            <ChapterNext
+              index="05"
+              title="A note from Daniel"
+              href="#note"
+              blurb="Sealed, stamped, and waiting — one wax seal away."
+            />
+          </div>
+        </section>
+        <NoteSection />
+        <CalibrationPointer />
+      </main>
+      <ChapterRail />
+      <SiteFooter />
+    </>
+  );
 }

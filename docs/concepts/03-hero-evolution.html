@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Concept — Homepage 2.0</title>
+    <link rel="stylesheet" href="concept.css" />
+    <style>
+      .rail-side-label {
+        position: absolute;
+        left: 7px;
+        bottom: 126px;
+        z-index: 25;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-family: var(--mono);
+        font-size: 7.5px;
+        letter-spacing: 0.24em;
+        color: rgba(241, 236, 225, 0.32);
+        white-space: nowrap;
+      }
+      .hero-board-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 8;
+        background:
+          linear-gradient(90deg, #090b0a 0%, rgba(9, 11, 10, 0.55) 30%, transparent 56%),
+          linear-gradient(180deg, transparent 73%, rgba(9, 11, 10, 0.82) 91%, #090b0a 100%);
+        pointer-events: none;
+      }
+      .hero-scrollnote {
+        padding: 7px 8px 7px 15px;
+        border-radius: 999px;
+        border: 1px solid rgba(241, 236, 225, 0.14);
+        background: rgba(9, 11, 10, 0.58);
+        backdrop-filter: blur(8px);
+        bottom: 84px;
+      }
+      .hotspot {
+        z-index: 24;
+      }
+    </style>
+  </head>
+  <body class="board hero2">
+    <div class="grain"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">α</span>
+        <div>
+          <strong>ALPHA CENTAURI</strong>
+          <span>ENGINEERING DIVISION</span>
+        </div>
+      </div>
+      <nav class="topnav">
+        <a class="active">THE MACHINE</a>
+        <a>THE SIGNAL ROOM</a>
+        <a>ATLAS</a>
+        <a>CONSOLE</a>
+        <a>THE NOTE</a>
+      </nav>
+      <div class="top-actions">
+        <span class="status-pill"><i></i> CONCEPT · HOMEPAGE 2.0</span>
+      </div>
+    </header>
+
+    <aside class="rail" aria-hidden="true">
+      <span class="on">01</span>
+      <div class="rail-line"><b></b></div>
+      <span>02</span>
+      <span>03</span>
+      <span>04</span>
+    </aside>
+    <div class="rail-side-label">OBSERVATORY · CHRISTMAS 2026</div>
+
+    <svg class="starfield" viewBox="0 0 1440 900" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="core" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffc27d" stop-opacity=".32" />
+          <stop offset="1" stop-color="#ffc27d" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="1090" cy="520" r="390" fill="url(#core)" opacity=".55" />
+      <g stroke="#e59b5e" opacity=".34">
+        <ellipse cx="1090" cy="520" rx="450" ry="178" transform="rotate(-17 1090 520)" />
+        <ellipse cx="1090" cy="520" rx="354" ry="354" stroke-dasharray="2 7" opacity=".7" />
+        <ellipse cx="1090" cy="520" rx="520" ry="262" transform="rotate(21 1090 520)" opacity=".28" />
+      </g>
+      <g stroke="rgba(241,236,225,.24)">
+        <circle cx="1090" cy="520" r="286" stroke-dasharray="1 10" />
+        <path d="M1090 82V130M1090 910V862M652 520H700M1480 520H1432" />
+      </g>
+      <g fill="#ffe3bd">
+        <circle cx="776" cy="292" r="2.2" />
+        <circle cx="1322" cy="206" r="2.8" fill="#c9e36b" />
+        <circle cx="1396" cy="376" r="1.8" />
+        <circle cx="702" cy="672" r="1.6" opacity=".7" />
+        <circle cx="1250" cy="122" r="1.4" opacity=".8" />
+        <circle cx="840" cy="140" r="1.2" opacity=".6" />
+        <circle cx="980" cy="790" r="1.7" opacity=".7" />
+        <circle cx="1350" cy="650" r="1.5" opacity=".7" />
+        <circle cx="612" cy="410" r="1.2" opacity=".5" />
+        <circle cx="1180" cy="76" r="1.3" opacity=".5" />
+      </g>
+      <g transform="translate(1322 206)">
+        <circle r="10" fill="rgba(201,227,107,.15)" />
+        <circle r="4" fill="rgba(201,227,107,.2)" />
+      </g>
+      <g transform="translate(776 292)">
+        <circle r="8" fill="rgba(255,194,125,.14)" />
+      </g>
+    </svg>
+
+    <section class="hero-copy">
+      <p class="eyebrow"><span>✦</span> FROM DANIEL — CHRISTMAS 2026</p>
+      <h1>For the mind<br />that takes<br /><em>things apart.</em></h1>
+      <p class="lede">
+        Merry Christmas, Jeffrey. I built you a small observatory for the way you think —
+        with a machine at its centre that you can turn, open and understand.
+        <em> Go on. Take it apart.</em>
+      </p>
+      <div class="hero-cta">
+        <span class="btn btn-copper">Explore the machine ↓</span>
+        <span class="btn btn-ghost">Read Daniel’s note ↗</span>
+      </div>
+    </section>
+
+    <div class="hero-board-wrap" aria-hidden="true">
+      <div class="hero-glow"></div>
+      <img class="hero-board" src="../../test-results/visual/desktop-02-machine-overview.png" alt="" />
+    </div>
+
+    <div class="hero-figure-tag">
+      <strong>FIG. 01 — LIVE 3D TEASE</strong>
+      THE MACHINE RISES INTO THE HERO<br />
+      α-CENTAURI · AC-01
+    </div>
+
+    <div class="hotspot" style="left: 962px; top: 620px">
+      <i></i><span>01 · CENTRAL PROCESSOR</span>
+    </div>
+    <div class="hotspot left" style="left: 1246px; top: 696px">
+      <i></i><span>02 · SYSTEM MEMORY</span>
+    </div>
+
+    <div class="hero-scrollnote">
+      <span>SCROLL TO EXPLORE</span><b>↓</b>
+    </div>
+
+    <footer class="hero-foot">
+      <span>JEFFREY AGADIA — <strong>SCHEMA OVERLORD</strong></span>
+      <span>ENGINEERING, WITH INTENT.</span>
+      <span>PLATE 01 / AC-2026-1225</span>
+    </footer>
+
+    <div class="concept-stamp">CONCEPT BOARD — NOT IMPLEMENTED</div>
+  </body>
+</html>

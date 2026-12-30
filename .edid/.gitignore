@@ -1,0 +1,6 @@
+adapter-evidence/*
+!adapter-evidence/README.md
+*.tmp-*
+v2/state/state.lock
+v2/evidence/**/*.log
+v2/context/

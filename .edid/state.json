@@ -1,0 +1,469 @@
+{
+    "version":  1,
+    "project_state":  "locally_verified",
+    "phase":  "specify",
+    "active_task_id":  "observatory-expansion",
+    "tasks":  [
+                  {
+                      "id":  "gift-redesign",
+                      "title":  "Redesign Alpha Centauri as a studio-real 3D gift experience",
+                      "scope":  "feature",
+                      "risk":  "medium",
+                      "mode":  "standard",
+                      "status":  "complete",
+                      "depends_on":  [
+
+                                     ],
+                      "contract_path":  ".edid/contracts/gift-redesign.json",
+                      "independent_evaluation_required":  true,
+                      "allowed_paths":  [
+
+                                        ],
+                      "denied_paths":  [
+                                           ".env",
+                                           ".git",
+                                           "secrets",
+                                           "credentials"
+                                       ],
+                      "created_at":  "2026-12-24T23:37:57.2237121Z",
+                      "updated_at":  "2026-12-27T03:32:26.7436971Z"
+                  },
+                  {
+                      "id":  "observatory-expansion",
+                      "title":  "Implement the full observatory expansion: Signal Room, Atlas, Calibration, Logbook, Proxima, homepage 2.0 and console",
+                      "scope":  "product",
+                      "risk":  "medium",
+                      "mode":  "standard",
+                      "status":  "draft",
+                      "depends_on":  [
+
+                                     ],
+                      "contract_path":  ".edid/contracts/observatory-expansion.json",
+                      "independent_evaluation_required":  true,
+                      "allowed_paths":  [
+
+                                        ],
+                      "denied_paths":  [
+                                           ".env",
+                                           ".git",
+                                           "secrets",
+                                           "credentials"
+                                       ],
+                      "created_at":  "2026-12-27T04:00:16.9087763Z",
+                      "updated_at":  "2026-12-27T04:00:16.9179128Z"
+                  }
+              ],
+    "evidence":  [
+                     {
+                         "id":  "713ae267c6fc4faca21a169363f20c93",
+                         "task_id":  "gift-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20261227T025642136Z-gift-redesign/lint",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261227T025642136Z-gift-redesign/lint.log",
+                         "recorded_at":  "2026-12-27T02:56:50.5762393Z"
+                     },
+                     {
+                         "id":  "470c2524573e480ab4846269cfd00a80",
+                         "task_id":  "gift-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20261227T025642136Z-gift-redesign/typecheck",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  "",
+                         "recorded_at":  "2026-12-27T02:56:57.4827488Z"
+                     },
+                     {
+                         "id":  "17dc3c751067473681d551ea2d9e99b9",
+                         "task_id":  "gift-redesign",
+                         "kind":  "build",
+                         "source":  "harness:20261227T025642136Z-gift-redesign/production-build",
+                         "result":  "fail",
+                         "summary":  "Exit code 1; expected 0",
+                         "artifact_path":  ".edid/evidence/20261227T025642136Z-gift-redesign/production-build.log",
+                         "recorded_at":  "2026-12-27T02:57:27.8204220Z"
+                     },
+                     {
+                         "id":  "dcdfe9bab38a4af1856f4fc4e6781b60",
+                         "task_id":  "gift-redesign",
+                         "kind":  "browser",
+                         "source":  "harness:20261227T025642136Z-gift-redesign/browser-journeys",
+                         "result":  "fail",
+                         "summary":  "Exit code 1; expected 0",
+                         "artifact_path":  ".edid/evidence/20261227T025642136Z-gift-redesign/browser-journeys.log",
+                         "recorded_at":  "2026-12-27T02:57:34.2903089Z"
+                     },
+                     {
+                         "id":  "08a223be3c534d7d99a140dee395b84c",
+                         "task_id":  "gift-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20261227T030005011Z-gift-redesign/lint",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261227T030005011Z-gift-redesign/lint.log",
+                         "recorded_at":  "2026-12-27T03:01:02.5201207Z"
+                     },
+                     {
+                         "id":  "35c08fef0cec40418c454728597db5dd",
+                         "task_id":  "gift-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20261227T030005011Z-gift-redesign/typecheck",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  "",
+                         "recorded_at":  "2026-12-27T03:02:08.1552584Z"
+                     },
+                     {
+                         "id":  "0d217df985c0402982fe4d2302f0aad3",
+                         "task_id":  "gift-redesign",
+                         "kind":  "build",
+                         "source":  "harness:20261227T030005011Z-gift-redesign/production-build",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261227T030005011Z-gift-redesign/production-build.log",
+                         "recorded_at":  "2026-12-27T03:05:45.7246631Z"
+                     },
+                     {
+                         "id":  "f08e9408c8b84c54b8a75378334ce5da",
+                         "task_id":  "gift-redesign",
+                         "kind":  "browser",
+                         "source":  "harness:20261227T030005011Z-gift-redesign/browser-journeys",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261227T030005011Z-gift-redesign/browser-journeys.log",
+                         "recorded_at":  "2026-12-27T03:08:32.3886152Z"
+                     },
+                     {
+                         "id":  "15d06774521f490ea14a5cb14af1a76a",
+                         "task_id":  "gift-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20261227T031242530Z-gift-redesign/lint",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261227T031242530Z-gift-redesign/lint.log",
+                         "recorded_at":  "2026-12-27T03:12:54.9135701Z"
+                     },
+                     {
+                         "id":  "275aff56b7e54edda624982dd566c1c0",
+                         "task_id":  "gift-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20261227T031242530Z-gift-redesign/typecheck",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  "",
+                         "recorded_at":  "2026-12-27T03:13:04.2539575Z"
+                     },
+                     {
+                         "id":  "f6a7d1efeefd41249f2a72cf1bf013a9",
+                         "task_id":  "gift-redesign",
+                         "kind":  "build",
+                         "source":  "harness:20261227T031242530Z-gift-redesign/production-build",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261227T031242530Z-gift-redesign/production-build.log",
+                         "recorded_at":  "2026-12-27T03:13:47.2097573Z"
+                     },
+                     {
+                         "id":  "1fd62e8f98d84af697e9f63cf1541c2a",
+                         "task_id":  "gift-redesign",
+                         "kind":  "browser",
+                         "source":  "harness:20261227T031242530Z-gift-redesign/browser-journeys",
+                         "result":  "fail",
+                         "summary":  "Command timed out",
+                         "artifact_path":  "",
+                         "recorded_at":  "2026-12-27T03:18:59.6543385Z"
+                     },
+                     {
+                         "id":  "e30d6f10aba14688b45d4490ab152c6f",
+                         "task_id":  "gift-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20261227T032210353Z-gift-redesign/lint",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261227T032210353Z-gift-redesign/lint.log",
+                         "recorded_at":  "2026-12-27T03:24:06.5680768Z"
+                     },
+                     {
+                         "id":  "91f031612605486badf1d0d2c40900e6",
+                         "task_id":  "gift-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20261227T032210353Z-gift-redesign/typecheck",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  "",
+                         "recorded_at":  "2026-12-27T03:25:45.3418597Z"
+                     },
+                     {
+                         "id":  "a7dc2b9a71914e5a82557a629f0ae43d",
+                         "task_id":  "gift-redesign",
+                         "kind":  "build",
+                         "source":  "harness:20261227T032210353Z-gift-redesign/production-build",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261227T032210353Z-gift-redesign/production-build.log",
+                         "recorded_at":  "2026-12-27T03:27:34.4752549Z"
+                     },
+                     {
+                         "id":  "facb24aba6f64f55af3f4d5a884b09e0",
+                         "task_id":  "gift-redesign",
+                         "kind":  "browser",
+                         "source":  "harness:20261227T032210353Z-gift-redesign/browser-journeys",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20261227T032210353Z-gift-redesign/browser-journeys.log",
+                         "recorded_at":  "2026-12-27T03:31:34.8942063Z"
+                     },
+                     {
+                         "id":  "729bd951aca4412e8b0b3c366acdbc69",
+                         "task_id":  "gift-redesign",
+                         "kind":  "security",
+                         "source":  "manual:npm-audit",
+                         "result":  "pass",
+                         "summary":  "npm audit reports 0 vulnerabilities after package.json postcss override to 8.5.35 (Next 15.5.31)",
+                         "artifact_path":  "",
+                         "recorded_at":  "2026-12-27T03:32:27.8307144Z"
+                     }
+                 ],
+    "evaluation_runs":  [
+                            {
+                                "id":  "20261227T025642136Z-gift-redesign",
+                                "task_id":  "gift-redesign",
+                                "builder_id":  "opencode-builder",
+                                "evaluator_id":  "opencode-evaluator",
+                                "independent":  true,
+                                "verdict":  "fail",
+                                "results":  [
+                                                {
+                                                    "check_id":  "lint",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T025642136Z-gift-redesign/lint.log"
+                                                },
+                                                {
+                                                    "check_id":  "typecheck",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "production-build",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "fail",
+                                                    "summary":  "Exit code 1; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T025642136Z-gift-redesign/production-build.log"
+                                                },
+                                                {
+                                                    "check_id":  "browser-journeys",
+                                                    "type":  "adapter",
+                                                    "required":  true,
+                                                    "evidence_kind":  "browser",
+                                                    "result":  "fail",
+                                                    "summary":  "Exit code 1; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T025642136Z-gift-redesign/browser-journeys.log"
+                                                }
+                                            ],
+                                "evaluated_at":  "2026-12-27T02:57:34.2988759Z"
+                            },
+                            {
+                                "id":  "20261227T030005011Z-gift-redesign",
+                                "task_id":  "gift-redesign",
+                                "builder_id":  "opencode-builder",
+                                "evaluator_id":  "opencode-evaluator",
+                                "independent":  true,
+                                "verdict":  "pass",
+                                "results":  [
+                                                {
+                                                    "check_id":  "lint",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T030005011Z-gift-redesign/lint.log"
+                                                },
+                                                {
+                                                    "check_id":  "typecheck",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "production-build",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T030005011Z-gift-redesign/production-build.log"
+                                                },
+                                                {
+                                                    "check_id":  "browser-journeys",
+                                                    "type":  "adapter",
+                                                    "required":  true,
+                                                    "evidence_kind":  "browser",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T030005011Z-gift-redesign/browser-journeys.log"
+                                                }
+                                            ],
+                                "evaluated_at":  "2026-12-27T03:08:32.4288017Z"
+                            },
+                            {
+                                "id":  "20261227T031242530Z-gift-redesign",
+                                "task_id":  "gift-redesign",
+                                "builder_id":  "opencode-builder",
+                                "evaluator_id":  "opencode-evaluator",
+                                "independent":  true,
+                                "verdict":  "fail",
+                                "results":  [
+                                                {
+                                                    "check_id":  "lint",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T031242530Z-gift-redesign/lint.log"
+                                                },
+                                                {
+                                                    "check_id":  "typecheck",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "production-build",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T031242530Z-gift-redesign/production-build.log"
+                                                },
+                                                {
+                                                    "check_id":  "browser-journeys",
+                                                    "type":  "adapter",
+                                                    "required":  true,
+                                                    "evidence_kind":  "browser",
+                                                    "result":  "fail",
+                                                    "summary":  "Command timed out",
+                                                    "artifact_path":  null
+                                                }
+                                            ],
+                                "evaluated_at":  "2026-12-27T03:18:59.6850836Z"
+                            },
+                            {
+                                "id":  "20261227T032210353Z-gift-redesign",
+                                "task_id":  "gift-redesign",
+                                "builder_id":  "opencode-builder",
+                                "evaluator_id":  "opencode-evaluator",
+                                "independent":  true,
+                                "verdict":  "pass",
+                                "results":  [
+                                                {
+                                                    "check_id":  "lint",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T032210353Z-gift-redesign/lint.log"
+                                                },
+                                                {
+                                                    "check_id":  "typecheck",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "production-build",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T032210353Z-gift-redesign/production-build.log"
+                                                },
+                                                {
+                                                    "check_id":  "browser-journeys",
+                                                    "type":  "adapter",
+                                                    "required":  true,
+                                                    "evidence_kind":  "browser",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T032210353Z-gift-redesign/browser-journeys.log"
+                                                }
+                                            ],
+                                "evaluated_at":  "2026-12-27T03:31:34.9073025Z"
+                            }
+                        ],
+    "repair_packets":  [
+                           {
+                               "id":  "gift-redesign-repair-1",
+                               "task_id":  "gift-redesign",
+                               "evaluation_run_id":  "20261227T025642136Z-gift-redesign",
+                               "attempt":  1,
+                               "status":  "resolved",
+                               "failures":  [
+                                                {
+                                                    "check_id":  "production-build",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "fail",
+                                                    "summary":  "Exit code 1; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T025642136Z-gift-redesign/production-build.log"
+                                                },
+                                                {
+                                                    "check_id":  "browser-journeys",
+                                                    "type":  "adapter",
+                                                    "required":  true,
+                                                    "evidence_kind":  "browser",
+                                                    "result":  "fail",
+                                                    "summary":  "Exit code 1; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20261227T025642136Z-gift-redesign/browser-journeys.log"
+                                                }
+                                            ],
+                               "created_at":  "2026-12-27T02:57:34.3155131Z"
+                           },
+                           {
+                               "id":  "gift-redesign-repair-2",
+                               "task_id":  "gift-redesign",
+                               "evaluation_run_id":  "20261227T031242530Z-gift-redesign",
+                               "attempt":  2,
+                               "status":  "resolved",
+                               "failures":  [
+                                                {
+                                                    "check_id":  "browser-journeys",
+                                                    "type":  "adapter",
+                                                    "required":  true,
+                                                    "evidence_kind":  "browser",
+                                                    "result":  "fail",
+                                                    "summary":  "Command timed out",
+                                                    "artifact_path":  null
+                                                }
+                                            ],
+                               "created_at":  "2026-12-27T03:18:59.8229034Z"
+                           }
+                       ],
+    "last_handoff_at":  "2026-12-27T03:33:26.2692092Z",
+    "updated_at":  "2026-12-27T04:00:16.9265145Z"
+}

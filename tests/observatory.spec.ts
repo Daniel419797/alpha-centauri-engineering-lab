@@ -1,0 +1,886 @@
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+
+const SHOTS_DIR = path.resolve("test-results", "visual");
+
+async function shot(page: Page, name: string, target?: Locator) {
+  fs.mkdirSync(SHOTS_DIR, { recursive: true });
+  const file = path.join(SHOTS_DIR, `${name}.png`);
+  if (target) {
+    await target.screenshot({ path: file, animations: "disabled" });
+  } else {
+    await page.screenshot({ path: file, animations: "disabled" });
+  }
+}
+
+function trackPage(page: Page) {
+  const errors: string[] = [];
+  const externalRequests: string[] = [];
+  page.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(`console: ${message.text()}`);
+  });
+  page.on("request", (request) => {
+    const url = request.url();
+    if (!url.startsWith("http://127.0.0.1:3100") && !url.startsWith("data:") && !url.startsWith("blob:")) {
+      externalRequests.push(url);
+    }
+  });
+  return { errors, externalRequests };
+}
+
+async function revealSection(page: Page, rootSelector: string) {
+  const target = page.locator(rootSelector).first();
+  await target.scrollIntoViewIfNeeded();
+  const reveals = page.locator(`${rootSelector} .reveal`);
+  const count = await reveals.count();
+  for (let index = 0; index < count; index += 1) {
+    await expect(reveals.nth(index)).toHaveClass(/is-visible/);
+  }
+  await page.waitForTimeout(250);
+}
+
+async function horizontalOverflow(page: Page) {
+  return page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+}
+
+async function setRange(locator: Locator, value: number) {
+  await locator.evaluate((element, next) => {
+    const input = element as HTMLInputElement;
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+    setter?.call(input, String(next));
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }, value);
+}
+
+async function storageValue<T>(page: Page, key: string): Promise<T | null> {
+  return page.evaluate((storageKey) => {
+    const raw = window.localStorage.getItem(`alpha-centauri:v2:${storageKey}`);
+    return raw ? (JSON.parse(raw) as unknown) : null;
+  }, key) as Promise<T | null>;
+}
+
+// ---------------------------------------------------------------------------
+// The Signal Room
+// ---------------------------------------------------------------------------
+
+test("signal room plays, scrubs, completes and remembers its place", async ({ page }) => {
+  const { errors, externalRequests } = trackPage(page);
+  await page.goto("/signal");
+
+  await expect(page.locator("#signal-title")).toContainText("One thought");
+  await expect(page.locator(".signal-chapter-btn")).toHaveCount(5);
+  await expect(page.locator(".signal-stage canvas")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(".signal-scene-loading")).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator(".signal-stage-topbar")).toContainText("CHAPTER 01 / 05");
+  await expect(page.locator(".signal-stage-topbar")).toContainText("SIMULATED · 22 SEC");
+  await expect(page.locator(".signal-chapters .signal-chapter-btn").first()).toHaveAttribute(
+    "aria-current",
+    "step",
+  );
+  await expect(page.locator(".signal-caption")).toContainText("A keypress lands at the edge");
+  await expect(page.locator(".signal-mode")).toContainText("PAUSED · SIMULATED");
+  await shot(page, "obs-01-signal-room");
+
+  // Chapter buttons jump directly to a chapter and update the live caption.
+  await page.locator(".signal-chapter-btn").filter({ hasText: "Fetch" }).click();
+  await expect(page.locator(".signal-caption")).toContainText("The processor wakes");
+  await expect(page.locator(".signal-stage-topbar")).toContainText("CHAPTER 02 / 05");
+  await expect(page.locator(".signal-time")).toContainText("00:04");
+  await expect(page.locator(".signal-chapters li").nth(1)).toHaveClass(/is-active/);
+
+  // Scrubbing the timeline moves both the chapter and the clock.
+  await setRange(page.locator(".signal-range"), 14500);
+  await expect(page.locator(".signal-stage-topbar")).toContainText("CHAPTER 04 / 05");
+  await expect(page.locator(".signal-stage-topbar")).toContainText("Persist");
+  await expect(page.locator(".signal-caption")).toContainText("written to NVMe storage");
+  await expect(page.locator(".signal-time")).toContainText("00:14");
+  await expect(page.locator(".signal-range")).toHaveAttribute(
+    "aria-valuetext",
+    /chapter 4, Persist/,
+  );
+
+  // Play advances the simulated clock; pause stops it.
+  await page.locator(".signal-play").click();
+  await expect(page.locator(".signal-play")).toHaveAttribute("aria-label", "Pause simulated signal");
+  await expect(page.locator(".signal-stage-topbar")).toContainText("Routing · simulated");
+  await expect
+    .poll(async () => (await page.locator(".signal-time").innerText()).trim())
+    .not.toContain("00:14");
+  await page.locator(".signal-play").click();
+  await expect(page.locator(".signal-play")).toHaveAttribute("aria-label", "Play simulated signal");
+
+  // Running to the end completes the journey and offers a replay.
+  await setRange(page.locator(".signal-range"), 21900);
+  await expect(page.locator(".signal-stage-topbar")).toContainText("Reply");
+  await page.locator(".signal-play").click();
+  await expect(page.locator(".signal-mode")).toContainText("COMPLETE · SIMULATED", {
+    timeout: 5000,
+  });
+  await expect(page.locator(".signal-result-ok")).toContainText("Signal received");
+  await expect(page.locator(".signal-result-ok")).toContainText("the curiosity is not");
+  await expect(page.getByRole("button", { name: "Replay" })).toBeVisible();
+  await expect(page.locator(".signal-stage-topbar")).toContainText("Signal received · simulated");
+
+  const saved = await storageValue<{ chapter: number; furthest: number; completed: boolean }>(
+    page,
+    "signal",
+  );
+  expect(saved).toMatchObject({ chapter: 4, furthest: 4, completed: true });
+  await shot(page, "obs-02-signal-complete");
+
+  // Reloading restores the completed chapter from localStorage.
+  await page.reload();
+  await expect(page.locator("#signal-title")).toContainText("One thought");
+  await expect(page.locator(".signal-chapters li").nth(4)).toHaveClass(/is-active/);
+  await expect(page.locator(".signal-result-ok")).toBeVisible();
+  await expect(page.locator(".signal-mode")).toContainText("COMPLETE · SIMULATED");
+
+  await expect(page.locator(".signal-next a")).toHaveAttribute("href", "/overlord");
+  await expect(page.locator(".signal-next a")).toContainText("The Overlord's Calibration");
+
+  expect(errors).toEqual([]);
+  expect(externalRequests).toEqual([]);
+});
+
+test("signal room shows its schematic fallback when WebGL is unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      contextId: string,
+      ...args: unknown[]
+    ) {
+      if (contextId === "webgl" || contextId === "webgl2" || contextId === "experimental-webgl") {
+        return null;
+      }
+      return (original as (...params: unknown[]) => unknown).call(this, contextId, ...args);
+    } as typeof HTMLCanvasElement.prototype.getContext;
+  });
+
+  await page.goto("/signal");
+  await expect(page.locator("[data-testid='signal-fallback']")).toBeVisible();
+  await expect(page.locator(".signal-stage canvas")).toHaveCount(0);
+  await expect(page.locator(".signal-stage-topbar")).toContainText("Schematic mode");
+  await expect(page.locator(".signal-fallback-node.is-current")).toContainText("Arrival");
+
+  await page.locator(".signal-chapter-btn").filter({ hasText: "Route" }).click();
+  await expect(page.locator(".signal-fallback-node.is-current")).toContainText("Route");
+  await expect(page.locator(".signal-fallback-node.is-current")).toContainText("SYSTEM MEMORY");
+  await expect(page.locator(".signal-caption")).toContainText("Memory answers with the working set");
+  await expect(page.locator(".signal-fallback-board-tag")).toContainText("NOT TELEMETRY");
+  await shot(page, "obs-03-signal-fallback");
+});
+
+// ---------------------------------------------------------------------------
+// Specimen Atlas
+// ---------------------------------------------------------------------------
+
+test("specimen atlas deep-links, turns with arrow keys, prints and handles unknown plates", async ({
+  page,
+}) => {
+  const { errors, externalRequests } = trackPage(page);
+  await page.goto("/atlas");
+
+  await expect(page.locator("#atlas-title")).toHaveText("Central Processor");
+  await expect(page.locator(".atlas")).toHaveAttribute("data-part", "cpu");
+  await expect(page.locator(".atlas-plate-list a")).toHaveCount(6);
+  await expect(page.locator(".strip-card")).toHaveCount(6);
+  await expect(page.locator(".atlas-plate-list a[aria-current='page']")).toContainText(
+    "Central Processor",
+  );
+  await expect(page.locator(".field-card-note")).toContainText(
+    "Lift the lid, and the whole machine starts asking better questions.",
+  );
+  await expect(page.locator(".field-card-sign")).toHaveText("SCHEMA OVERLORD · NOTE 01");
+  await expect(page.locator(".atlas-meta")).toContainText("LGA-style · FC-LGA / 01");
+
+  // Arrow keys turn the plates with wrap-around at both ends.
+  await page.keyboard.press("ArrowRight");
+  await expect(page).toHaveURL(/\/atlas\/memory$/);
+  await expect(page.locator("#atlas-title")).toHaveText("System Memory");
+  await expect(page.locator(".field-card-sign")).toHaveText("SCHEMA OVERLORD · NOTE 02");
+
+  await page.keyboard.press("ArrowLeft");
+  await expect(page).toHaveURL(/\/atlas\/cpu$/);
+  await expect(page.locator("#atlas-title")).toHaveText("Central Processor");
+  await page.keyboard.press("ArrowLeft");
+  await expect(page).toHaveURL(/\/atlas\/power$/);
+  await expect(page.locator("#atlas-title")).toHaveText("Power Delivery");
+  await page.keyboard.press("ArrowRight");
+  await expect(page).toHaveURL(/\/atlas\/cpu$/);
+  await expect(page.locator("#atlas-title")).toHaveText("Central Processor");
+
+  // Deep link straight to a plate and use the plate list.
+  await page.goto("/atlas/memory");
+  await expect(page.locator("#atlas-title")).toHaveText("System Memory");
+  await expect(page.locator(".atlas-plate-list a[aria-current='page']")).toContainText(
+    "System Memory",
+  );
+  await expect(page.locator(".atlas-plate-list a")).toHaveCount(6);
+  await page.locator(".atlas-plate-list a").filter({ hasText: "NVMe Storage" }).click();
+  await expect(page).toHaveURL(/\/atlas\/storage$/);
+  await expect(page.locator("#atlas-title")).toHaveText("NVMe Storage");
+  await expect(page.locator(".atlas-nav-next")).toHaveAttribute("href", "/atlas/fabric");
+  await expect(page.locator(".atlas-nav-prev")).toHaveAttribute("href", "/atlas/memory");
+  await shot(page, "obs-04-atlas-storage");
+
+  // Print button hands off to window.print(); print media keeps only the plate.
+  await page.evaluate(() => {
+    const host = window as unknown as { __printCalls?: number };
+    host.__printCalls = 0;
+    window.print = () => {
+      host.__printCalls = (host.__printCalls ?? 0) + 1;
+    };
+  });
+  await page.getByRole("button", { name: "Print this plate" }).click();
+  expect(
+    await page.evaluate(() => (window as unknown as { __printCalls?: number }).__printCalls),
+  ).toBe(1);
+
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".site-header")).toBeHidden();
+  await expect(page.locator(".atlas-side")).toBeHidden();
+  await expect(page.locator(".atlas-filmstrip")).toBeHidden();
+  await expect(page.locator(".atlas-actions")).toBeHidden();
+  await expect(page.locator(".atlas-main")).toBeVisible();
+  await expect(page.locator(".atlas-art")).toBeVisible();
+  await expect(page.locator(".field-card")).toBeVisible();
+  await page.emulateMedia({ media: "screen" });
+
+  // Unknown plates return a real 404 with a way back.
+  const response = await page.goto("/atlas/not-a-part");
+  expect(response?.status()).toBe(404);
+  await expect(page.locator(".notfound h1")).toContainText("This trace goes nowhere.");
+  await expect(page.getByRole("link", { name: /Back to the observatory/i })).toHaveAttribute(
+    "href",
+    "/",
+  );
+  await expect(page.getByRole("link", { name: "Turn the Specimen Atlas" })).toHaveAttribute(
+    "href",
+    "/atlas",
+  );
+
+  expect(errors).toEqual([]);
+  expect(externalRequests).toEqual([]);
+});
+
+// ---------------------------------------------------------------------------
+// The Overlord's Calibration
+// ---------------------------------------------------------------------------
+
+test("the Overlord's Calibration unlocks a persistent printable certificate", async ({
+  page,
+}) => {
+  const { errors, externalRequests } = trackPage(page);
+  await page.goto("/overlord");
+
+  await expect(page.locator("#cal-title")).toContainText("The Overlord's Calibration.");
+  await expect(page.locator(".cal-locked")).toBeVisible();
+  await expect(page.locator(".cal-progress strong")).toHaveText("0 / 3");
+  const clock = page.getByLabel("Processor clock frequency");
+  const fabric = page.getByLabel("Chipset fabric balance");
+  const sealButton = page.locator(".cal-seal-btn");
+  await expect(clock).toHaveValue("58");
+  await expect(fabric).toHaveValue("34");
+  await expect(sealButton).toBeDisabled();
+  await expect(sealButton).toHaveAttribute(
+    "aria-label",
+    "Seal the schema — tune both instruments first",
+  );
+
+  // A value outside the brass band does not align the clock.
+  await setRange(clock, 60);
+  await expect(page.locator(".dial-row").nth(0).locator(".dial-done")).toContainText("12 MHz off");
+  await expect(page.locator(".cal-progress strong")).toHaveText("0 / 3");
+
+  // 70–74 MHz is in tune; the slider locks once aligned.
+  await setRange(clock, 70);
+  await expect(page.locator(".dial-row").nth(0)).toHaveClass(/done/);
+  await expect(page.locator(".dial-row").nth(0).locator(".dial-done")).toContainText("IN TUNE");
+  await expect(clock).toBeDisabled();
+  await expect(page.locator(".cal-progress strong")).toHaveText("1 / 3");
+
+  // 47–53% balances the fabric; only then does the wax seal arm.
+  await setRange(fabric, 50);
+  await expect(page.locator(".dial-row").nth(1)).toHaveClass(/done/);
+  await expect(page.locator(".dial-row").nth(1).locator(".dial-done")).toContainText("BALANCED");
+  await expect(fabric).toBeDisabled();
+  await expect(page.locator(".cal-progress strong")).toHaveText("2 / 3");
+  await expect(sealButton).toBeEnabled();
+  await expect(sealButton).toHaveAttribute("aria-label", "Press and hold to seal the schema");
+  await shot(page, "obs-05-calibration-armed");
+
+  // Releasing early leaves the wax soft.
+  await sealButton.scrollIntoViewIfNeeded();
+  const box = await sealButton.boundingBox();
+  expect(box).not.toBeNull();
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(220);
+  await page.mouse.up();
+  await expect(page.locator(".cal-seal-msg")).toContainText(
+    "Nearly — keep holding until the wax gives way.",
+  );
+  await expect(page.locator(".certificate")).toHaveCount(0);
+  await expect(page.locator(".cal-progress strong")).toHaveText("2 / 3");
+
+  // Holding the wax seal for ~700ms issues the certificate.
+  await page.mouse.down();
+  await page.waitForTimeout(950);
+  await page.mouse.up();
+  await expect(page.locator(".certificate")).toBeVisible();
+  await expect(page.locator(".cal-progress strong")).toHaveText("3 / 3");
+  await expect(page.locator(".dial-row").nth(2)).toHaveClass(/done/);
+  await expect(sealButton).toBeDisabled();
+  await expect(sealButton).toHaveAttribute("aria-label", "Schema sealed");
+  await expect(page.locator(".cal-issued")).toContainText("CERTIFICATE ISSUED · AC-2026-1225");
+  await expect(page.locator(".certificate .cert-kicker")).toHaveText(
+    "CERTIFICATE OF SCHEMATIC EXCELLENCE",
+  );
+  await expect(page.locator(".certificate h2")).toHaveText("Schema Overlord");
+  await expect(page.locator(".cert-name")).toHaveText("Jeffrey Agadia");
+  await expect(page.locator(".cert-desc")).toContainText("Appointed keeper of this machine");
+  await expect(page.locator(".cert-sign .sig")).toHaveText("Daniel");
+  await expect(page.locator(".wax-seal")).toHaveText("α");
+  await expect(page.locator(".cert-number")).toContainText(
+    "CERTIFICATE NO. AC-2026-1225 · CHRISTMAS DAY, 2026",
+  );
+  await expect(page.locator(".cal-issued-note a")).toHaveAttribute("href", "/logbook");
+  const saved = await storageValue<{
+    clock: boolean;
+    fabric: boolean;
+    schema: boolean;
+    completed: boolean;
+    certificateId?: string;
+  }>(page, "calibration");
+  expect(saved).toMatchObject({
+    clock: true,
+    fabric: true,
+    schema: true,
+    completed: true,
+    certificateId: "AC-2026-1225",
+  });
+  await shot(page, "obs-06-certificate");
+
+  // Print certificate calls window.print().
+  await page.evaluate(() => {
+    const host = window as unknown as { __printCalls?: number };
+    host.__printCalls = 0;
+    window.print = () => {
+      host.__printCalls = (host.__printCalls ?? 0) + 1;
+    };
+  });
+  await page.getByRole("button", { name: "Print certificate" }).click();
+  expect(
+    await page.evaluate(() => (window as unknown as { __printCalls?: number }).__printCalls),
+  ).toBe(1);
+
+  // The certificate survives a reload.
+  await page.reload();
+  await expect(page.locator(".certificate")).toBeVisible();
+  await expect(page.locator(".cal-progress strong")).toHaveText("3 / 3");
+  await expect(page.locator(".cal-seal-btn")).toHaveAttribute("aria-label", "Schema sealed");
+
+  // Start over clears local progress and returns to the locked preview.
+  await page.getByRole("button", { name: "Start over" }).click();
+  await expect(page.locator(".certificate")).toHaveCount(0);
+  await expect(page.locator(".cal-locked")).toBeVisible();
+  await expect(page.locator(".cal-progress strong")).toHaveText("0 / 3");
+  await expect(page.getByLabel("Processor clock frequency")).toHaveValue("58");
+  await expect(page.getByLabel("Processor clock frequency")).toBeEnabled();
+  await expect(page.getByLabel("Chipset fabric balance")).toHaveValue("34");
+  await expect(page.locator(".cal-seal-btn")).toBeDisabled();
+  expect(await storageValue(page, "calibration")).toBeNull();
+
+  expect(errors).toEqual([]);
+  expect(externalRequests).toEqual([]);
+});
+
+// ---------------------------------------------------------------------------
+// Logbook, Proxima and footer links
+// ---------------------------------------------------------------------------
+
+test("logbook, hidden Proxima and footer links connect the observatory", async ({ page }) => {
+  const { errors, externalRequests } = trackPage(page);
+  await page.goto("/logbook");
+
+  await expect(page.locator(".logbook h1")).toHaveText("How a small observatory got built.");
+  await expect(page.locator(".log-entry")).toHaveCount(6);
+  await expect(page.locator(".logbook-facts dt")).toHaveCount(6);
+  await expect(page.locator(".log-entry h2").first()).toHaveText(
+    "Something worth taking apart.",
+  );
+  await expect(page.locator(".log-visit")).toHaveCount(5);
+  await expect(page.locator(".log-visit").nth(0)).toHaveAttribute("href", "/");
+  await expect(page.locator(".log-visit").nth(1)).toHaveAttribute("href", "/#machine");
+  await expect(page.locator(".log-visit").nth(2)).toHaveAttribute("href", "/signal");
+  await expect(page.locator(".log-visit").nth(3)).toHaveAttribute("href", "/atlas");
+  await expect(page.locator(".log-visit").nth(4)).toHaveAttribute("href", "/overlord");
+  await expect(page.locator(".logbook-end-actions a").first()).toHaveAttribute(
+    "href",
+    "/overlord",
+  );
+  await shot(page, "obs-07-logbook");
+
+  await page.goto("/proxima");
+  await expect(page.locator("#proxima-title")).toHaveText("You looked up.");
+  await expect(page.locator(".proxima-sky .proxima-star")).toHaveCount(7);
+  await expect(page.getByRole("img", { name: /Illustrative star chart/ })).toBeVisible();
+  await expect(page.locator(".proxima-facts dd")).toHaveCount(4);
+  await expect(page.locator(".proxima-facts")).toContainText("4.2465 light-years");
+  await expect(page.locator(".proxima-note blockquote")).toContainText("keep looking up.");
+  await expect(page.locator(".proxima-return")).toHaveCount(0);
+
+  const ping = page.getByRole("button", { name: "Send a simulated ping" });
+  await ping.click();
+  await expect(ping).toBeDisabled();
+  await expect(ping).toContainText("A simulated ping drifts outward…");
+  await expect(page.locator(".proxima-ping-ring")).toHaveCount(1);
+  await expect(page.locator(".proxima-ping-note")).toContainText("Imaginary photons only");
+  await expect(page.locator(".proxima-ping-note")).toContainText("4.25 years");
+  expect(await storageValue(page, "proxima")).toEqual({ visited: true });
+  await shot(page, "obs-08-proxima");
+
+  await page.reload();
+  await expect(page.locator(".proxima-return")).toContainText("Welcome back.");
+
+  // Footer star map reaches the hidden page; ambient sound is off by default.
+  await page.goto("/");
+  const footer = page.locator(".site-footer");
+  await footer.scrollIntoViewIfNeeded();
+  const proximaStar = page.getByRole("link", { name: /Proxima — a nearer star/ });
+  await expect(proximaStar).toBeVisible();
+  await expect(proximaStar).toHaveAttribute("href", "/proxima");
+  await expect(footer).toContainText("AC-2026-1225");
+  await expect(footer).toContainText("ONE OF ONE");
+
+  const ambient = page.locator(".ambient-toggle");
+  await expect(ambient).toHaveAttribute("aria-pressed", "false");
+  await expect(ambient).toContainText("Off · press to listen");
+  await ambient.click();
+  await expect(ambient).toHaveAttribute("aria-pressed", "true");
+  await expect(ambient).toContainText("On · fan hum + relay clicks");
+  await ambient.click();
+  await expect(ambient).toHaveAttribute("aria-pressed", "false");
+
+  await proximaStar.click();
+  await expect(page).toHaveURL(/\/proxima$/);
+  await expect(page.locator("#proxima-title")).toHaveText("You looked up.");
+
+  expect(errors).toEqual([]);
+  expect(externalRequests).toEqual([]);
+});
+
+// ---------------------------------------------------------------------------
+// Homepage 2.0: handoff, tour, chapter rail, console, note ceremony
+// ---------------------------------------------------------------------------
+
+test("hero hands off to the workbench and the guided tour walks all six stops", async ({
+  page,
+}) => {
+  const { errors, externalRequests } = trackPage(page);
+  await page.goto("/");
+
+  await expect(page.locator(".hero-tease")).toBeVisible();
+  await expect(page.locator(".hero-tease-frame canvas")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(".hero-tease-marker-b")).toContainText("SYSTEM MEMORY");
+  await expect(page.locator(".hero-tease-fig")).toContainText("FIG. 01 — LIVE 3D TEASE");
+  await expect(page.locator(".hero-meta")).toContainText("ENGINEERING, WITH INTENT.");
+  await expect(page.locator("#signal-room .interlude-quote-text")).toContainText(
+    "Every answer begins as a single signal.",
+  );
+  await expect(page.locator("#signal-room .blueprint-chip")).toHaveCount(6);
+  await expect(page.locator("#signal-room .blueprint-chip").nth(0)).toHaveAttribute(
+    "href",
+    "/atlas/cpu",
+  );
+  await expect(page.locator("#signal-room .chapter-next a")).toHaveAttribute("href", "#console");
+  await shot(page, "obs-09-home-hero");
+
+  // Explore the machine: cinematic handoff, hash updated, stage wakes.
+  await page.getByRole("link", { name: /Explore the machine/i }).click();
+  await expect(page.locator(".hero")).toHaveClass(/is-handoff/);
+  await expect(page.locator(".workbench-stage")).toHaveClass(/is-receiving/);
+  await expect(page).toHaveURL(/#machine$/);
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 })
+    .toBeGreaterThan(400);
+
+  // Guided six-stop tour.
+  const startTour = page.locator(".tour-start-btn");
+  await startTour.scrollIntoViewIfNeeded();
+  await startTour.click();
+  const tour = page.locator(".tour-bar");
+  await expect(tour).toBeVisible();
+  await expect(tour).toContainText("GUIDED TOUR");
+  await expect(tour).toContainText("STOP 1 OF 6");
+  await expect(tour.locator(".tour-title")).toContainText("Processor");
+  await expect(tour.locator(".tour-title")).toContainText("instruction execution");
+  await expect(page.locator(".part-chips")).toHaveClass(/is-touring/);
+  await expect(page.locator(".plate-caption")).toContainText("GUIDED TOUR");
+  await expect(page.locator("#inspector-name")).toHaveText("Processor");
+  await expect(page.locator(".part-chip.is-focused")).toHaveCount(1);
+  await expect(tour.getByRole("button", { name: "Back" })).toBeDisabled();
+  await shot(page, "obs-10-workbench-tour");
+
+  await tour.getByRole("button", { name: "Next stop" }).click();
+  await expect(tour).toContainText("STOP 2 OF 6");
+  await expect(tour.locator(".tour-title")).toContainText("System memory");
+  await expect(page.locator("#inspector-name")).toHaveText("System memory");
+
+  for (let stop = 3; stop <= 6; stop += 1) {
+    await tour.getByRole("button", { name: "Next stop" }).click();
+    await expect(tour).toContainText(`STOP ${stop} OF 6`);
+  }
+  await expect(tour.locator(".tour-title")).toContainText("Power delivery");
+  await expect(tour.locator(".tour-title")).toContainText("regulated energy");
+  await expect(page.locator("#inspector-name")).toHaveText("Power delivery");
+
+  await tour.getByRole("button", { name: "Finish tour" }).click();
+  await expect(tour).toHaveCount(0);
+  await expect(startTour).toBeFocused();
+  await expect(page.locator(".part-chips")).not.toHaveClass(/is-touring/);
+  await expect(page.locator(".plate-caption")).toContainText("ILLUSTRATIVE SIMULATION");
+
+  // Chapter rail: compact at laptop widths so it never covers the stage or console.
+  const rail = page.locator(".chapter-rail");
+  await expect(rail).toBeVisible();
+  const workbenchBox = await page.locator(".workbench").boundingBox();
+  const railBox = await rail.boundingBox();
+  expect(workbenchBox).not.toBeNull();
+  expect(railBox).not.toBeNull();
+  expect(railBox!.x).toBeGreaterThanOrEqual(workbenchBox!.x + workbenchBox!.width - 1);
+
+  await rail.locator("a[href='#console']").click();
+  await expect(page).toHaveURL(/#console$/);
+  await expect(rail.locator("a[href='#console']")).toHaveAttribute("aria-current", "location");
+  await revealSection(page, "#console");
+  // Move the pointer off the rail so hover labels collapse before measuring.
+  await page.mouse.move(720, 320);
+  await page.waitForTimeout(450);
+  const consoleBox = await page.locator(".console-window").boundingBox();
+  const railBoxAtConsole = await rail.boundingBox();
+  expect(consoleBox).not.toBeNull();
+  expect(railBoxAtConsole).not.toBeNull();
+  expect(railBoxAtConsole!.x).toBeGreaterThanOrEqual(consoleBox!.x + consoleBox!.width - 1);
+
+  // Next-chapter hand-offs on the homepage.
+  await expect(page.locator("#console .chapter-next a")).toHaveAttribute("href", "#note");
+  await expect(page.locator("#console .chapter-next a")).toContainText("A note from Daniel");
+  await revealSection(page, "#note");
+  await expect(page.locator("#calibration a.btn-primary")).toHaveAttribute("href", "/overlord");
+  await expect(page.locator("#calibration .post-note-alt")).toHaveAttribute("href", "/logbook");
+
+  expect(errors).toEqual([]);
+  expect(externalRequests).toEqual([]);
+});
+
+test("console supports new commands, rich cards, tab completion, history and the certificate summary", async ({
+  page,
+}) => {
+  const { errors, externalRequests } = trackPage(page);
+  await page.goto("/");
+  await revealSection(page, "#console");
+
+  const input = page.getByLabel("Enter a console command");
+  const output = page.locator(".terminal-output");
+
+  // Rich hardware cards with atlas deep links.
+  await input.fill("hardware.inspect");
+  await input.press("Enter");
+  await expect(output.locator(".console-hw-card")).toHaveCount(6);
+  const firstCard = output.locator(".console-hw-card").first();
+  await expect(firstCard.locator(".console-hw-name")).toHaveText("Processor");
+  await expect(firstCard.locator(".console-hw-line")).toContainText("CPU");
+  await expect(firstCard.locator(".console-hw-line")).toContainText("instruction execution");
+  await expect(firstCard.locator(".console-hw-link")).toHaveAttribute("href", "/atlas/cpu");
+  await expect(firstCard.locator(".console-hw-signal")).not.toBeEmpty();
+  await expect(output.locator(".console-hw-card").last().locator(".console-hw-name")).toHaveText(
+    "Power delivery",
+  );
+  await shot(page, "obs-11-console-cards");
+
+  await input.fill("hardware.inspect memory");
+  await input.press("Enter");
+  await expect(output.locator(".console-hw-card")).toHaveCount(7);
+  await expect(output.locator(".console-hw-card").last().locator(".console-hw-name")).toHaveText(
+    "System memory",
+  );
+
+  await input.fill("hardware.inspect gpu");
+  await input.press("Enter");
+  await expect(output).toContainText("No such component: gpu");
+  await expect(output).toContainText("Try one of: cpu, memory, storage, fabric, io, power");
+
+  // Tab completion offers alternatives and fills single matches.
+  await input.fill("hard");
+  await input.press("Tab");
+  await expect(input).toHaveValue("hardware.inspect");
+  await input.fill("s");
+  await input.press("Tab");
+  await expect(input).toHaveValue("schema.status");
+  await expect(page.locator(".terminal-completions")).toContainText("schema.status");
+  await expect(page.locator(".terminal-completions")).toContainText("signal");
+  await input.press("Escape");
+  await expect(page.locator(".terminal-completions")).toHaveCount(0);
+  await input.fill("");
+
+  // History: Up/Down walks previous commands and restores the draft.
+  await input.fill("whoami");
+  await input.press("Enter");
+  await expect(output).toContainText("Designation: Schema Overlord");
+  await input.fill("schema.status");
+  await input.press("Enter");
+  await expect(output).toContainText("Integrity: intact.");
+  await input.fill("");
+  await input.press("ArrowUp");
+  await expect(input).toHaveValue("schema.status");
+  await input.press("ArrowUp");
+  await expect(input).toHaveValue("whoami");
+  await input.press("ArrowDown");
+  await expect(input).toHaveValue("schema.status");
+  await input.press("ArrowDown");
+  await expect(input).toHaveValue("");
+
+  // Incomplete calibration: points at /overlord with progress.
+  await input.fill("overlord");
+  await input.press("Enter");
+  await expect(output).toContainText("Calibration incomplete — the certificate is still sealed.");
+  await expect(output).toContainText("Aligned so far: 0 / 3.");
+  const openCalibration = output.locator(".terminal-action").last();
+  await expect(openCalibration).toHaveText("Open the Calibration");
+  await expect(openCalibration).toHaveAttribute("href", "/overlord");
+
+  // Calibrated progress: terminal badge + certificate summary.
+  await page.evaluate(() => {
+    window.localStorage.setItem(
+      "alpha-centauri:v2:calibration",
+      JSON.stringify({
+        clock: true,
+        fabric: true,
+        schema: true,
+        completed: true,
+        completedAt: "2026-12-25T00:00:00.000Z",
+        certificateId: "AC-2026-1225",
+      }),
+    );
+  });
+  await page.reload();
+  await revealSection(page, "#console");
+  await expect(page.locator(".terminal-badge")).toContainText("CALIBRATED · AC-2026-1225");
+  await expect(page.locator(".terminal-badge")).toHaveClass(/is-calibrated/);
+  const input2 = page.getByLabel("Enter a console command");
+  await input2.fill("overlord");
+  await input2.press("Enter");
+  await expect(output).toContainText("Calibration complete — all three instruments aligned.");
+  await expect(output).toContainText("Recipient:  Jeffrey Agadia — Schema Overlord");
+  await expect(output).toContainText("Serial:     AC-2026-1225");
+  await expect(output.locator(".terminal-action").last()).toHaveAttribute("href", "/overlord");
+  await expect(output.locator(".terminal-action").last()).toHaveText(
+    "View and print your certificate",
+  );
+
+  // Commands that navigate to the new pages.
+  const routes = [
+    { command: "signal", url: /\/signal$/, heading: "#signal-title", text: "One thought" },
+    { command: "atlas", url: /\/atlas$/, heading: "#atlas-title", text: "Central Processor" },
+    { command: "logbook", url: /\/logbook$/, heading: ".logbook h1", text: "How a small observatory" },
+    { command: "proxima", url: /\/proxima$/, heading: "#proxima-title", text: "You looked up." },
+  ];
+  for (const route of routes) {
+    await page.goto("/");
+    await revealSection(page, "#console");
+    const routeInput = page.getByLabel("Enter a console command");
+    await routeInput.fill(route.command);
+    await routeInput.press("Enter");
+    await expect(page).toHaveURL(route.url);
+    await expect(page.locator(route.heading)).toContainText(route.text);
+  }
+
+  expect(errors).toEqual([]);
+  expect(externalRequests).toEqual([]);
+});
+
+test("note ceremony seals again, persists the cracked seal and points to calibration", async ({
+  page,
+}) => {
+  const { errors, externalRequests } = trackPage(page);
+  await page.goto("/");
+  await revealSection(page, "#note");
+
+  const envelope = page.locator(".envelope");
+  const dialog = page.getByRole("dialog", { name: "Jeffrey," });
+  await expect(page.locator(".envelope-hint")).toContainText("Press the seal to open");
+  await expect(envelope).not.toHaveClass(/is-cracked/);
+
+  await envelope.click();
+  await expect(dialog).toBeVisible();
+  await expect(page.getByRole("button", { name: "Seal it again" })).toBeVisible();
+  await expect(envelope).toHaveClass(/is-cracked/);
+  await shot(page, "obs-12-note-dialog");
+
+  // Seal it again: dialog closes, seal re-forms and the stored "opened" flag clears.
+  await page.getByRole("button", { name: "Seal it again" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(envelope).not.toHaveClass(/is-cracked/);
+  await expect(page.locator(".envelope-hint")).toContainText(
+    "Sealed again. Press the seal to open.",
+  );
+  expect(await storageValue(page, "note")).toBeNull();
+
+  // Reopen and close: the cracked seal persists across reloads.
+  await envelope.click();
+  await expect(dialog).toBeVisible();
+  await page.getByRole("button", { name: "Close note" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(envelope).toHaveClass(/is-cracked/);
+  await expect(page.locator(".envelope-hint")).toContainText("Seal cracked");
+  expect(await storageValue(page, "note")).toEqual({ opened: true });
+
+  await page.reload();
+  await revealSection(page, "#note");
+  await expect(page.locator(".envelope")).toHaveClass(/is-cracked/);
+  await expect(page.locator(".envelope-hint")).toContainText("Seal cracked");
+
+  expect(errors).toEqual([]);
+  expect(externalRequests).toEqual([]);
+});
+
+// ---------------------------------------------------------------------------
+// Reduced motion
+// ---------------------------------------------------------------------------
+
+test.describe("reduced motion on the new experiences", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("signal steps by chapter, wax seals instantly, and decorative motion stops", async ({
+    page,
+  }) => {
+    await page.goto("/signal");
+    await expect(page.locator("#signal-title")).toContainText("One thought");
+    const play = page.locator(".signal-play");
+    await expect(play).toHaveAttribute("aria-label", "Play simulated signal");
+    await play.click();
+    await expect(page.locator(".signal-stage-topbar")).toContainText("CHAPTER 02 / 05");
+    await expect(page.locator(".signal-time")).toContainText("00:04");
+    await expect(play).toHaveAttribute("aria-label", "Play simulated signal");
+    await page.waitForTimeout(350);
+    await expect(page.locator(".signal-time")).toContainText("00:04");
+    await play.click();
+    await expect(page.locator(".signal-stage-topbar")).toContainText("CHAPTER 03 / 05");
+    await expect(page.locator(".signal-caption")).toContainText("Memory answers with the working set");
+
+    await page.goto("/overlord");
+    await setRange(page.getByLabel("Processor clock frequency"), 72);
+    await setRange(page.getByLabel("Chipset fabric balance"), 50);
+    await expect(page.locator(".cal-seal-btn")).toBeEnabled();
+    await page.locator(".cal-seal-btn").click();
+    await expect(page.locator(".certificate")).toBeVisible();
+    await expect(page.locator(".certificate")).toHaveCSS("animation-name", "none");
+    await expect(page.locator(".cal-progress strong")).toHaveText("3 / 3");
+
+    await page.goto("/");
+    await page.getByRole("button", { name: /Read your note/i }).click();
+    const dialog = page.getByRole("dialog", { name: "Jeffrey," });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveCSS("animation-name", "none");
+    await page.getByRole("button", { name: "Seal it again" }).click();
+    await expect(dialog).toHaveCount(0);
+
+    await page.goto("/proxima");
+    await expect(page.locator(".proxima-red-dwarf")).toHaveCSS("animation-name", "none");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Mobile (390px)
+// ---------------------------------------------------------------------------
+
+test.describe("mobile subpages", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("every new page fits 390px and the mobile menu reaches calibration and logbook", async ({
+    page,
+  }) => {
+    const { errors, externalRequests } = trackPage(page);
+
+    const routes = [
+      { path: "/signal", heading: "#signal-title" },
+      { path: "/atlas", heading: "#atlas-title" },
+      { path: "/atlas/memory", heading: "#atlas-title" },
+      { path: "/overlord", heading: "#cal-title" },
+      { path: "/logbook", heading: ".logbook h1" },
+      { path: "/proxima", heading: "#proxima-title" },
+    ];
+    for (const route of routes) {
+      await page.goto(route.path);
+      await expect(page.locator(route.heading)).toBeVisible();
+      expect(await horizontalOverflow(page), `${route.path} should not overflow at 390px`).toBeLessThanOrEqual(1);
+    }
+
+    // The signal stage reveals and fits once scrolled into view on mobile.
+    await page.goto("/signal");
+    await page.locator(".signal-stage").scrollIntoViewIfNeeded();
+    await expect(page.locator(".signal-stage canvas")).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator(".signal-stage-shell")).toBeVisible();
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+    await shot(page, "obs-13-mobile-signal-stage");
+
+    // Issued certificate fits the narrow viewport too.
+    await page.goto("/");
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        "alpha-centauri:v2:calibration",
+        JSON.stringify({
+          clock: true,
+          fabric: true,
+          schema: true,
+          completed: true,
+          completedAt: "2026-12-25T00:00:00.000Z",
+          certificateId: "AC-2026-1225",
+        }),
+      );
+    });
+    await page.goto("/overlord");
+    await expect(page.locator(".certificate")).toBeVisible();
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+    const certBox = await page.locator(".certificate").boundingBox();
+    expect(certBox).not.toBeNull();
+    expect(certBox!.x).toBeGreaterThanOrEqual(0);
+    expect(certBox!.x + certBox!.width).toBeLessThanOrEqual(391);
+    await page.locator(".certificate").scrollIntoViewIfNeeded();
+    await shot(page, "obs-14-mobile-certificate");
+
+    // Mobile menu: opens, closes with Escape and navigates to the logbook.
+    await page.goto("/");
+    await expect(page.locator("#hero-title")).toContainText("For the mind");
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const mobileNav = page.locator(".mobile-nav");
+    await expect(mobileNav).toBeVisible();
+    await expect(mobileNav.getByRole("link", { name: "The Calibration" })).toHaveAttribute(
+      "href",
+      "/overlord",
+    );
+    await expect(mobileNav.getByRole("link", { name: "The Logbook" })).toHaveAttribute(
+      "href",
+      "/logbook",
+    );
+    await page.keyboard.press("Escape");
+    await expect(mobileNav).toHaveCount(0);
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await page.locator(".mobile-nav").getByRole("link", { name: "The Logbook" }).click();
+    await expect(page).toHaveURL(/\/logbook$/);
+    await expect(page.locator(".logbook h1")).toBeVisible();
+    await expect(page.locator(".mobile-nav")).toHaveCount(0);
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+
+    expect(errors).toEqual([]);
+    expect(externalRequests).toEqual([]);
+  });
+});

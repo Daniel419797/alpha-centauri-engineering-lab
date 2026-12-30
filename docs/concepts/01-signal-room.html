@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Concept — The Signal Room</title>
+    <link rel="stylesheet" href="concept.css" />
+    <style>
+      .marker.flip::after {
+        left: auto;
+        right: 36px;
+      }
+      .marker.dim {
+        background: rgba(17, 21, 17, 0.88);
+        color: var(--copper-hi);
+        border-color: rgba(229, 155, 94, 0.55);
+        box-shadow: 0 0 0 4px rgba(229, 155, 94, 0.08);
+      }
+      .stage-caption {
+        top: 104px;
+      }
+    </style>
+  </head>
+  <body class="board board-signal">
+    <div class="grain"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">α</span>
+        <div>
+          <strong>ALPHA CENTAURI</strong>
+          <span>ENGINEERING DIVISION</span>
+        </div>
+      </div>
+      <nav class="topnav">
+        <a>THE MACHINE</a>
+        <a class="active">THE SIGNAL ROOM</a>
+        <a>SPECIMEN ATLAS</a>
+        <a>CONSOLE</a>
+        <a>THE NOTE</a>
+      </nav>
+      <div class="top-actions">
+        <span class="status-pill"><i></i> CONCEPT · CHAPTER 02</span>
+      </div>
+    </header>
+
+    <aside class="rail" aria-hidden="true">
+      <span class="on">01</span>
+      <div class="rail-line"><b></b></div>
+      <span>05</span>
+    </aside>
+
+    <section class="signal-copy">
+      <p class="eyebrow"><span>✦</span> INTERACTIVE PLATE — 02</p>
+      <h1>One thought,<br /><em>end to end.</em></h1>
+      <p class="lede">
+        Follow a single simulated signal as it arrives, finds its way through memory, and
+        leaves the machine changed.
+      </p>
+      <ol class="steps">
+        <li class="on">
+          <span>01</span>
+          <div>
+            <strong>Arrival</strong>
+            <small>A keypress becomes an interrupt.</small>
+          </div>
+          <time>00:00</time>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <strong>Fetch</strong>
+            <small>The processor asks what happens next.</small>
+          </div>
+          <time>00:04</time>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <strong>Route</strong>
+            <small>Memory and fabric trade context.</small>
+          </div>
+          <time>00:09</time>
+        </li>
+        <li>
+          <span>04</span>
+          <div>
+            <strong>Persist</strong>
+            <small>The answer is written down to stay.</small>
+          </div>
+          <time>00:14</time>
+        </li>
+        <li>
+          <span>05</span>
+          <div>
+            <strong>Reply</strong>
+            <small>The signal leaves through the edge.</small>
+          </div>
+          <time>00:18</time>
+        </li>
+      </ol>
+    </section>
+
+    <div class="stage" aria-hidden="true">
+      <div class="stage-glow"></div>
+      <img class="board-shot" src="../../test-results/visual/desktop-02-machine-overview.png" alt="" />
+      <div class="stage-shade"></div>
+
+      <div class="stage-caption">
+        <strong>PLATE 02 — SIGNAL ROUTE</strong>
+        SIMULATED PASSAGE<br />
+        COPPER → SIGNAL-LIME
+      </div>
+
+      <svg class="route-svg" viewBox="0 0 1440 900" fill="none">
+        <defs>
+          <linearGradient id="routeGrad" x1="757" y1="254" x2="1194" y2="631" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ffc27d" />
+            <stop offset="0.55" stop-color="#e59b5e" />
+            <stop offset="1" stop-color="#c9e36b" />
+          </linearGradient>
+          <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="9" />
+          </filter>
+        </defs>
+        <path
+          class="route-soft"
+          d="M 757 254 C 812 266, 846 356, 873 375 C 955 392, 1088 425, 1176 454 C 1170 495, 1044 520, 1017 547 C 1022 600, 1132 630, 1194 631"
+          stroke="#e59b5e"
+          stroke-width="9"
+          stroke-linecap="round"
+          filter="url(#softGlow)"
+        />
+        <path
+          class="route-core"
+          d="M 757 254 C 812 266, 846 356, 873 375 C 955 392, 1088 425, 1176 454 C 1170 495, 1044 520, 1017 547 C 1022 600, 1132 630, 1194 631"
+          stroke="url(#routeGrad)"
+          stroke-width="2.4"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 757 254 C 812 266, 846 356, 873 375 C 955 392, 1088 425, 1176 454 C 1170 495, 1044 520, 1017 547 C 1022 600, 1132 630, 1194 631"
+          stroke="rgba(255, 244, 228, 0.85)"
+          stroke-width="1.2"
+          stroke-dasharray="2 15"
+          stroke-linecap="round"
+        />
+        <circle cx="782" cy="288" r="3.2" fill="#ffe3bd" />
+        <circle cx="1073" cy="427" r="3.2" fill="#ffd09a" />
+        <circle cx="1091" cy="515" r="3.2" fill="#e7bd78" />
+        <circle cx="1132" cy="619" r="3.2" fill="#d9e88d" />
+      </svg>
+
+      <div class="marker" style="left: 743px; top: 240px" data-label="REAR I/O">01</div>
+      <div class="marker dim" style="left: 859px; top: 361px" data-label="PROCESSOR">02</div>
+      <div class="marker dim flip" style="left: 1162px; top: 440px" data-label="MEMORY">03</div>
+      <div class="marker dim" style="left: 1003px; top: 533px" data-label="NVMe STORAGE">04</div>
+      <div class="marker dim flip" style="left: 1180px; top: 617px" data-label="CHIPSET FABRIC">05</div>
+    </div>
+
+    <div class="timeline">
+      <div class="play">▶</div>
+      <div class="track">
+        <div class="track-bar">
+          <b></b>
+          <i class="on" style="left: 0"></i>
+          <i style="left: 24%"></i>
+          <i style="left: 49%"></i>
+          <i style="left: 74%"></i>
+          <i style="left: calc(100% - 10px)"></i>
+        </div>
+        <div class="track-labels">
+          <span class="on">01 ARRIVAL</span>
+          <span>02 FETCH</span>
+          <span>03 ROUTE</span>
+          <span>04 PERSIST</span>
+          <span>05 REPLY</span>
+        </div>
+      </div>
+      <div class="timeline-meta">
+        <strong>RUN SIGNAL</strong>
+        <em>● SIMULATED</em> · 18 SEC<br />
+        SCRUB OR STEP
+      </div>
+    </div>
+
+    <div class="concept-stamp">CONCEPT BOARD — NOT IMPLEMENTED</div>
+  </body>
+</html>
