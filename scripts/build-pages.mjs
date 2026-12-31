@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 // Builds the static GitHub Pages mirror into ./out, under the repository subpath.
@@ -8,10 +8,16 @@ import path from "node:path";
 // default .next, or a NEXT_DIST_DIR such as .next-verify) is renamed aside and
 // restored around the export. That keeps `npm run build` -> `npm run build:pages`
 // safe for a later `next start`, Playwright run or a running `next dev` server.
+//
+// With the default distDir (.next), Next writes the static export to ./out itself.
+// With a custom NEXT_DIST_DIR, Next writes the export tree into that dist directory
+// instead, so it is copied fresh into ./out before the previous build is restored.
 const cwd = process.cwd();
 const nextBin = path.join(cwd, "node_modules", "next", "dist", "bin", "next");
 const distDirName = process.env.NEXT_DIST_DIR?.trim() || ".next";
-const distDir = path.join(cwd, distDirName);
+const distDir = path.resolve(cwd, distDirName);
+const outDir = path.join(cwd, "out");
+const usesDefaultDistDir = distDir === path.resolve(cwd, ".next");
 const backupDir = path.join(cwd, `${distDirName}.server-backup`);
 const env = {
   ...process.env,
@@ -39,6 +45,15 @@ try {
     env,
   });
   status = result.status ?? 1;
+  if (status === 0) {
+    if (!usesDefaultDistDir) {
+      rmSync(outDir, { recursive: true, force: true });
+      cpSync(distDir, outDir, { recursive: true });
+    }
+    // GitHub Pages runs Jekyll by default, which strips directories that start with "_".
+    // An empty .nojekyll file keeps Next's _next/ assets available.
+    writeFileSync(path.join(outDir, ".nojekyll"), "");
+  }
 } finally {
   restoreExisting();
 }
@@ -46,7 +61,3 @@ try {
 if (status !== 0) {
   process.exit(status);
 }
-
-// GitHub Pages runs Jekyll by default, which strips directories that start with "_".
-// An empty .nojekyll file keeps Next's _next/ assets available.
-writeFileSync(path.join(cwd, "out", ".nojekyll"), "");

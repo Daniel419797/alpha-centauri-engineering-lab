@@ -406,7 +406,7 @@ export was republished to the public mirror, and the mirror was verified.
 | `npx playwright test` (local pre-evaluation, against production `.next-verify` server on port 3100) | 21 passed in 12.3m (gift 7.5m): 10 `gift.spec.ts`, 10 `observatory.spec.ts`, 1 `pages-mirror.spec.ts`; new Full build journey 1.6m, mobile 1.1m |
 | EDID independent evaluation (`Evaluate -TaskId hardware-realism-full-build -BuilderId opencode-builder -EvaluatorId opencode-evaluator`) | Verdict `pass` (`20261231T164515222Z-hardware-realism-full-build`, `independent: true`, evaluated 2026-12-31T16:57:58Z): lint, typecheck, copy-punctuation-audit, docs-records-audit, hardware-reference-dossier, production-build, pages-static-export and browser-journeys all pass; browser adapter `20261231T164801220Z-browser` ran 21 passed in 9.9m against the fresh build |
 | Visual captures | `desktop-13-full-build.png` (showcase tower overview), `desktop-14-full-build-storage-focus.png` (M.2/board detail), `desktop-15-full-build-reset.png`, `desktop-16-full-build-power-focus.png` (PSU shroud click → Power delivery), `desktop-17-full-build-workload.png`, `desktop-18-assembled-after-full-build.png`, `mobile-08-full-build.png`; reviewed: tower upright and readable under the ink stage, GPU fans clear the fascia, storage close-up shows silkscreen and latches, no console errors, mobile overflow 0 |
-| `docs/operations.md` mirror drill | Fresh `out/` export published to `gh-pages`; Pages build `built`; route/asset HTTP 200s; unknown path 404; live browser smoke includes Full build with zero failed/external requests (details below) |
+| `docs/operations.md` mirror drill | Fresh `out/` export (69 files, 14 HTML) published to `gh-pages` commit `3c4becf`; live home HTTP 200 with fresh asset hashes (9/9) and Full build chunk; 13/13 public HTTP checks; 24/24 live browser checks including Full build with zero failed/external requests (details below) |
 
 ## Notes from verification
 
@@ -448,5 +448,44 @@ Independently evaluated `pass` (`20261231T164515222Z-hardware-realism-full-build
 `opencode-builder`, evaluator `opencode-evaluator`); browser adapter
 `20261231T164801220Z-browser` passed 21/21 journeys in 9.9m. EDID task
 `hardware-realism-full-build` is `complete`; `.edid` validation reports `Valid=True`,
-`TaskCount=4`, `OpenRepairs=0`. Public mirror publication and verification are recorded
-below after release.
+`TaskCount=4`, `OpenRepairs=0`. Public mirror publication and verification are recorded in
+the next section.
+
+## Public mirror verification (2026-12-31)
+
+Release sequence after the independent evaluation passed:
+
+1. Committed and pushed `main` at `1431f26` (`feat: reference-informed 3D hardware realism,
+   Full build tower view and release hygiene`), including code, tests, guards, docs,
+   `.edid` state/evidence and the credited `docs/research/` dossier and 12 study plates.
+2. Rebuilt the Pages export fresh with `NEXT_DIST_DIR=.next-pages; npm run build:pages`
+   (exit 0): `out/` has 69 files, 14 HTML, 0 `.jpg`/`.png`, `.nojekyll`, prefixed
+   `/alpha-centauri-engineering-lab/_next/` assets, no leftover `.server-backup`, and
+   `out/index.html` plus `out/_next/static/chunks/app/page-35f104ad600ffe29.js` contain
+   the Full build view (`AC-01 showcase build`).
+3. Published `out/` as a fresh orphan `gh-pages` commit
+   `3c4becf95f9d4a0ae31c1d30e7396c7f033569df` (69 files matching `out/`) and force-pushed
+   `origin/gh-pages` (`c425652...3c4becf`, forced update); `git ls-remote origin gh-pages`
+   confirms the same SHA.
+4. Waited for live Pages propagation: `https://daniel419797.github.io/alpha-centauri-engineering-lab/`
+   returned HTTP 200 (`Last-Modified: Thu, 31 Dec 2026 17:22:34 GMT`), its home HTML
+   referenced the same 9 prefixed asset URLs/hashes as the fresh `out/index.html`, and its
+   page chunk `/alpha-centauri-engineering-lab/_next/static/chunks/app/page-35f104ad600ffe29.js`
+   contained both `Full build` and `AC-01 showcase build`. An initial poll still saw the
+   previous build (`page-9834f416c7ed8abd.js`); the next poll after propagation matched.
+
+Live checks (scripts and logs kept in the local, gitignored `test-results/`):
+
+| Check | Observed result |
+|---|---|
+| `test-results/public-http-check.mjs` | 13/13 passed: `/`, `/signal/`, `/atlas/`, `/atlas/cpu/`, `/overlord/`, `/logbook/`, `/proxima/` each HTTP 200 with prefixed `_next` asset references; live home references the fresh export's asset hashes (local=9, live=9); every referenced home asset returns 200 (including CSS `21b883a2e54e809d.css` and webpack `ccb0709fd2680d3b.js`); `.nojekyll` 200; unknown path `/definitely-not-a-real-page/` returns HTTP 404 with the custom "Page not found / There's no page here." markup and prefixed assets |
+| `test-results/public-mirror-smoke.mjs` (system Chrome, SwiftShader, 1440x900) | 24/24 passed: home 200, hero heading, paper background `rgb(244, 239, 226)`, self-hosted fonts loaded with 4 font files requested from the mirror, 3D canvas attached; scrolled to `#machine`, clicked **Full build**, caption showed `AC-01 showcase build Full build · Illustrative simulation` and `aria-pressed="true"`, capture shows the upright showcase tower with case fans, tower cooler, vertical triple-fan GPU and cables, then returned to Assembled (`AC-01 concept board`); note dialog opened, rendered the new letter copy, closed with Escape; `/signal/`, `/atlas/`, `/atlas/memory/`, `/overlord/`, `/logbook/`, `/proxima/` each 200 with expected headings and zero horizontal overflow; unknown path 404 with custom copy; zero external requests, zero failed requests, no 4xx/5xx except the expected 404, and no unexpected console or page errors |
+| Live captures reviewed | `test-results/visual/review/public-full-build.png` (Full build tower rendered from the public mirror), `public-home.png` (hero, teaser board and updated copy), `public-404.png` |
+
+The unauthenticated GitHub Pages builds API (`/repos/.../pages/builds/latest`) returned
+HTTP 404 during this check, so a `status: built` record could not be read; deployment is
+evidenced instead by the live mirror serving the freshly exported asset hashes and the
+Full build chunk. Strongest evidenced state: implemented, locally verified by independent
+evaluation, and live on the public GitHub Pages mirror. Production-proven is not claimed
+(GitHub Actions remains billing-locked, physical GPU/touch/audio checks remain unrun, and
+the GitHub Dependabot advisory remains external).

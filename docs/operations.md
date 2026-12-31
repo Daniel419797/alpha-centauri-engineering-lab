@@ -67,7 +67,10 @@ Next.js 15 gift site: no backend, database, API routes, telemetry or paid servic
 - Restore procedure and last drill: clone the repository (or use the existing checkout),
   run `npm ci`, then `npm run build:pages`, publish `out/` as a fresh orphan `gh-pages` commit
   exactly as in `README.md`, and run the health check above against the public URL. Last
-  drilled on 2026-12-31 for the `hardware-realism-full-build` task: fresh `out/` export was
-  published to `gh-pages`, the Pages build reported `built`, all route/asset URLs returned
-  HTTP 200, an unknown path returned 404, and a browser smoke pass loaded the mirror with
-  zero failed or external requests (evidence in `docs/verification.md`).
+  drilled on 2026-12-31 for the `hardware-realism-full-build` task: fresh `out/` export (69
+  files, 14 HTML) was published to `gh-pages` commit
+  `3c4becf95f9d4a0ae31c1d30e7396c7f033569df`; live HTML matched all 9 asset hashes from the
+  fresh export and its page chunk contained the new Full build view; 13/13 HTTP checks
+  passed (routes and prefixed assets 200, `.nojekyll` 200, unknown path 404 with the custom
+  page); and a 24/24 live browser smoke pass covered Full build, the note dialog and all
+  routes with zero failed or external requests (evidence in `docs/verification.md`).

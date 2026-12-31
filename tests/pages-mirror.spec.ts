@@ -151,6 +151,17 @@ test("GitHub Pages export serves every route and asset under the project subpath
     await expect(page.locator("#hero-title")).toContainText("For the mind that takes");
     await expect(page.locator(".hero-tease-frame canvas")).toBeVisible({ timeout: 30_000 });
 
+    // The exported JS must be the current build, not a stale out/ folder: the
+    // Full build view only exists in the hardware-realism build.
+    await page.locator("#machine").scrollIntoViewIfNeeded();
+    const fullBuild = page.getByRole("button", { name: "Full build" });
+    await expect(fullBuild).toBeVisible({ timeout: 60_000 });
+    await fullBuild.click();
+    await expect(page.locator(".plate-caption")).toContainText("AC-01 showcase build");
+    await expect(fullBuild).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Assembled" }).click();
+    await expect(page.locator(".plate-caption")).toContainText("AC-01 concept board");
+
     await page.locator(".site-nav").getByRole("link", { name: "Signal Room" }).click();
     await expect(page).toHaveURL(/\/alpha-centauri-engineering-lab\/signal\/$/);
     await expect(page.locator("#signal-title")).toContainText("One thought");

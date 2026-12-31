@@ -38,7 +38,7 @@ Each milestone is a vertical slice with an observable result and its own verific
 | H3 Detailed board and parts | Rebuilt motherboard and six component models with realistic proportion, labels and small hardware | FR-2, FR-3, NFR-1 | Visual captures + browser journeys | Complete |
 | H4 Full build view | Third "Full build" view mounting the selectable board in a detailed showcase tower with fans, cooler, vertical GPU, shroud and cables | FR-4, NFR-1, NFR-2 | Full build browser journeys, mobile, reduced motion, fallback | Complete |
 | H5 Copy and release guards | Live source free of em/en dashes; release records current; repair packets resolved; guard scripts in `verify` | FR-5, FR-6 | `check:copy`, `check:docs`, docs review | Complete |
-| H6 Final verification and mirror | Full gate suite, independent evaluation, commit/push `main`, republish `out/` to `gh-pages`, public mirror smoke | FR-7, FR-8 | Harness Evaluate + public URL checks | In verification |
+| H6 Final verification and mirror | Full gate suite, independent evaluation, commit/push `main`, republish `out/` to `gh-pages`, public mirror smoke | FR-7, FR-8 | Harness Evaluate + public URL checks | Complete (`gh-pages` commit `3c4becf`, 13/13 HTTP checks, 24/24 live browser checks) |
 
 ### Risks and mitigations
 
