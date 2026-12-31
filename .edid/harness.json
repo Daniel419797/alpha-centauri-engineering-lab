@@ -2,7 +2,7 @@
   "version": 1,
   "default_mode": "adaptive",
   "repair_limit": 3,
-  "command_timeout_seconds": 600,
+  "command_timeout_seconds": 2400,
   "max_evidence_output_chars": 200000,
   "permissions": {
     "project_root_only": true,

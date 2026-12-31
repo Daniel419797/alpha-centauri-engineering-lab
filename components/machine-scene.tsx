@@ -49,7 +49,7 @@ type RouteDef = {
 const ROUTES: RouteDef[] = [
   {
     id: "memory",
-    color: "#ffb35e",
+    color: "#5c8dff",
     points: [
       [-1.0, 0.15, -0.75],
       [-0.5, 0.1, -0.75],
@@ -60,7 +60,7 @@ const ROUTES: RouteDef[] = [
   },
   {
     id: "storage",
-    color: "#ffb35e",
+    color: "#5c8dff",
     points: [
       [-2.2, 0.15, 0.78],
       [-2.2, 0.1, 1.4],
@@ -70,7 +70,7 @@ const ROUTES: RouteDef[] = [
   },
   {
     id: "fabric",
-    color: "#ffb35e",
+    color: "#5c8dff",
     points: [
       [-1.05, 0.15, 0.42],
       [-0.6, 0.1, 0.95],
@@ -82,7 +82,7 @@ const ROUTES: RouteDef[] = [
   },
   {
     id: "io",
-    color: "#ffb35e",
+    color: "#5c8dff",
     points: [
       [-3.36, 0.15, -0.55],
       [-4.05, 0.1, -0.95],
@@ -93,7 +93,7 @@ const ROUTES: RouteDef[] = [
   },
   {
     id: "power",
-    color: "#c9e36b",
+    color: "#f2c94c",
     points: [
       [-3.78, 0.15, -3.22],
       [-3.32, 0.1, -2.68],
@@ -338,7 +338,7 @@ function WorkloadLight({ running, reducedMotion }: { running: boolean; reducedMo
       intensity={16}
       distance={18}
       decay={2}
-      color="#ffae5c"
+      color="#5c8dff"
     />
   );
 }
@@ -374,7 +374,7 @@ function Dust({ reducedMotion }: { reducedMotion: boolean }) {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        color="#ffc98f"
+        color="#f4efe2"
         size={0.035}
         sizeAttenuation
         transparent
@@ -477,7 +477,7 @@ function SceneContents({
           <Lightformer
             form="rect"
             intensity={5}
-            color="#fff0da"
+            color="#f4efe2"
             position={[0, 6, 0]}
             rotation-x={Math.PI / 2}
             scale={[14, 9, 1]}
@@ -485,7 +485,7 @@ function SceneContents({
           <Lightformer
             form="rect"
             intensity={2.2}
-            color="#ffc48a"
+            color="#f2c94c"
             position={[-9, 2, 2]}
             rotation-y={Math.PI / 2}
             scale={[7, 5, 1]}
@@ -493,21 +493,21 @@ function SceneContents({
           <Lightformer
             form="rect"
             intensity={2.8}
-            color="#9cc0dd"
+            color="#5c8dff"
             position={[9, 3, -4]}
             rotation-y={-Math.PI / 2}
             scale={[7, 6, 1]}
           />
-          <Lightformer form="ring" intensity={2} color="#ffd9ac" position={[0, 3, -10]} scale={5} />
+          <Lightformer form="rect" intensity={2} color="#f4efe2" position={[0, 3, -10]} scale={[6, 3, 1]} />
         </group>
       </Environment>
 
-      <ambientLight intensity={0.34} color="#cbd8d1" />
+      <ambientLight intensity={0.34} color="#d8d2c4" />
       <directionalLight
         castShadow
         position={[-7, 12, 8]}
         intensity={2.3}
-        color="#ffe6cb"
+        color="#f4efe2"
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
         shadow-camera-left={-9}
@@ -519,16 +519,16 @@ function SceneContents({
         shadow-bias={-0.0004}
         shadow-normalBias={0.02}
       />
-      <directionalLight position={[9, 6, -7]} intensity={0.85} color="#8fb6d6" />
+      <directionalLight position={[9, 6, -7]} intensity={0.85} color="#5c8dff" />
       <WorkloadLight running={running} reducedMotion={reducedMotion} />
 
       {/* Fade the far edge of the workbench floor into the night backdrop. */}
-      <fog attach="fog" args={["#0b100d", 26, 47]} />
+      <fog attach="fog" args={["#141310", 26, 47]} />
 
       {/* workbench floor + contact shadow */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.26, 0]} receiveShadow>
         <planeGeometry args={[46, 46]} />
-        <meshStandardMaterial color="#0d100f" roughness={0.94} metalness={0.08} />
+        <meshStandardMaterial color="#141310" roughness={0.94} metalness={0.08} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.252, 0]}>
         <planeGeometry args={[19.5, 15.5]} />

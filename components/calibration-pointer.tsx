@@ -18,26 +18,26 @@ export function CalibrationPointer() {
         </div>
         <div className="post-note-copy">
           <p className="eyebrow">
-            <span className="eyebrow-index">04</span> AFTER THE NOTE
+            <span className="eyebrow-index">06</span> Calibration
           </p>
           <h2 id="calibration-pointer-title">
-            A note is a beginning. <em>Now calibrate.</em>
+            A small ceremony, <em>and a certificate.</em>
           </h2>
           <p>
-            Three small instruments stand between a good machine and a legendary one: tune
-            the clock, balance the fabric, seal the wax. The certificate is waiting for the
-            Schema Overlord.
+            Before you go: set the clock, balance the fabric, then press the wax seal until it sets.
+            Do all three and your certificate as Schema Overlord is ready — signed by Daniel and
+            made to be printed.
           </p>
         </div>
         <div className="post-note-actions">
           <Link className="btn btn-primary" href="/overlord">
             <Stamp size={16} aria-hidden="true" />
-            The Overlord&apos;s Calibration
+            The Overlord&rsquo;s Calibration
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <p className="post-note-meta">Certificate no. AC-2026-1225 · printable · about a minute</p>
+          <p className="post-note-meta">Certificate AC-2026-1225 · printable · about a minute</p>
           <Link className="post-note-alt" href="/logbook">
-            Or read the making-of Logbook <ArrowRight size={13} aria-hidden="true" />
+            Read how this gift came together in the Logbook <ArrowRight size={13} aria-hidden="true" />
           </Link>
         </div>
       </div>

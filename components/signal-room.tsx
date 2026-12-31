@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import dynamic from "next/dynamic";
 import {
@@ -29,7 +29,7 @@ const SignalScene = dynamic<SignalSceneProps>(() => import("./signal-scene"), {
   loading: () => (
     <div className="signal-scene-loading" role="status">
       <span className="signal-loader-ring" aria-hidden="true" />
-      <span>Tracing the signal…</span>
+      <span>Drawing the signal path…</span>
     </div>
   ),
 });
@@ -61,7 +61,7 @@ function SignalFallback({ chapter }: { chapter: SignalChapter }) {
     <div className="signal-fallback" data-testid="signal-fallback">
       <p className="fallback-note">
         <MonitorOff size={13} aria-hidden="true" />
-        3D view unavailable here — showing the signal schematic
+        3D isn&apos;t available here, so here&apos;s the flat diagram
       </p>
       <div className="signal-fallback-board" role="img" aria-label={`Schematic of the simulated signal path, now at chapter ${chapter.index}, ${chapter.title}`}>
         <div className="signal-fallback-flow">
@@ -81,7 +81,7 @@ function SignalFallback({ chapter }: { chapter: SignalChapter }) {
             );
           })}
         </div>
-        <span className="signal-fallback-board-tag">AC-01 · SIMULATED SIGNAL PATH · NOT TELEMETRY</span>
+        <span className="signal-fallback-board-tag">AC-01 · simulated signal path · not telemetry</span>
       </div>
     </div>
   );
@@ -230,22 +230,22 @@ export function SignalRoom() {
       ? "Signal received · simulated"
       : playing
         ? "Routing · simulated"
-        : "Signal room · simulated";
+        : "Paused · simulated";
 
   return (
     <div className="signal-room">
       <div className="signal-layout">
         <Reveal className="signal-copy">
           <p className="eyebrow">
-            <span className="eyebrow-index">03</span> THE SIGNAL ROOM · ILLUSTRATIVE SIMULATION
+            <span className="eyebrow-index">03</span> The Signal Room
           </p>
           <h1 id="signal-title">
             One thought, <em>end to end.</em>
           </h1>
           <p className="signal-lede">
-            Follow a single simulated keypress across the concept board — from the rear edge,
-            through the processor, memory and storage, and back out into the world. Five small
-            chapters, twenty-two illustrative seconds, nothing measured.
+            Follow one simulated keypress across the board — in from the rear edge, through the
+            processor, memory and storage, and back out again. Five short chapters, 22 seconds,
+            and nothing measured: just a slow-motion look at a very fast thought.
           </p>
 
           <ol className="signal-chapters" aria-label="Signal chapters">
@@ -273,8 +273,8 @@ export function SignalRoom() {
           </ol>
 
           <p className="signal-fine">
-            Simulated passage only — copper → signal-lime marks the illustrative path. No hardware
-            is measured or monitored.
+            Everything here is illustrative. The colour change along the path is a reading aid,
+            not telemetry.
           </p>
         </Reveal>
 
@@ -286,18 +286,13 @@ export function SignalRoom() {
                 {statusLabel}
               </span>
               <span className="signal-stage-chapter">
-                CHAPTER {chapter.index} / {String(SIGNAL_CHAPTERS.length).padStart(2, "0")} ·{" "}
+                Chapter {chapter.index} / {String(SIGNAL_CHAPTERS.length).padStart(2, "0")} ·{" "}
                 <strong>{chapter.title}</strong>
               </span>
-              <span className="signal-stage-tag">SIMULATED · 22 SEC</span>
+              <span className="signal-stage-tag">Simulated · 22 sec</span>
             </div>
 
             <div className="signal-stage" ref={stageRef}>
-              <span className="draft-corner draft-corner-tl" aria-hidden="true" />
-              <span className="draft-corner draft-corner-tr" aria-hidden="true" />
-              <span className="draft-corner draft-corner-bl" aria-hidden="true" />
-              <span className="draft-corner draft-corner-br" aria-hidden="true" />
-
               {sceneFailed ? (
                 <SignalFallback chapter={chapter} />
               ) : (
@@ -316,7 +311,7 @@ export function SignalRoom() {
                   {chapter.index}
                 </span>
                 <div>
-                  <p className="mono-label">NOW ROUTING · {chapter.marker}</p>
+                  <p className="mono-label">Now tracing · {chapter.marker}</p>
                   <p className="signal-caption" aria-live="polite" aria-atomic="true">
                     {chapter.caption}
                   </p>
@@ -400,7 +395,7 @@ export function SignalRoom() {
                   {formatSignalMs(ms)} <i>/</i> 00:22
                 </span>
                 <span className="signal-mode">
-                  {completed || endReached ? "COMPLETE" : playing ? "RUNNING" : "PAUSED"} · SIMULATED
+                  {completed || endReached ? "Complete" : playing ? "Running" : "Paused"} · simulated
                 </span>
                 <button type="button" className="signal-prevchap" onClick={() => jumpToChapter(chapterIndex - 1)} disabled={chapterIndex === 0}>
                   <ChevronLeft size={13} aria-hidden="true" /> Prev
@@ -425,12 +420,12 @@ export function SignalRoom() {
           <div className="signal-result" role="status" aria-live="polite">
             {completed || endReached ? (
               <p className="signal-result-ok">
-                <span aria-hidden="true">✦</span> Signal received — the machine replied. The path
-                is illustrative; the curiosity is not.
+                Signal received. The machine replied. The path is only an illustration; the
+                curiosity is real.
               </p>
             ) : (
               <p className="signal-result-hint">
-                Press play, scrub the timeline, or step chapter by chapter. Your place is saved in
+                Press play, drag the timeline or step through the chapters. Your place is saved in
                 this browser only.
               </p>
             )}
@@ -443,7 +438,7 @@ export function SignalRoom() {
           index="04"
           title="The Overlord's Calibration"
           href="/overlord"
-          blurb="Three instruments, one wax seal, and a printable certificate for the Schema Overlord."
+          blurb="Three small settings, one wax seal, and a certificate made out to the Schema Overlord."
         />
       </Reveal>
     </div>

@@ -70,7 +70,7 @@ function SignalBeacon({
   const ringRef = useRef<THREE.Mesh>(null);
   const lightRef = useRef<THREE.PointLight>(null);
   const [x, y, z] = CHAPTER_BEACONS[focus];
-  const color = chapterIndex >= 3 ? "#c9e36b" : "#ffc27d";
+  const color = chapterIndex >= 3 ? "#f2c94c" : "#5c8dff";
 
   useFrame(({ clock }) => {
     const t = clock.elapsedTime;
@@ -126,18 +126,18 @@ function SceneContents({ focus, chapterIndex, reducedMotion }: Omit<SignalSceneP
     <>
       <Environment resolution={128} frames={1}>
         <group rotation={[-Math.PI / 3, 0, 0]}>
-          <Lightformer form="rect" intensity={4.8} color="#fff0da" position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[14, 9, 1]} />
-          <Lightformer form="rect" intensity={2.2} color="#ffc48a" position={[-9, 2, 2]} rotation-y={Math.PI / 2} scale={[7, 5, 1]} />
-          <Lightformer form="rect" intensity={2.6} color="#9cc0dd" position={[9, 3, -4]} rotation-y={-Math.PI / 2} scale={[7, 6, 1]} />
+          <Lightformer form="rect" intensity={4.8} color="#f4efe2" position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[14, 9, 1]} />
+          <Lightformer form="rect" intensity={2.2} color="#f2c94c" position={[-9, 2, 2]} rotation-y={Math.PI / 2} scale={[7, 5, 1]} />
+          <Lightformer form="rect" intensity={2.6} color="#5c8dff" position={[9, 3, -4]} rotation-y={-Math.PI / 2} scale={[7, 6, 1]} />
         </group>
       </Environment>
-      <ambientLight intensity={0.36} color="#cbd8d1" />
-      <directionalLight position={[-7, 12, 8]} intensity={2.15} color="#ffe6cb" />
-      <directionalLight position={[9, 6, -7]} intensity={0.85} color="#8fb6d6" />
-      <fog attach="fog" args={["#0a0d0b", 24, 46]} />
+      <ambientLight intensity={0.36} color="#d8d2c4" />
+      <directionalLight position={[-7, 12, 8]} intensity={2.15} color="#f4efe2" />
+      <directionalLight position={[9, 6, -7]} intensity={0.85} color="#5c8dff" />
+      <fog attach="fog" args={["#141310", 24, 46]} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.26, 0]}>
         <planeGeometry args={[46, 46]} />
-        <meshStandardMaterial color="#0c100e" roughness={0.95} metalness={0.06} />
+        <meshStandardMaterial color="#141310" roughness={0.95} metalness={0.06} />
       </mesh>
       <Board />
       <CpuModel {...shared} active={focus === "cpu"} />

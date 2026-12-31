@@ -13,12 +13,10 @@ export type AtlasPlate = {
   subtitle: string;
   body: string;
   meta: AtlasMeta[];
-  fieldNote: string;
   quote: string;
   quoteAttribution: string;
-  artCaption: string;
-  artRight: [string, string, string];
-  filmLabel: string;
+  /** Short name used in lists, captions and the filmstrip. */
+  shortLabel: string;
 };
 
 export const ATLAS_PLATES: AtlasPlate[] = [
@@ -28,21 +26,17 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     titleLead: "Central",
     titleEm: "Processor",
     subtitle: "The part that decides what happens next.",
-    body: "A small city of logic gates, cache, and clock trees. It fetches instructions, keeps the hot facts close, and hands the rest of the machine its marching orders.",
+    body: "A processor fetches instructions, works out what they mean and carries them out. Cores, registers, caches and control logic turn a clock into decisions — billions of them a second, none of them impatient.",
     meta: [
-      { label: "ROLE", value: "Instruction execution" },
-      { label: "SOCKET", value: "LGA-style · FC-LGA / 01" },
-      { label: "SIGNAL", value: "CLOCK → FETCH → RETIRE" },
-      { label: "CONNECTS TO", value: "MEMORY ↔ PCIe ↔ FABRIC" },
+      { label: "Role", value: "Instruction execution" },
+      { label: "Socket", value: "LGA-style · FC-LGA / 01" },
+      { label: "Signal", value: "Clock → fetch → retire" },
+      { label: "Connects to", value: "Memory, PCIe, chipset" },
     ],
-    fieldNote:
-      "Lift the lid, and the whole machine starts asking better questions.",
     quote:
-      "Lift the lid, and the whole machine starts asking better questions.",
-    quoteAttribution: "SCHEMA OVERLORD · NOTE 01",
-    artCaption: "PLATE 01 / PROCESSOR",
-    artRight: ["FIG. 01", "SCALE 4:1", "OBSERVATORY ARCHIVE"],
-    filmLabel: "Processor",
+      "It only ever does one small thing at a time, very quickly. The trick is deciding what that thing should be.",
+    quoteAttribution: "Daniel · note 01",
+    shortLabel: "Processor",
   },
   {
     id: "memory",
@@ -50,21 +44,17 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     titleLead: "System",
     titleEm: "Memory",
     subtitle: "The desk where the working set stays open.",
-    body: "Two populated DIMMs, four slots and room to grow. RAM holds the instructions and data in use right now — fast, volatile, and close to the cores that need it.",
+    body: "Two populated DIMMs, four slots and room to grow. RAM holds the instructions and data in use right now. It is fast, it sits close to the cores, and it forgets everything the moment the power goes.",
     meta: [
-      { label: "ROLE", value: "Active working state" },
-      { label: "FORM", value: "Dual-channel DIMMs · DDR5" },
-      { label: "SIGNAL", value: "ROW → BANK → COLUMN" },
-      { label: "CONNECTS TO", value: "PROCESSOR MEMORY CONTROLLER" },
+      { label: "Role", value: "Active working state" },
+      { label: "Form", value: "Dual-channel DIMMs · DDR5" },
+      { label: "Signal", value: "Row → bank → column" },
+      { label: "Connects to", value: "Processor memory controller" },
     ],
-    fieldNote:
-      "A small desk, kept deliberately close. Whatever is being worked on lives within arm's reach.",
     quote:
-      "A small desk, kept deliberately close. Whatever is being worked on lives within arm's reach.",
-    quoteAttribution: "SCHEMA OVERLORD · NOTE 02",
-    artCaption: "PLATE 02 / MEMORY",
-    artRight: ["FIG. 02", "SCALE 3:1", "OBSERVATORY ARCHIVE"],
-    filmLabel: "Memory",
+      "Fast, forgetful and always close at hand. More like a good desk than a filing cabinet — whatever you're working on right now stays within reach.",
+    quoteAttribution: "Daniel · note 02",
+    shortLabel: "Memory",
   },
   {
     id: "storage",
@@ -72,21 +62,16 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     titleLead: "NVMe",
     titleEm: "Storage",
     subtitle: "Where the answer stays after the lights go out.",
-    body: "An M.2 2280 drive that talks to the CPU over PCI Express. Its controller spreads requests across flash channels and commits data to NAND so nothing is lost when power goes away.",
+    body: "An M.2 2280 drive that talks to the processor over PCI Express. Its controller spreads requests across flash channels and commits data to NAND, so the good idea is still there tomorrow morning.",
     meta: [
-      { label: "ROLE", value: "Persistent data" },
-      { label: "FORM", value: "M.2 2280 · PCIe ×4" },
-      { label: "SIGNAL", value: "HOST → CONTROLLER → NAND" },
-      { label: "CONNECTS TO", value: "PCIe LANES · CHIPSET" },
+      { label: "Role", value: "Persistent data" },
+      { label: "Form", value: "M.2 2280 · PCIe ×4" },
+      { label: "Signal", value: "Host → controller → NAND" },
+      { label: "Connects to", value: "PCIe lanes · chipset" },
     ],
-    fieldNote:
-      "Memory forgets by design. Storage is the promise that the good idea will still be there tomorrow.",
-    quote:
-      "Memory forgets by design. Storage is the promise that the good idea will still be there tomorrow.",
-    quoteAttribution: "SCHEMA OVERLORD · NOTE 03",
-    artCaption: "PLATE 03 / NVMe STORAGE",
-    artRight: ["FIG. 03", "SCALE 2.5:1", "OBSERVATORY ARCHIVE"],
-    filmLabel: "Storage",
+    quote: "Memory forgets on purpose. Storage is where the good idea is still waiting tomorrow.",
+    quoteAttribution: "Daniel · note 03",
+    shortLabel: "NVMe storage",
   },
   {
     id: "fabric",
@@ -94,21 +79,16 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     titleLead: "Chipset",
     titleEm: "Fabric",
     subtitle: "The crossroads every signal has to negotiate.",
-    body: "The chipset fans out PCIe lanes, storage links and USB ports while direct CPU links carry the fastest traffic. Modern machines use many links and protocols — never one universal bus.",
+    body: "The chipset fans out PCIe lanes, storage links and USB ports, while direct processor links carry the fastest traffic. Modern machines use plenty of links and protocols. There is no single universal bus.",
     meta: [
-      { label: "ROLE", value: "Data movement" },
-      { label: "FORM", value: "Chipset with active cooler" },
-      { label: "SIGNAL", value: "PCIe · USB · STORAGE LINKS" },
-      { label: "CONNECTS TO", value: "CPU ↔ DEVICES ↔ EDGE" },
+      { label: "Role", value: "Data movement" },
+      { label: "Form", value: "Chipset with active cooler" },
+      { label: "Signal", value: "PCIe · USB · storage links" },
+      { label: "Connects to", value: "Processor · devices · edge" },
     ],
-    fieldNote:
-      "No single road carries everything. The art is in knowing which lane each conversation belongs on.",
-    quote:
-      "No single road carries everything. The art is in knowing which lane each conversation belongs on.",
-    quoteAttribution: "SCHEMA OVERLORD · NOTE 04",
-    artCaption: "PLATE 04 / CHIPSET FABRIC",
-    artRight: ["FIG. 04", "SCALE 3:1", "OBSERVATORY ARCHIVE"],
-    filmLabel: "Fabric",
+    quote: "No single road carries everything. Most of the work is choosing the right lane.",
+    quoteAttribution: "Daniel · note 04",
+    shortLabel: "Chipset fabric",
   },
   {
     id: "io",
@@ -116,21 +96,16 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     titleLead: "Rear",
     titleEm: "I/O",
     subtitle: "The edge where the machine meets the world.",
-    body: "USB-C, USB-A, RJ45, HDMI and audio, each with its own controller and PHY. DMA and interrupts move bytes without making the CPU babysit every one of them.",
+    body: "USB-C, USB-A, RJ45, HDMI and audio, each with its own controller and physical layer. DMA and interrupts move the bytes so the processor doesn't have to babysit every one of them.",
     meta: [
-      { label: "ROLE", value: "External communication" },
-      { label: "FORM", value: "USB-C · USB-A · RJ45 · HDMI · AUDIO" },
-      { label: "SIGNAL", value: "DEVICE → CONTROLLER → MEMORY" },
-      { label: "CONNECTS TO", value: "THE OUTSIDE WORLD" },
+      { label: "Role", value: "External communication" },
+      { label: "Form", value: "USB-C · USB-A · RJ45 · HDMI · audio" },
+      { label: "Signal", value: "Device → controller → memory" },
+      { label: "Connects to", value: "The outside world" },
     ],
-    fieldNote:
-      "Every conversation with the outside world starts and ends right here, at the edge of the board.",
-    quote:
-      "Every conversation with the outside world starts and ends right here, at the edge of the board.",
-    quoteAttribution: "SCHEMA OVERLORD · NOTE 05",
-    artCaption: "PLATE 05 / REAR I/O",
-    artRight: ["FIG. 05", "SCALE 2:1", "OBSERVATORY ARCHIVE"],
-    filmLabel: "Rear I/O",
+    quote: "Every conversation with the outside world starts and ends at the edge of the board.",
+    quoteAttribution: "Daniel · note 05",
+    shortLabel: "Rear I/O",
   },
   {
     id: "power",
@@ -138,21 +113,17 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     titleLead: "Power",
     titleEm: "Delivery",
     subtitle: "Energy, tamed before it reaches the silicon.",
-    body: "Voltage regulator modules step incoming power down into stable rails for the CPU, memory and chipset. Power and heat set the ceiling on what sustained performance is even possible.",
+    body: "Voltage regulator modules step incoming power down into steady rails for the processor, memory and chipset. Power and heat set the ceiling on how much sustained performance is actually possible.",
     meta: [
-      { label: "ROLE", value: "Regulated energy" },
-      { label: "FORM", value: "Multi-phase VRM · heatsink · caps" },
-      { label: "SIGNAL", value: "12 V IN → REGULATED RAILS OUT" },
-      { label: "CONNECTS TO", value: "CPU · MEMORY · CHIPSET RAILS" },
+      { label: "Role", value: "Regulated energy" },
+      { label: "Form", value: "Multi-phase VRM · heatsink · caps" },
+      { label: "Signal", value: "12 V in → regulated rails out" },
+      { label: "Connects to", value: "Processor · memory · chipset rails" },
     ],
-    fieldNote:
-      "Every fast thing on the board depends on something slower, steadier and quietly well built underneath.",
     quote:
       "Every fast thing on the board depends on something slower, steadier and quietly well built underneath.",
-    quoteAttribution: "SCHEMA OVERLORD · NOTE 06",
-    artCaption: "PLATE 06 / POWER DELIVERY",
-    artRight: ["FIG. 06", "SCALE 3:1", "OBSERVATORY ARCHIVE"],
-    filmLabel: "Power",
+    quoteAttribution: "Daniel · note 06",
+    shortLabel: "Power delivery",
   },
 ];
 

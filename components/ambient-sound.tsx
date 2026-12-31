@@ -179,7 +179,7 @@ export function AmbientSound() {
         </span>
         <span className="ambient-toggle-text">
           Ambient sound
-          <small>{supported ? (on ? "On · fan hum + relay clicks" : "Off · press to listen") : "Not available in this browser"}</small>
+          <small>{supported ? (on ? "On · fan hum and relay clicks" : "Off · press to listen") : "Not available in this browser"}</small>
         </span>
       </button>
     </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { type ReactNode, useEffect, useMemo, useRef } from "react";
@@ -83,7 +83,7 @@ export function useGlow(
   hovered: boolean,
   running: boolean,
   reducedMotion: boolean,
-  color = "#ffb35e",
+  color = "#5c8dff",
   options: GlowOptions = {},
 ) {
   const material = useMemo(
@@ -130,20 +130,20 @@ export function Capacitor({
     <group position={position}>
       <mesh castShadow position={[0, height / 2, 0]}>
         <cylinderGeometry args={[radius, radius, height, 20]} />
-        <meshStandardMaterial color="#1c2120" metalness={0.55} roughness={0.34} />
+        <meshStandardMaterial color="#1b1e26" metalness={0.55} roughness={0.34} />
       </mesh>
       <mesh position={[0, height + 0.008, 0]}>
         <cylinderGeometry args={[radius * 0.9, radius * 0.9, 0.024, 20]} />
-        <meshStandardMaterial color="#c5cacf" metalness={1} roughness={0.3} />
+        <meshStandardMaterial color="#d5d0c2" metalness={1} roughness={0.3} />
       </mesh>
       <mesh position={[0, height + 0.024, 0]}>
         <cylinderGeometry args={[radius * 0.42, radius * 0.42, 0.012, 16]} />
-        <meshStandardMaterial color="#282d2c" metalness={0.6} roughness={0.42} />
+        <meshStandardMaterial color="#262a33" metalness={0.6} roughness={0.42} />
       </mesh>
       {radius >= 0.14 && (
         <mesh position={[radius * 0.58, height + 0.021, 0]}>
           <boxGeometry args={[radius * 0.36, 0.008, radius * 0.52]} />
-          <meshStandardMaterial color="#e3a873" roughness={0.5} />
+          <meshStandardMaterial color="#f2c94c" roughness={0.5} />
         </mesh>
       )}
     </group>

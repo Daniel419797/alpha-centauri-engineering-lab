@@ -45,7 +45,7 @@ function SceneLoader() {
   return (
     <div className="scene-loader" role="status">
       <span className="scene-loader-ring" aria-hidden="true" />
-      <span>Calibrating optics…</span>
+      <span>Loading the board…</span>
     </div>
   );
 }
@@ -82,7 +82,7 @@ function FallbackSchematic({
     <div className="fallback-schematic" data-testid="machine-fallback">
       <p className="fallback-note">
         <MonitorOff size={13} aria-hidden="true" />
-        3D view unavailable here — showing the schematic
+        3D isn&apos;t available here, so here&apos;s the flat diagram
       </p>
       <div
         className={`fallback-board ${running ? "is-running" : ""}`}
@@ -93,7 +93,7 @@ function FallbackSchematic({
           α
         </span>
         <span className="fallback-board-tag" aria-hidden="true">
-          ALPHA CENTAURI · AC-01
+          Alpha Centauri · AC-01
         </span>
         {HARDWARE.map((part) => (
           <button
@@ -128,7 +128,7 @@ function arcPath(cx: number, cy: number, radius: number, fromDeg: number, toDeg:
 
 const GAUGE_TICKS = Array.from({ length: 13 }, (_, index) => -120 + index * 20);
 
-/** Engraved brass gauge; a restyled, still-accessible meter. */
+/** A printed dial on paper: readable, honest about being a readout, not a brass prop. */
 function Gauge({
   label,
   value,
@@ -138,15 +138,14 @@ function Gauge({
 }: {
   label: string;
   value: number;
-  tone: "copper" | "lime";
+  tone: "cobalt" | "yellow";
   active: boolean;
   caption: string;
 }) {
   const clamped = Math.min(100, Math.max(0, value));
   const valueAngle = -120 + (clamped / 100) * 240;
-  const needleTip = polar(60, 60, 37, valueAngle);
+  const needleTip = polar(60, 60, 36, valueAngle);
   const needleTail = polar(60, 60, 9, valueAngle + 180);
-  const gradId = `gauge-brass-${tone}`;
   return (
     <div className={`workload-meter gauge gauge-${tone} ${active ? "is-active" : ""}`}>
       <div
@@ -159,23 +158,15 @@ function Gauge({
         aria-valuetext={`${value} percent, simulated`}
       >
         <svg viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#6e5232" />
-              <stop offset="28%" stopColor="#d8b278" />
-              <stop offset="52%" stopColor="#f1d4a2" />
-              <stop offset="74%" stopColor="#b0854e" />
-              <stop offset="100%" stopColor="#5c4529" />
-            </linearGradient>
-            <radialGradient id={`${gradId}-well`} cx="50%" cy="38%" r="70%">
-              <stop offset="0%" stopColor="#1d2320" />
-              <stop offset="72%" stopColor="#0d1210" />
-              <stop offset="100%" stopColor="#080b0a" />
-            </radialGradient>
-          </defs>
-          <circle cx="60" cy="60" r="56" fill={`url(#${gradId})`} />
-          <circle cx="60" cy="60" r="50" fill={`url(#${gradId}-well)`} stroke="rgba(0,0,0,0.55)" strokeWidth="1.5" />
-          <path d={arcPath(60, 60, 43, -120, 120)} fill="none" stroke="rgba(241,236,225,0.16)" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="60" cy="60" r="56" className="gauge-rim" />
+          <circle cx="60" cy="60" r="50" className="gauge-well" />
+          <path
+            d={arcPath(60, 60, 43, -120, 120)}
+            fill="none"
+            className="gauge-track"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
           <path
             className="gauge-arc"
             d={arcPath(60, 60, 43, -120, Math.max(-119.5, valueAngle))}
@@ -199,11 +190,19 @@ function Gauge({
               />
             );
           })}
-          <line x1={needleTail.x} y1={needleTail.y} x2={needleTip.x} y2={needleTip.y} className="gauge-needle" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="60" cy="60" r="6" fill={`url(#${gradId})`} stroke="rgba(0,0,0,0.5)" strokeWidth="1" />
-          <circle cx="60" cy="60" r="2" fill="#161a17" />
-          <text x="60" y="32" textAnchor="middle" className="gauge-engraving">
-            AC · {tone === "copper" ? "LOAD" : "MEM"}
+          <line
+            x1={needleTail.x}
+            y1={needleTail.y}
+            x2={needleTip.x}
+            y2={needleTip.y}
+            className="gauge-needle"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <circle cx="60" cy="60" r="6" className="gauge-hub" />
+          <circle cx="60" cy="60" r="2" className="gauge-hub-pin" />
+          <text x="60" y="31" textAnchor="middle" className="gauge-label-svg">
+            {tone === "cobalt" ? "Load" : "Memory"}
           </text>
         </svg>
         <span className="gauge-value" aria-hidden="true">
@@ -353,16 +352,16 @@ export function MachineSection() {
           <div className="section-head">
             <div className="section-head-copy">
               <p className="eyebrow">
-                <span className="eyebrow-index">01</span> THE MACHINE
+                <span className="eyebrow-index">02</span> The machine
               </p>
               <h2 id="machine-title">
                 Take it <em>apart.</em>
               </h2>
             </div>
             <p className="section-lede">
-              A concept motherboard, modelled and lit in real time. Orbit it, pull it
-              open, inspect any of its six systems — then run a simulated workload and
-              watch the signals move.
+              A concept motherboard, drawn in code and lit in your browser — made for you to turn
+              over, pull apart and explore. Read up on any of its six parts, or run the simulated
+              workload and watch the signals travel.
             </p>
           </div>
         </Reveal>
@@ -370,10 +369,6 @@ export function MachineSection() {
         <Reveal delay={90}>
           <div className="workbench">
             <div className={`workbench-stage ${receiving ? "is-receiving" : ""}`}>
-              <span className="draft-corner draft-corner-tl" aria-hidden="true" />
-              <span className="draft-corner draft-corner-tr" aria-hidden="true" />
-              <span className="draft-corner draft-corner-bl" aria-hidden="true" />
-              <span className="draft-corner draft-corner-br" aria-hidden="true" />
               <div className="stage-topbar">
                 <div className="stage-status">
                   <span
@@ -382,10 +377,10 @@ export function MachineSection() {
                   />
                   <span>
                     {sceneFailed
-                      ? "Schematic mode"
+                      ? "Schematic view"
                       : running
-                        ? "Workload · simulated"
-                        : "System ready"}
+                        ? "Simulated workload"
+                        : "Ready"}
                   </span>
                 </div>
                 <div className="stage-tools">
@@ -441,18 +436,18 @@ export function MachineSection() {
                   </SceneBoundary>
                 )}
                 <div className="plate-caption" aria-hidden="true">
-                  <strong>PLATE 01 — LIVE WORKBENCH</strong>
+                  <strong>AC-01 concept board</strong>
                   <span>
-                    AC-01 · {view === "exploded" ? "EXPLODED" : "ASSEMBLED"} ·{" "}
-                    {tourActive ? "GUIDED TOUR" : "ILLUSTRATIVE SIMULATION"}
+                    {view === "exploded" ? "Exploded view" : "Assembled"} ·{" "}
+                    {tourActive ? "Guided tour" : "Illustrative simulation"}
                   </span>
                 </div>
               </div>
 
               <p className="stage-hint">
                 <MousePointer2 size={12} aria-hidden="true" />
-                Drag to orbit <i aria-hidden="true" /> Pinch or Ctrl + scroll to zoom{" "}
-                <i aria-hidden="true" /> Click a component or choose one below
+                Drag to turn <i aria-hidden="true" /> Pinch or Ctrl + scroll to zoom{" "}
+                <i aria-hidden="true" /> Click a part or pick one below
               </p>
             </div>
 
@@ -460,7 +455,7 @@ export function MachineSection() {
               <div className="tour-bar" role="group" aria-label="Guided workbench tour">
                 <div className="tour-bar-copy">
                   <p className="mono-label">
-                    GUIDED TOUR <span aria-hidden="true">·</span> STOP {tourStep + 1} OF{" "}
+                    Guided tour <span aria-hidden="true">·</span> stop {tourStep + 1} of{" "}
                     {HARDWARE.length}
                   </p>
                   <h3 className="tour-title">
@@ -509,7 +504,7 @@ export function MachineSection() {
 
             <div className="workbench-tools">
               <div className="part-chips-head">
-                <p className="mono-label">INSPECT A COMPONENT — SIX SYSTEMS</p>
+                <p className="mono-label">Choose a part</p>
                 {tourActive ? (
                   <span className="tour-running-pill">
                     <span className="status-dot" aria-hidden="true" />
@@ -555,7 +550,9 @@ export function MachineSection() {
             <div className="workbench-lower">
               <article className="inspector-card" aria-labelledby="inspector-name">
                 <div className="inspector-top">
-                  <p className="mono-label">SPECIMEN {part.index} / 06</p>
+                  <p className="mono-label">
+                    Part {part.index} of {String(HARDWARE.length).padStart(2, "0")}
+                  </p>
                   <p className="mono-label inspector-top-right">{part.short}</p>
                 </div>
                 <p className="inspector-role">{part.role}</p>
@@ -572,10 +569,7 @@ export function MachineSection() {
                     </div>
                   ))}
                 </dl>
-                <p className="inspector-signal">
-                  <span aria-hidden="true">✦</span>
-                  {part.signal}
-                </p>
+                <p className="inspector-signal">{part.signal}</p>
               </article>
 
               <aside
@@ -592,9 +586,9 @@ export function MachineSection() {
                 )}
                 <div className="workload-head">
                   <div>
-                    <p className="mono-label">WORKLOAD DEMO · BRASS INSTRUMENTS</p>
+                    <p className="mono-label">Simulated workload</p>
                     <h3 id="workload-title" className="workload-title">
-                      {running ? "Routing signals." : "Machine at rest."}
+                      {running ? "Moving signals." : "Nothing running."}
                     </h3>
                   </div>
                   <button
@@ -627,14 +621,14 @@ export function MachineSection() {
                   <Gauge
                     label="Processing load"
                     value={load}
-                    tone="copper"
+                    tone="cobalt"
                     active={running}
                     caption="Simulated · 0–100"
                   />
                   <Gauge
                     label="Memory in use"
                     value={memory}
-                    tone="lime"
+                    tone="yellow"
                     active={running}
                     caption="Simulated · 0–100"
                   />
@@ -644,7 +638,7 @@ export function MachineSection() {
                   <div>
                     <span>Data lanes</span>
                     <b className={running ? "is-hot" : ""}>
-                      {running ? "Active" : "Resting"}
+                      {running ? "Busy" : "Quiet"}
                     </b>
                   </div>
                   <div>
@@ -656,18 +650,18 @@ export function MachineSection() {
                   <div>
                     <span>Power rails</span>
                     <b className={running ? "is-hot" : ""}>
-                      {running ? "High draw" : "Steady"}
+                      {running ? "Drawing more" : "Steady"}
                     </b>
                   </div>
                 </div>
 
                 <p className="workload-state" role="status" aria-live="polite">
                   {running
-                    ? "Workload running — signals are being routed across the model."
-                    : "Idle. Press Run workload to simulate activity."}
+                    ? "Demo running. The lines on the board are lighting up."
+                    : "Nothing running. Press Run workload to start the demo."}
                 </p>
                 <p id="workload-fine" className="fineprint">
-                  Illustrative system model — simulated activity, not hardware telemetry.
+                  Simulated values only — an illustration, not hardware telemetry.
                 </p>
               </aside>
             </div>

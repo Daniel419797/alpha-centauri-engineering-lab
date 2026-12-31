@@ -1,16 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
-      <stop offset="0" stop-color="#1d221e"/>
-      <stop offset="1" stop-color="#0a0c0b"/>
-    </radialGradient>
-    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffd09a"/>
-      <stop offset="1" stop-color="#d4864a"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <circle cx="32" cy="32" r="25" fill="none" stroke="#e59b5e" stroke-opacity=".38" stroke-width="1.2"/>
-  <circle cx="32" cy="32" r="19" fill="none" stroke="#f1ece1" stroke-opacity=".16" stroke-width="1" stroke-dasharray="2 4"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="url(#copper)">α</text>
+  <rect width="64" height="64" rx="12" fill="#2547d0" />
+  <text x="32" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#f4efe2">α</text>
+  <circle cx="50" cy="15" r="5" fill="#f2c94c" />
 </svg>

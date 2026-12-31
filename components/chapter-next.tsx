@@ -10,7 +10,7 @@ type ChapterNextProps = {
 };
 
 /** A quiet full-width hand-off from one chapter to the next. */
-export function ChapterNext({ index, title, href, blurb, kicker = "Next chapter" }: ChapterNextProps) {
+export function ChapterNext({ index, title, href, blurb, kicker = "Next" }: ChapterNextProps) {
   return (
     <div className="chapter-next">
       <p className="chapter-next-kicker">

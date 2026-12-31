@@ -106,13 +106,14 @@ test("hero, observatory sections and the real-time 3D workbench load cleanly", a
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
 
   await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(page.locator("#hero-title")).toContainText("For the mind");
+  await expect(page.locator("#hero-title")).toContainText("For the mind that takes");
   await expect(page.locator("#hero-title")).toContainText("things apart.");
-  await expect(page.locator(".hero .eyebrow")).toContainText("FROM DANIEL");
-  await expect(page.locator(".hero .eyebrow")).toContainText("CHRISTMAS 2026");
-  await expect(page.getByRole("link", { name: /Explore the machine/i })).toBeVisible();
+  await expect(page.locator(".hero .eyebrow")).toContainText("From Daniel");
+  await expect(page.locator(".hero .eyebrow")).toContainText("Christmas 2026");
+  await expect(page.getByRole("link", { name: /Open the workbench/i })).toBeVisible();
   await expect(page.getByRole("button", { name: /Read your note/i })).toBeVisible();
-  await expect(page.locator(".hero-meta")).toContainText("SCHEMA OVERLORD");
+  await expect(page.locator(".hero-meta")).toContainText("Schema Overlord");
+  await expect(page.locator(".hero-meta")).toContainText("Alpha Centauri · Engineering Division");
   await page.waitForTimeout(1800);
   await shot(page, "desktop-01-hero");
 
@@ -121,12 +122,12 @@ test("hero, observatory sections and the real-time 3D workbench load cleanly", a
   await expect(page.locator("#machine .reveal").last()).toHaveClass(/is-visible/);
   await expectSceneReady(page);
   await expect(page.locator("[data-testid='machine-fallback']")).toHaveCount(0);
-  await expect(page.locator(".stage-status")).toContainText("System ready");
+  await expect(page.locator(".stage-status")).toContainText("Ready");
   await shot(page, "desktop-02-machine-overview", page.locator(".workbench-stage"));
 
-  // Console section lives on parchment with a real prompt.
+  // Console section lives on paper with a real prompt.
   await revealSection(page, "#console");
-  await expect(page.locator("#console-title")).toContainText("Ask the");
+  await expect(page.locator("#console-title")).toContainText("A terminal for");
   await expect(page.locator(".console-window")).toBeVisible();
   await shot(page, "desktop-03-console", page.locator("#console"));
 
@@ -222,9 +223,9 @@ test("the simulated workload runs, announces status and resets to idle", async (
   await expect(runButton).toBeEnabled();
   await expect(loadMeter).toHaveAttribute("aria-valuenow", "24");
   await expect(memoryMeter).toHaveAttribute("aria-valuenow", "48");
-  await expect(state).toContainText("Idle.");
+  await expect(state).toContainText("Nothing running.");
   await expect(page.locator(".fineprint")).toHaveText(
-    "Illustrative system model — simulated activity, not hardware telemetry.",
+    "Simulated values only — an illustration, not hardware telemetry.",
   );
 
   await holdWorkloadReset(page);
@@ -234,12 +235,12 @@ test("the simulated workload runs, announces status and resets to idle", async (
   await expect(loadMeter).toHaveAttribute("aria-valuenow", "92");
   await expect(loadMeter).toHaveAttribute("aria-valuetext", "92 percent, simulated");
   await expect(memoryMeter).toHaveAttribute("aria-valuenow", "84");
-  await expect(state).toContainText("Workload running");
-  await expect(page.locator(".stage-status")).toContainText("Workload · simulated");
+  await expect(state).toContainText("Demo running. The lines on the board are lighting up.");
+  await expect(page.locator(".stage-status")).toContainText("Simulated workload");
   await expect(page.locator(".status-dot")).toHaveClass(/is-running/);
   await page.waitForTimeout(600);
   await shot(page, "desktop-08-workload-running", page.locator(".workbench-lower"));
-  await expect(state).toContainText("Workload running");
+  await expect(state).toContainText("Demo running.");
 
   // Simulated run ends on its own and returns focus to the run button.
   await releaseWorkloadReset(page);
@@ -248,8 +249,8 @@ test("the simulated workload runs, announces status and resets to idle", async (
   });
   await expect(loadMeter).toHaveAttribute("aria-valuenow", "24");
   await expect(memoryMeter).toHaveAttribute("aria-valuenow", "48");
-  await expect(state).toContainText("Idle.");
-  await expect(page.locator(".stage-status")).toContainText("System ready");
+  await expect(state).toContainText("Nothing running.");
+  await expect(page.locator(".stage-status")).toContainText("Ready");
   await expect(runButton).toBeFocused();
 });
 
@@ -261,7 +262,7 @@ test("console answers typed commands, chips and unknown input, and clears", asyn
   const input = page.getByLabel("Enter a console command");
   const output = page.locator(".terminal-output");
   await expect(output).toContainText("Alpha Centauri operator console");
-  await expect(output).toContainText("Type `help` to see what this machine knows.");
+  await expect(output).toContainText("Type `help` for the list of commands.");
 
   await input.fill("whoami");
   await input.press("Enter");
@@ -276,12 +277,16 @@ test("console answers typed commands, chips and unknown input, and clears", asyn
 
   await input.fill("hardware.inspect");
   await input.press("Enter");
-  await expect(output).toContainText("CPU     — instruction execution");
-  await expect(output).toContainText("VRM     — regulated energy");
+  await expect(output.locator(".console-hw-card")).toHaveCount(6);
+  const hwLines = output.locator(".console-hw-line");
+  await expect(hwLines.first()).toContainText("CPU");
+  await expect(hwLines.first()).toContainText("instruction execution");
+  await expect(hwLines.last()).toContainText("VRM");
+  await expect(hwLines.last()).toContainText("regulated energy");
 
   // Suggestion chip runs its command like typing it.
   await page.getByRole("button", { name: "system.scan", exact: true }).click();
-  await expect(output).toContainText("Six components online.");
+  await expect(output).toContainText("Six parts online.");
   await expect(input).toBeFocused();
 
   await input.fill("make me coffee");
@@ -304,7 +309,7 @@ test("console answers typed commands, chips and unknown input, and clears", asyn
   await input.press("Enter");
   const dialog = page.getByRole("dialog", { name: "Jeffrey," });
   await expect(dialog).toBeVisible();
-  await expect(output).toContainText("Breaking the seal…");
+  await expect(output).toContainText("Opening the envelope…");
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
 
@@ -321,7 +326,7 @@ test("console answers typed commands, chips and unknown input, and clears", asyn
   await input.fill("help");
   await input.press("Enter");
   await expect(output).toContainText("Available commands:");
-  await expect(output).toContainText("schema.status      check the Schema Overlord's domain");
+  await expect(output).toContainText("check on the Schema Overlord's domain");
 
   expect(errors).toEqual([]);
 });
@@ -339,11 +344,14 @@ test("Daniel's note opens from the hero and the envelope, traps focus and closes
   await expect(dialog).toContainText("CHRISTMAS · 25 DECEMBER 2026");
   await expect(dialog).toContainText("Merry Christmas, bro.");
   await expect(dialog).toContainText(
-    "I wanted to make you something different. A little corner of the internet shaped around the things you enjoy: engineering, systems, and understanding how things work beneath the surface.",
+    "I wanted to make you something you could actually get lost in — not a card you read once, but a little workshop full of the things you love: a machine to take apart, a console to poke at, some pages to wander through, and a certificate with your name on it.",
   );
   await expect(dialog).toContainText(
-    "Keep questioning things. Keep building. Keep pushing beyond what is ordinary. I hope the coming year brings you bigger problems to solve, better ideas to explore, and the opportunity to bring them to life.",
+    "You have this way of looking at things. You notice how they fit together, you ask the question after the obvious one, and you care enough to see what's really going on underneath.",
   );
+  await expect(dialog).toContainText("So I built Alpha Centauri for you.");
+  await expect(dialog).toContainText("Thank you for being such a good friend.");
+  await expect(dialog).toContainText("Merry Christmas, Jeffrey. I hope you have the best day.");
   await expect(dialog.locator(".letter-signature")).toHaveText("Daniel");
   await expect(page.locator(".letter-close")).toBeFocused();
   await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
@@ -507,10 +515,10 @@ test.describe("reduced motion", () => {
     await expect(page.locator("#hero-title")).toBeVisible();
     await expect(page.locator(".hero-copy .eyebrow")).toHaveCSS("opacity", "1");
     await expect(page.locator("#hero-title")).toHaveCSS("opacity", "1");
-    const orbitAnimation = await page
-      .locator(".orbit-spin-a")
+    const heroAnimation = await page
+      .locator(".hero-copy .eyebrow")
       .evaluate((node) => getComputedStyle(node).animationName);
-    expect(orbitAnimation).toBe("none");
+    expect(heroAnimation).toBe("none");
 
     // Scroll reveals are already visible without waiting for the transition.
     const consoleReveal = page.locator("#console .reveal").first();
@@ -564,7 +572,7 @@ test("WebGL failure falls back to an accessible, fully working 2D schematic", as
   const fallback = page.getByTestId("machine-fallback");
   await expect(fallback).toBeVisible({ timeout: 20_000 });
   await expect(page.locator(".stage-canvas canvas")).toHaveCount(0);
-  await expect(page.locator(".stage-status")).toContainText("Schematic mode");
+  await expect(page.locator(".stage-status")).toContainText("Schematic view");
   await expect(page.getByRole("button", { name: "Reset view" })).toBeDisabled();
   await expect(fallback.locator(".fallback-hotspot")).toHaveCount(6);
 

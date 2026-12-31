@@ -76,26 +76,26 @@ test("signal room plays, scrubs, completes and remembers its place", async ({ pa
   await expect(page.locator(".signal-chapter-btn")).toHaveCount(5);
   await expect(page.locator(".signal-stage canvas")).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".signal-scene-loading")).toHaveCount(0, { timeout: 30_000 });
-  await expect(page.locator(".signal-stage-topbar")).toContainText("CHAPTER 01 / 05");
-  await expect(page.locator(".signal-stage-topbar")).toContainText("SIMULATED · 22 SEC");
+  await expect(page.locator(".signal-stage-topbar")).toContainText("Chapter 01 / 05");
+  await expect(page.locator(".signal-stage-topbar")).toContainText("Simulated · 22 sec");
   await expect(page.locator(".signal-chapters .signal-chapter-btn").first()).toHaveAttribute(
     "aria-current",
     "step",
   );
   await expect(page.locator(".signal-caption")).toContainText("A keypress lands at the edge");
-  await expect(page.locator(".signal-mode")).toContainText("PAUSED · SIMULATED");
+  await expect(page.locator(".signal-mode")).toContainText("Paused · simulated");
   await shot(page, "obs-01-signal-room");
 
   // Chapter buttons jump directly to a chapter and update the live caption.
   await page.locator(".signal-chapter-btn").filter({ hasText: "Fetch" }).click();
   await expect(page.locator(".signal-caption")).toContainText("The processor wakes");
-  await expect(page.locator(".signal-stage-topbar")).toContainText("CHAPTER 02 / 05");
+  await expect(page.locator(".signal-stage-topbar")).toContainText("Chapter 02 / 05");
   await expect(page.locator(".signal-time")).toContainText("00:04");
   await expect(page.locator(".signal-chapters li").nth(1)).toHaveClass(/is-active/);
 
   // Scrubbing the timeline moves both the chapter and the clock.
   await setRange(page.locator(".signal-range"), 14500);
-  await expect(page.locator(".signal-stage-topbar")).toContainText("CHAPTER 04 / 05");
+  await expect(page.locator(".signal-stage-topbar")).toContainText("Chapter 04 / 05");
   await expect(page.locator(".signal-stage-topbar")).toContainText("Persist");
   await expect(page.locator(".signal-caption")).toContainText("written to NVMe storage");
   await expect(page.locator(".signal-time")).toContainText("00:14");
@@ -118,11 +118,11 @@ test("signal room plays, scrubs, completes and remembers its place", async ({ pa
   await setRange(page.locator(".signal-range"), 21900);
   await expect(page.locator(".signal-stage-topbar")).toContainText("Reply");
   await page.locator(".signal-play").click();
-  await expect(page.locator(".signal-mode")).toContainText("COMPLETE · SIMULATED", {
+  await expect(page.locator(".signal-mode")).toContainText("Complete · simulated", {
     timeout: 5000,
   });
   await expect(page.locator(".signal-result-ok")).toContainText("Signal received");
-  await expect(page.locator(".signal-result-ok")).toContainText("the curiosity is not");
+  await expect(page.locator(".signal-result-ok")).toContainText("the curiosity is real");
   await expect(page.getByRole("button", { name: "Replay" })).toBeVisible();
   await expect(page.locator(".signal-stage-topbar")).toContainText("Signal received · simulated");
 
@@ -138,7 +138,7 @@ test("signal room plays, scrubs, completes and remembers its place", async ({ pa
   await expect(page.locator("#signal-title")).toContainText("One thought");
   await expect(page.locator(".signal-chapters li").nth(4)).toHaveClass(/is-active/);
   await expect(page.locator(".signal-result-ok")).toBeVisible();
-  await expect(page.locator(".signal-mode")).toContainText("COMPLETE · SIMULATED");
+  await expect(page.locator(".signal-mode")).toContainText("Complete · simulated");
 
   await expect(page.locator(".signal-next a")).toHaveAttribute("href", "/overlord");
   await expect(page.locator(".signal-next a")).toContainText("The Overlord's Calibration");
@@ -170,9 +170,9 @@ test("signal room shows its schematic fallback when WebGL is unavailable", async
 
   await page.locator(".signal-chapter-btn").filter({ hasText: "Route" }).click();
   await expect(page.locator(".signal-fallback-node.is-current")).toContainText("Route");
-  await expect(page.locator(".signal-fallback-node.is-current")).toContainText("SYSTEM MEMORY");
+  await expect(page.locator(".signal-fallback-node.is-current")).toContainText(/System memory/i);
   await expect(page.locator(".signal-caption")).toContainText("Memory answers with the working set");
-  await expect(page.locator(".signal-fallback-board-tag")).toContainText("NOT TELEMETRY");
+  await expect(page.locator(".signal-fallback-board-tag")).toContainText(/not telemetry/i);
   await shot(page, "obs-03-signal-fallback");
 });
 
@@ -194,16 +194,16 @@ test("specimen atlas deep-links, turns with arrow keys, prints and handles unkno
     "Central Processor",
   );
   await expect(page.locator(".field-card-note")).toContainText(
-    "Lift the lid, and the whole machine starts asking better questions.",
+    "It only ever does one small thing at a time, very quickly.",
   );
-  await expect(page.locator(".field-card-sign")).toHaveText("SCHEMA OVERLORD · NOTE 01");
+  await expect(page.locator(".field-card-sign")).toHaveText("Daniel · note 01");
   await expect(page.locator(".atlas-meta")).toContainText("LGA-style · FC-LGA / 01");
 
   // Arrow keys turn the plates with wrap-around at both ends.
   await page.keyboard.press("ArrowRight");
   await expect(page).toHaveURL(/\/atlas\/memory$/);
   await expect(page.locator("#atlas-title")).toHaveText("System Memory");
-  await expect(page.locator(".field-card-sign")).toHaveText("SCHEMA OVERLORD · NOTE 02");
+  await expect(page.locator(".field-card-sign")).toHaveText("Daniel · note 02");
 
   await page.keyboard.press("ArrowLeft");
   await expect(page).toHaveURL(/\/atlas\/cpu$/);
@@ -255,12 +255,12 @@ test("specimen atlas deep-links, turns with arrow keys, prints and handles unkno
   // Unknown plates return a real 404 with a way back.
   const response = await page.goto("/atlas/not-a-part");
   expect(response?.status()).toBe(404);
-  await expect(page.locator(".notfound h1")).toContainText("This trace goes nowhere.");
-  await expect(page.getByRole("link", { name: /Back to the observatory/i })).toHaveAttribute(
+  await expect(page.locator(".notfound h1")).toContainText("no page here.");
+  await expect(page.getByRole("link", { name: /Back to the start/i })).toHaveAttribute(
     "href",
     "/",
   );
-  await expect(page.getByRole("link", { name: "Turn the Specimen Atlas" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Open the Specimen Atlas" })).toHaveAttribute(
     "href",
     "/atlas",
   );
@@ -295,7 +295,7 @@ test("the Overlord's Calibration unlocks a persistent printable certificate", as
     "Seal the schema — tune both instruments first",
   );
 
-  // A value outside the brass band does not align the clock.
+  // A value outside the target band does not align the clock.
   await setRange(clock, 60);
   await expect(page.locator(".dial-row").nth(0).locator(".dial-done")).toContainText("12 MHz off");
   await expect(page.locator(".cal-progress strong")).toHaveText("0 / 3");
@@ -303,14 +303,14 @@ test("the Overlord's Calibration unlocks a persistent printable certificate", as
   // 70–74 MHz is in tune; the slider locks once aligned.
   await setRange(clock, 70);
   await expect(page.locator(".dial-row").nth(0)).toHaveClass(/done/);
-  await expect(page.locator(".dial-row").nth(0).locator(".dial-done")).toContainText("IN TUNE");
+  await expect(page.locator(".dial-row").nth(0).locator(".dial-done")).toContainText(/in tune/i);
   await expect(clock).toBeDisabled();
   await expect(page.locator(".cal-progress strong")).toHaveText("1 / 3");
 
   // 47–53% balances the fabric; only then does the wax seal arm.
   await setRange(fabric, 50);
   await expect(page.locator(".dial-row").nth(1)).toHaveClass(/done/);
-  await expect(page.locator(".dial-row").nth(1).locator(".dial-done")).toContainText("BALANCED");
+  await expect(page.locator(".dial-row").nth(1).locator(".dial-done")).toContainText(/balanced/i);
   await expect(fabric).toBeDisabled();
   await expect(page.locator(".cal-progress strong")).toHaveText("2 / 3");
   await expect(sealButton).toBeEnabled();
@@ -326,7 +326,7 @@ test("the Overlord's Calibration unlocks a persistent printable certificate", as
   await page.waitForTimeout(220);
   await page.mouse.up();
   await expect(page.locator(".cal-seal-msg")).toContainText(
-    "Nearly — keep holding until the wax gives way.",
+    "Not yet. Keep holding until the wax gives way.",
   );
   await expect(page.locator(".certificate")).toHaveCount(0);
   await expect(page.locator(".cal-progress strong")).toHaveText("2 / 3");
@@ -340,17 +340,17 @@ test("the Overlord's Calibration unlocks a persistent printable certificate", as
   await expect(page.locator(".dial-row").nth(2)).toHaveClass(/done/);
   await expect(sealButton).toBeDisabled();
   await expect(sealButton).toHaveAttribute("aria-label", "Schema sealed");
-  await expect(page.locator(".cal-issued")).toContainText("CERTIFICATE ISSUED · AC-2026-1225");
+  await expect(page.locator(".cal-issued")).toContainText(/Certificate issued · AC-2026-1225/i);
   await expect(page.locator(".certificate .cert-kicker")).toHaveText(
-    "CERTIFICATE OF SCHEMATIC EXCELLENCE",
+    "Certificate of Schematic Excellence",
   );
   await expect(page.locator(".certificate h2")).toHaveText("Schema Overlord");
   await expect(page.locator(".cert-name")).toHaveText("Jeffrey Agadia");
-  await expect(page.locator(".cert-desc")).toContainText("Appointed keeper of this machine");
+  await expect(page.locator(".cert-desc")).toContainText("For taking things apart");
   await expect(page.locator(".cert-sign .sig")).toHaveText("Daniel");
   await expect(page.locator(".wax-seal")).toHaveText("α");
   await expect(page.locator(".cert-number")).toContainText(
-    "CERTIFICATE NO. AC-2026-1225 · CHRISTMAS DAY, 2026",
+    /Certificate no\. AC-2026-1225 · Christmas Day, 2026/i,
   );
   await expect(page.locator(".cal-issued-note a")).toHaveAttribute("href", "/logbook");
   const saved = await storageValue<{
@@ -411,7 +411,7 @@ test("logbook, hidden Proxima and footer links connect the observatory", async (
   const { errors, externalRequests } = trackPage(page);
   await page.goto("/logbook");
 
-  await expect(page.locator(".logbook h1")).toHaveText("How a small observatory got built.");
+  await expect(page.locator(".logbook h1")).toHaveText("How this place got built.");
   await expect(page.locator(".log-entry")).toHaveCount(6);
   await expect(page.locator(".logbook-facts dt")).toHaveCount(6);
   await expect(page.locator(".log-entry h2").first()).toHaveText(
@@ -431,18 +431,18 @@ test("logbook, hidden Proxima and footer links connect the observatory", async (
 
   await page.goto("/proxima");
   await expect(page.locator("#proxima-title")).toHaveText("You looked up.");
-  await expect(page.locator(".proxima-sky .proxima-star")).toHaveCount(7);
+  await expect(page.locator(".proxima-chart svg")).toHaveCount(1);
   await expect(page.getByRole("img", { name: /Illustrative star chart/ })).toBeVisible();
   await expect(page.locator(".proxima-facts dd")).toHaveCount(4);
   await expect(page.locator(".proxima-facts")).toContainText("4.2465 light-years");
-  await expect(page.locator(".proxima-note blockquote")).toContainText("keep looking up.");
+  await expect(page.locator(".proxima-note blockquote")).toContainText(/keep looking up/i);
   await expect(page.locator(".proxima-return")).toHaveCount(0);
 
   const ping = page.locator(".proxima-ping");
-  await expect(ping).toHaveAccessibleName("Send a simulated ping");
+  await expect(ping).toHaveAccessibleName("Send a pretend ping");
   await ping.click();
   await expect(ping).toBeDisabled();
-  await expect(ping).toContainText("A simulated ping drifts outward…");
+  await expect(ping).toContainText("A pretend ping drifts outward…");
   await expect(page.locator(".proxima-ping-ring")).toHaveCount(1);
   await expect(page.locator(".proxima-ping-note")).toContainText("Imaginary photons only");
   await expect(page.locator(".proxima-ping-note")).toContainText("4.25 years");
@@ -460,14 +460,14 @@ test("logbook, hidden Proxima and footer links connect the observatory", async (
   await expect(proximaStar).toBeVisible();
   await expect(proximaStar).toHaveAttribute("href", "/proxima");
   await expect(footer).toContainText("AC-2026-1225");
-  await expect(footer).toContainText("ONE OF ONE");
+  await expect(footer).toContainText(/one of one/i);
 
   const ambient = page.locator(".ambient-toggle");
   await expect(ambient).toHaveAttribute("aria-pressed", "false");
   await expect(ambient).toContainText("Off · press to listen");
   await ambient.click();
   await expect(ambient).toHaveAttribute("aria-pressed", "true");
-  await expect(ambient).toContainText("On · fan hum + relay clicks");
+  await expect(ambient).toContainText("On · fan hum and relay clicks");
   await ambient.click();
   await expect(ambient).toHaveAttribute("aria-pressed", "false");
 
@@ -491,11 +491,12 @@ test("hero hands off to the workbench and the guided tour walks all six stops", 
 
   await expect(page.locator(".hero-tease")).toBeVisible();
   await expect(page.locator(".hero-tease-frame canvas")).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator(".hero-tease-marker-b")).toContainText("SYSTEM MEMORY");
-  await expect(page.locator(".hero-tease-fig")).toContainText("FIG. 01 — LIVE 3D TEASE");
-  await expect(page.locator(".hero-meta")).toContainText("ENGINEERING, WITH INTENT.");
+  await expect(page.locator(".hero-tease-marker-b")).toContainText(/system memory/i);
+  await expect(page.locator(".hero-tease-fig")).toContainText("AC-01 · live 3D concept board");
+  await expect(page.locator(".hero-tease-fig")).toContainText("Illustrative simulation");
+  await expect(page.locator(".hero-meta")).toContainText("Alpha Centauri · Engineering Division");
   await expect(page.locator("#signal-room .interlude-quote-text")).toContainText(
-    "Every answer begins as a single signal.",
+    "Every answer starts as a single signal.",
   );
   await expect(page.locator("#signal-room .blueprint-chip")).toHaveCount(6);
   await expect(page.locator("#signal-room .blueprint-chip").nth(0)).toHaveAttribute(
@@ -505,7 +506,7 @@ test("hero hands off to the workbench and the guided tour walks all six stops", 
   await expect(page.locator("#signal-room .chapter-next a")).toHaveAttribute("href", "#console");
   await shot(page, "obs-09-home-hero");
 
-  // Explore the machine: cinematic handoff, hash updated, stage wakes.
+  // Open the workbench: cinematic handoff, hash updated, stage wakes.
   // Both handoff classes are intentionally brief, so observe them instead of racing them.
   await page.evaluate(() => {
     const host = window as unknown as { __handoffSaw?: { hero: boolean; stage: boolean } };
@@ -522,7 +523,7 @@ test("hero hands off to the workbench and the guided tour walks all six stops", 
     watch(".hero", "is-handoff", "hero");
     watch(".workbench-stage", "is-receiving", "stage");
   });
-  await page.getByRole("link", { name: /Explore the machine/i }).click();
+  await page.getByRole("link", { name: /Open the workbench/i }).click();
   await expect
     .poll(() =>
       page.evaluate(
@@ -543,25 +544,25 @@ test("hero hands off to the workbench and the guided tour walks all six stops", 
   await startTour.click();
   const tour = page.locator(".tour-bar");
   await expect(tour).toBeVisible();
-  await expect(tour).toContainText("GUIDED TOUR");
-  await expect(tour).toContainText("STOP 1 OF 6");
+  await expect(tour).toContainText(/Guided tour/i);
+  await expect(tour).toContainText(/stop 1 of 6/i);
   await expect(tour.locator(".tour-title")).toContainText("Processor");
   await expect(tour.locator(".tour-title")).toContainText("instruction execution");
   await expect(page.locator(".part-chips")).toHaveClass(/is-touring/);
-  await expect(page.locator(".plate-caption")).toContainText("GUIDED TOUR");
+  await expect(page.locator(".plate-caption")).toContainText(/Guided tour/i);
   await expect(page.locator("#inspector-name")).toHaveText("Processor");
   await expect(page.locator(".part-chip.is-focused")).toHaveCount(1);
   await expect(tour.getByRole("button", { name: "Back" })).toBeDisabled();
   await shot(page, "obs-10-workbench-tour");
 
   await tour.getByRole("button", { name: "Next stop" }).click();
-  await expect(tour).toContainText("STOP 2 OF 6");
+  await expect(tour).toContainText(/stop 2 of 6/i);
   await expect(tour.locator(".tour-title")).toContainText("System memory");
   await expect(page.locator("#inspector-name")).toHaveText("System memory");
 
   for (let stop = 3; stop <= 6; stop += 1) {
     await tour.getByRole("button", { name: "Next stop" }).click();
-    await expect(tour).toContainText(`STOP ${stop} OF 6`);
+    await expect(tour).toContainText(new RegExp(`stop ${stop} of 6`, "i"));
   }
   await expect(tour.locator(".tour-title")).toContainText("Power delivery");
   await expect(tour.locator(".tour-title")).toContainText("regulated energy");
@@ -571,29 +572,31 @@ test("hero hands off to the workbench and the guided tour walks all six stops", 
   await expect(tour).toHaveCount(0);
   await expect(startTour).toBeFocused();
   await expect(page.locator(".part-chips")).not.toHaveClass(/is-touring/);
-  await expect(page.locator(".plate-caption")).toContainText("ILLUSTRATIVE SIMULATION");
+  await expect(page.locator(".plate-caption")).toContainText(/Illustrative simulation/i);
 
-  // Chapter rail: compact at laptop widths so it never covers the stage or console.
+  // Chapter rail sits in the outer margin, clear of the workbench and console.
   const rail = page.locator(".chapter-rail");
   await expect(rail).toBeVisible();
-  const workbenchBox = await page.locator(".workbench").boundingBox();
-  const railBox = await rail.boundingBox();
-  expect(workbenchBox).not.toBeNull();
-  expect(railBox).not.toBeNull();
-  expect(railBox!.x).toBeGreaterThanOrEqual(workbenchBox!.x + workbenchBox!.width - 1);
+  const assertRailClear = async (content: Locator) => {
+    const contentBox = await content.boundingBox();
+    const railBox = await rail.boundingBox();
+    expect(contentBox).not.toBeNull();
+    expect(railBox).not.toBeNull();
+    const clear =
+      railBox!.x + railBox!.width <= contentBox!.x + 1 ||
+      railBox!.x >= contentBox!.x + contentBox!.width - 1;
+    expect(clear, "chapter rail must not overlap the content it annotates").toBe(true);
+  };
+  await assertRailClear(page.locator(".workbench"));
 
   await rail.locator("a[href='#console']").click();
   await expect(page).toHaveURL(/#console$/);
   await expect(rail.locator("a[href='#console']")).toHaveAttribute("aria-current", "location");
   await revealSection(page, "#console");
-  // Move the pointer off the rail so hover labels collapse before measuring.
+  // Move the pointer off the rail so hover states settle before measuring.
   await page.mouse.move(720, 320);
   await page.waitForTimeout(450);
-  const consoleBox = await page.locator(".console-window").boundingBox();
-  const railBoxAtConsole = await rail.boundingBox();
-  expect(consoleBox).not.toBeNull();
-  expect(railBoxAtConsole).not.toBeNull();
-  expect(railBoxAtConsole!.x).toBeGreaterThanOrEqual(consoleBox!.x + consoleBox!.width - 1);
+  await assertRailClear(page.locator(".console-window"));
 
   // Next-chapter hand-offs on the homepage.
   await expect(page.locator("#console .chapter-next a")).toHaveAttribute("href", "#note");
@@ -616,10 +619,11 @@ test("console supports new commands, rich cards, tab completion, history and the
   const input = page.getByLabel("Enter a console command");
   const output = page.locator(".terminal-output");
 
-  // Rich hardware cards with atlas deep links.
+  // Rich hardware cards with atlas deep links. The cards type on one entry at a time;
+  // under software WebGL the staggered reveal can run slowly, so allow extra time.
   await input.fill("hardware.inspect");
   await input.press("Enter");
-  await expect(output.locator(".console-hw-card")).toHaveCount(6);
+  await expect(output.locator(".console-hw-card")).toHaveCount(6, { timeout: 45_000 });
   const firstCard = output.locator(".console-hw-card").first();
   await expect(firstCard.locator(".console-hw-name")).toHaveText("Processor");
   await expect(firstCard.locator(".console-hw-line")).toContainText("CPU");
@@ -633,7 +637,7 @@ test("console supports new commands, rich cards, tab completion, history and the
 
   await input.fill("hardware.inspect memory");
   await input.press("Enter");
-  await expect(output.locator(".console-hw-card")).toHaveCount(7);
+  await expect(output.locator(".console-hw-card")).toHaveCount(7, { timeout: 45_000 });
   await expect(output.locator(".console-hw-card").last().locator(".console-hw-name")).toHaveText(
     "System memory",
   );
@@ -703,7 +707,7 @@ test("console supports new commands, rich cards, tab completion, history and the
   });
   await page.reload();
   await revealSection(page, "#console");
-  await expect(page.locator(".terminal-badge")).toContainText("CALIBRATED · AC-2026-1225");
+  await expect(page.locator(".terminal-badge")).toContainText(/Calibrated · AC-2026-1225/i);
   await expect(page.locator(".terminal-badge")).toHaveClass(/is-calibrated/);
   const input2 = page.getByLabel("Enter a console command");
   await input2.fill("overlord");
@@ -720,7 +724,7 @@ test("console supports new commands, rich cards, tab completion, history and the
   const routes = [
     { command: "signal", url: /\/signal$/, heading: "#signal-title", text: "One thought" },
     { command: "atlas", url: /\/atlas$/, heading: "#atlas-title", text: "Central Processor" },
-    { command: "logbook", url: /\/logbook$/, heading: ".logbook h1", text: "How a small observatory" },
+    { command: "logbook", url: /\/logbook$/, heading: ".logbook h1", text: "How this place" },
     { command: "proxima", url: /\/proxima$/, heading: "#proxima-title", text: "You looked up." },
   ];
   for (const route of routes) {
@@ -797,13 +801,13 @@ test.describe("reduced motion on the new experiences", () => {
     const play = page.locator(".signal-play");
     await expect(play).toHaveAttribute("aria-label", "Play simulated signal");
     await play.click();
-    await expect(page.locator(".signal-stage-topbar")).toContainText("CHAPTER 02 / 05");
+    await expect(page.locator(".signal-stage-topbar")).toContainText("Chapter 02 / 05");
     await expect(page.locator(".signal-time")).toContainText("00:04");
     await expect(play).toHaveAttribute("aria-label", "Play simulated signal");
     await page.waitForTimeout(350);
     await expect(page.locator(".signal-time")).toContainText("00:04");
     await play.click();
-    await expect(page.locator(".signal-stage-topbar")).toContainText("CHAPTER 03 / 05");
+    await expect(page.locator(".signal-stage-topbar")).toContainText("Chapter 03 / 05");
     await expect(page.locator(".signal-caption")).toContainText("Memory answers with the working set");
 
     await page.goto("/overlord");
@@ -824,7 +828,8 @@ test.describe("reduced motion on the new experiences", () => {
     await expect(dialog).toHaveCount(0);
 
     await page.goto("/proxima");
-    await expect(page.locator(".proxima-red-dwarf")).toHaveCSS("animation-name", "none");
+    await page.locator(".proxima-ping").click();
+    await expect(page.locator(".proxima-ping-ring")).toHaveCSS("animation-name", "none");
   });
 });
 

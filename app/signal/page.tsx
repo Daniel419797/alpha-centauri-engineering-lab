@@ -5,7 +5,7 @@ import { SubpageShell } from "@/components/subpage-shell";
 export const metadata: Metadata = {
   title: "The Signal Room — Alpha Centauri",
   description:
-    "Follow one simulated keypress through the concept motherboard in five chapters: Arrival, Fetch, Route, Persist, Reply. An illustrative 3D journey, not telemetry.",
+    "One simulated keypress crosses the concept board in five short chapters: arrival, fetch, route, persist, reply. An illustration, not telemetry.",
 };
 
 export default function SignalPage() {

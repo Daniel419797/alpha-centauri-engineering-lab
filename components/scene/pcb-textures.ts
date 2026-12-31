@@ -70,15 +70,15 @@ export function createPcbTexture(): THREE.CanvasTexture {
 
   // --- base solder mask -----------------------------------------------------
   const base = ctx.createLinearGradient(0, 0, PCB_W, PCB_H);
-  base.addColorStop(0, "#0c1c15");
-  base.addColorStop(0.5, "#10251b");
-  base.addColorStop(1, "#0a1711");
+  base.addColorStop(0, "#10131b");
+  base.addColorStop(0.5, "#151a26");
+  base.addColorStop(1, "#0c0f16");
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, PCB_W, PCB_H);
 
   const glow = ctx.createRadialGradient(px(-1.2), py(-0.4), 40, px(-1.2), py(-0.4), 900);
-  glow.addColorStop(0, "rgba(42, 82, 60, 0.35)");
-  glow.addColorStop(1, "rgba(10, 23, 17, 0)");
+  glow.addColorStop(0, "rgba(37, 71, 208, 0.30)");
+  glow.addColorStop(1, "rgba(10, 13, 22, 0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, PCB_W, PCB_H);
 
@@ -96,8 +96,8 @@ export function createPcbTexture(): THREE.CanvasTexture {
     ctx.fillStyle = color;
     ctx.fillRect(px(x1), py(z1), px(x2) - px(x1), py(z2) - py(z1));
   };
-  zone(-5.8, -4.85, -2.9, -3.7, "rgba(70, 48, 20, 0.16)");
-  zone(-1.2, 1.7, -0.55, 2.75, "rgba(210, 160, 90, 0.05)");
+  zone(-5.8, -4.85, -2.9, -3.7, "rgba(92, 141, 255, 0.08)");
+  zone(-1.2, 1.7, -0.55, 2.75, "rgba(92, 141, 255, 0.07)");
   zone(4.7, 1.9, 6.5, 3.65, "rgba(0, 0, 0, 0.12)");
 
   // --- routing helpers ------------------------------------------------------
@@ -114,17 +114,17 @@ export function createPcbTexture(): THREE.CanvasTexture {
     ctx.strokeStyle = color;
     ctx.stroke();
   };
-  const signal = "rgba(196, 170, 112, 0.34)";
-  const signalBright = "rgba(214, 178, 112, 0.5)";
-  const power = "rgba(226, 154, 88, 0.55)";
+  const signal = "rgba(92, 141, 255, 0.36)";
+  const signalBright = "rgba(120, 165, 255, 0.58)";
+  const power = "rgba(242, 201, 76, 0.5)";
   const via = (x: number, z: number, radius = 4.2) => {
     ctx.beginPath();
     ctx.arc(px(x), py(z), radius, 0, Math.PI * 2);
-    ctx.fillStyle = "#c8965a";
+    ctx.fillStyle = "#e2c05a";
     ctx.fill();
     ctx.beginPath();
     ctx.arc(px(x), py(z), radius * 0.44, 0, Math.PI * 2);
-    ctx.fillStyle = "#08130e";
+    ctx.fillStyle = "#0a0d14";
     ctx.fill();
   };
 
@@ -275,21 +275,21 @@ export function createPcbTexture(): THREE.CanvasTexture {
   holes.forEach(([x, z]) => {
     ctx.beginPath();
     ctx.arc(px(x), py(z), 26, 0, Math.PI * 2);
-    ctx.fillStyle = "#c8965a";
+    ctx.fillStyle = "#e2c05a";
     ctx.fill();
     ctx.beginPath();
     ctx.arc(px(x), py(z), 16, 0, Math.PI * 2);
-    ctx.fillStyle = "#06100c";
+    ctx.fillStyle = "#080b11";
     ctx.fill();
     ctx.beginPath();
     ctx.arc(px(x), py(z), 9, 0, Math.PI * 2);
-    ctx.fillStyle = "#1a2a22";
+    ctx.fillStyle = "#1c202a";
     ctx.fill();
   });
 
   // --- silkscreen -----------------------------------------------------------
-  const silk = "rgba(232, 231, 219, 0.6)";
-  const silkDim = "rgba(232, 231, 219, 0.38)";
+  const silk = "rgba(244, 239, 226, 0.6)";
+  const silkDim = "rgba(244, 239, 226, 0.38)";
   const c = ctx as DrawCtx;
   const label = (
     value: string,
@@ -327,7 +327,7 @@ export function createPcbTexture(): THREE.CanvasTexture {
   label("ALPHA CENTAURI", 4.55, -2.62, 25, {
     weight: "700",
     spacing: "4px",
-    color: "rgba(232, 231, 219, 0.72)",
+    color: "rgba(244, 239, 226, 0.72)",
     font: "Manrope, Arial, sans-serif",
   });
   label("ENGINEERING DIVISION · AC-01 REV 2.6", 4.55, -2.38, 13, { spacing: "2px", color: silkDim });
@@ -336,7 +336,7 @@ export function createPcbTexture(): THREE.CanvasTexture {
   // Silkscreen α emblem.
   ctx.save();
   ctx.translate(px(4.55), py(-3.5));
-  ctx.strokeStyle = "rgba(232, 231, 219, 0.3)";
+  ctx.strokeStyle = "rgba(244, 239, 226, 0.3)";
   ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.arc(0, 0, 112, 0, Math.PI * 2);
@@ -346,7 +346,7 @@ export function createPcbTexture(): THREE.CanvasTexture {
   ctx.arc(0, 0, 96, 0, Math.PI * 2);
   ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = "rgba(232, 231, 219, 0.42)";
+  ctx.fillStyle = "rgba(244, 239, 226, 0.42)";
   ctx.font = 'italic 122px Georgia, "Times New Roman", serif';
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -386,18 +386,18 @@ export function createPcbTexture(): THREE.CanvasTexture {
   ctx.save();
   ctx.translate(px(5.45), py(4.58));
   ctx.font = 'italic 34px Georgia, "Times New Roman", serif';
-  ctx.fillStyle = "rgba(232, 231, 219, 0.48)";
+  ctx.fillStyle = "rgba(244, 239, 226, 0.48)";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText("made for Jeffrey", 0, 0);
   ctx.font = '500 12px "JetBrains Mono", Consolas, monospace';
-  ctx.fillStyle = "rgba(224, 162, 107, 0.62)";
+  ctx.fillStyle = "rgba(242, 201, 76, 0.62)";
   setLetterSpacing(c, "3px");
   ctx.fillText("CHRISTMAS 2026 · α", 0, 30);
   ctx.restore();
 
   // Board edge highlight.
-  ctx.strokeStyle = "rgba(220, 230, 215, 0.1)";
+  ctx.strokeStyle = "rgba(244, 239, 226, 0.1)";
   ctx.lineWidth = 6;
   roundedRectPath(ctx, 4, 4, PCB_W - 8, PCB_H - 8, 22);
   ctx.stroke();
@@ -409,8 +409,8 @@ export function createPcbTexture(): THREE.CanvasTexture {
 export function createIhsTexture(): THREE.CanvasTexture {
   const { canvas, ctx } = makeCanvas(512, 512);
   ctx.clearRect(0, 0, 512, 512);
-  const ink = "rgba(20, 27, 24, 0.8)";
-  const soft = "rgba(20, 27, 24, 0.5)";
+  const ink = "rgba(10, 13, 20, 0.82)";
+  const soft = "rgba(10, 13, 20, 0.5)";
 
   ctx.strokeStyle = soft;
   ctx.lineWidth = 4;
@@ -464,13 +464,13 @@ export function createIhsTexture(): THREE.CanvasTexture {
 export function createRamBadgeTexture(): THREE.CanvasTexture {
   const { canvas, ctx } = makeCanvas(512, 256);
   const grad = ctx.createLinearGradient(0, 0, 512, 256);
-  grad.addColorStop(0, "#f0b77c");
-  grad.addColorStop(0.45, "#d48f55");
-  grad.addColorStop(1, "#a7612f");
+  grad.addColorStop(0, "#f4d372");
+  grad.addColorStop(0.45, "#e2c05a");
+  grad.addColorStop(1, "#b08a28");
   ctx.fillStyle = grad;
   roundedRectPath(ctx, 0, 0, 512, 256, 20);
   ctx.fill();
-  ctx.strokeStyle = "rgba(38, 22, 10, 0.42)";
+  ctx.strokeStyle = "rgba(30, 24, 8, 0.42)";
   ctx.lineWidth = 6;
   roundedRectPath(ctx, 12, 12, 488, 232, 14);
   ctx.stroke();
@@ -487,7 +487,7 @@ export function createRamBadgeTexture(): THREE.CanvasTexture {
     ctx.stroke();
   }
 
-  ctx.fillStyle = "rgba(34, 20, 9, 0.88)";
+  ctx.fillStyle = "rgba(26, 21, 8, 0.88)";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.font = '700 84px Manrope, Arial, sans-serif';
@@ -495,7 +495,7 @@ export function createRamBadgeTexture(): THREE.CanvasTexture {
   ctx.fillText("AC·DDR5", 256, 108);
   ctx.font = '600 25px "JetBrains Mono", Consolas, monospace';
   setLetterSpacing(ctx, "5px");
-  ctx.fillStyle = "rgba(34, 20, 9, 0.68)";
+  ctx.fillStyle = "rgba(26, 21, 8, 0.68)";
   ctx.fillText("ALPHA CENTAURI", 256, 182);
   return toTexture(canvas);
 }
@@ -503,47 +503,47 @@ export function createRamBadgeTexture(): THREE.CanvasTexture {
 /** Label for the NVMe drive's copper heat spreader. */
 export function createSsdLabelTexture(): THREE.CanvasTexture {
   const { canvas, ctx } = makeCanvas(512, 310);
-  ctx.fillStyle = "#131918";
+  ctx.fillStyle = "#151820";
   roundedRectPath(ctx, 0, 0, 512, 310, 18);
   ctx.fill();
-  ctx.strokeStyle = "rgba(224, 162, 107, 0.45)";
+  ctx.strokeStyle = "rgba(242, 201, 76, 0.45)";
   ctx.lineWidth = 4;
   roundedRectPath(ctx, 8, 8, 496, 294, 12);
   ctx.stroke();
-  ctx.fillStyle = "#d99156";
+  ctx.fillStyle = "#e2c05a";
   ctx.fillRect(9, 9, 494, 7);
 
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillStyle = "#e0a26b";
+  ctx.fillStyle = "#f2c94c";
   ctx.font = '600 22px "JetBrains Mono", Consolas, monospace';
   setLetterSpacing(ctx, "4px");
   ctx.fillText("ALPHA CENTAURI", 34, 62);
 
-  ctx.fillStyle = "#f1ece1";
+  ctx.fillStyle = "#f4efe2";
   ctx.font = '700 68px Manrope, Arial, sans-serif';
   setLetterSpacing(ctx, "1px");
   ctx.fillText("NVMe SSD", 32, 130);
 
-  ctx.strokeStyle = "rgba(241, 236, 225, 0.16)";
+  ctx.strokeStyle = "rgba(244, 239, 226, 0.16)";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(34, 172);
   ctx.lineTo(478, 172);
   ctx.stroke();
 
-  ctx.fillStyle = "#a6a394";
+  ctx.fillStyle = "#a8a49a";
   ctx.font = '500 21px "JetBrains Mono", Consolas, monospace';
   setLetterSpacing(ctx, "1.5px");
   ctx.fillText("1 TB · PCIe 4.0 · M.2 2280", 34, 204);
 
-  ctx.fillStyle = "#888678";
+  ctx.fillStyle = "#8b887e";
   ctx.font = '500 15px "JetBrains Mono", Consolas, monospace';
   setLetterSpacing(ctx, "2px");
   ctx.fillText("MADE FOR JEFFREY · NO. 001", 34, 268);
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#d98f55";
+  ctx.fillStyle = "#e2c05a";
   ctx.font = 'italic 116px Georgia, "Times New Roman", serif';
   ctx.fillText("α", 452, 244);
 
@@ -554,17 +554,17 @@ export function createSsdLabelTexture(): THREE.CanvasTexture {
 export function createChipBadgeTexture(): THREE.CanvasTexture {
   const { canvas, ctx } = makeCanvas(512, 128);
   const grad = ctx.createLinearGradient(0, 0, 512, 128);
-  grad.addColorStop(0, "#efb57b");
-  grad.addColorStop(1, "#b46c38");
+  grad.addColorStop(0, "#f4d372");
+  grad.addColorStop(1, "#b08a28");
   ctx.fillStyle = grad;
   roundedRectPath(ctx, 0, 0, 512, 128, 14);
   ctx.fill();
-  ctx.strokeStyle = "rgba(35, 20, 9, 0.45)";
+  ctx.strokeStyle = "rgba(28, 22, 8, 0.45)";
   ctx.lineWidth = 5;
   roundedRectPath(ctx, 9, 9, 494, 110, 9);
   ctx.stroke();
 
-  ctx.fillStyle = "rgba(32, 18, 8, 0.9)";
+  ctx.fillStyle = "rgba(24, 19, 7, 0.9)";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.font = '700 48px Manrope, Arial, sans-serif';
@@ -572,7 +572,7 @@ export function createChipBadgeTexture(): THREE.CanvasTexture {
   ctx.fillText("AC · FABRIC", 256, 54);
   ctx.font = '600 16px "JetBrains Mono", Consolas, monospace';
   setLetterSpacing(ctx, "4px");
-  ctx.fillStyle = "rgba(32, 18, 8, 0.68)";
+  ctx.fillStyle = "rgba(24, 19, 7, 0.68)";
   ctx.fillText("SYSTEM INTERCONNECT", 256, 94);
   return toTexture(canvas);
 }
@@ -582,25 +582,25 @@ export function createFanHubTexture(): THREE.CanvasTexture {
   const { canvas, ctx } = makeCanvas(256, 256);
   ctx.clearRect(0, 0, 256, 256);
   const grad = ctx.createRadialGradient(98, 88, 10, 128, 128, 124);
-  grad.addColorStop(0, "#2a3230");
-  grad.addColorStop(1, "#101413");
+  grad.addColorStop(0, "#2a2f3a");
+  grad.addColorStop(1, "#10131a");
   ctx.beginPath();
   ctx.arc(128, 128, 124, 0, Math.PI * 2);
   ctx.fillStyle = grad;
   ctx.fill();
-  ctx.strokeStyle = "#d99156";
+  ctx.strokeStyle = "#e2c05a";
   ctx.lineWidth = 7;
   ctx.beginPath();
   ctx.arc(128, 128, 118, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.strokeStyle = "rgba(241, 236, 225, 0.22)";
+  ctx.strokeStyle = "rgba(244, 239, 226, 0.22)";
   ctx.lineWidth = 3;
   ctx.setLineDash([4, 8]);
   ctx.beginPath();
   ctx.arc(128, 128, 96, 0, Math.PI * 2);
   ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = "#e4a468";
+  ctx.fillStyle = "#e2c05a";
   ctx.font = 'italic 128px Georgia, "Times New Roman", serif';
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";

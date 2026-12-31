@@ -4,7 +4,7 @@ import { SubpageShell } from "@/components/subpage-shell";
 
 export const metadata: Metadata = {
   title: "Proxima — Alpha Centauri",
-  description: "A hidden epilogue at the edge of the observatory: the nearest star to Alpha Centauri.",
+  description: "A hidden epilogue: Proxima Centauri, the nearest star to Alpha Centauri.",
   robots: { index: false, follow: false },
 };
 

@@ -7,21 +7,21 @@ export default function NotFound() {
     <SubpageShell className="subpage-notfound">
       <div className="notfound">
         <p className="eyebrow">
-          <span className="eyebrow-index">404</span> LOST IN THE DARK
+          <span className="eyebrow-index">404</span> Page not found
         </p>
         <h1>
-          This trace goes <em>nowhere.</em>
+          There&rsquo;s no page <em>here.</em>
         </h1>
         <p>
-          The plate or page you were looking for is not on this board. The signal still has a home
-          — head back to the observatory and follow it.
+          The address might be wrong, or the page may have moved. No harm done — the board is
+          still where you left it.
         </p>
         <div className="notfound-actions">
           <Link className="btn btn-primary" href="/">
-            <ArrowLeft size={15} aria-hidden="true" /> Back to the observatory
+            <ArrowLeft size={15} aria-hidden="true" /> Back to the start
           </Link>
           <Link className="btn btn-ghost" href="/atlas">
-            Turn the Specimen Atlas
+            Open the Specimen Atlas
           </Link>
         </div>
       </div>

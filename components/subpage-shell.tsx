@@ -2,9 +2,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 /**
- * Shared frame for the observatory's subpages: skip link, persistent header,
- * main landmark and the colophon footer. The homepage composes its own
- * chapter rail and sections and does not use this shell.
+ * Shared frame for the Alpha Centauri subpages: skip link, persistent header,
+ * main landmark and the footer. The homepage composes its own chapter rail
+ * and sections and does not use this shell.
  */
 export function SubpageShell({
   className,

@@ -1,15 +1,15 @@
 "use client";
 
-import { ArrowLeft, ArrowUpRight, Radio, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Radio } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { readProximaProgress, writeProximaProgress } from "@/lib/progress";
 
 const FACTS = [
-  { label: "DISTANCE", value: "4.2465 light-years" },
-  { label: "CLASS", value: "Red dwarf · M5.5Ve" },
-  { label: "NEIGHBOURHOOD", value: "Nearest star to Alpha Centauri" },
-  { label: "BRIGHTNESS", value: "Far below naked-eye visibility" },
+  { label: "Distance", value: "4.2465 light-years" },
+  { label: "Class", value: "Red dwarf · M5.5Ve" },
+  { label: "Neighbourhood", value: "Nearest star to Alpha Centauri" },
+  { label: "Brightness", value: "Far below naked-eye visibility" },
 ];
 
 export function ProximaView() {
@@ -23,86 +23,120 @@ export function ProximaView() {
 
   return (
     <div className="proxima">
-      <div className="proxima-sky" aria-hidden="true">
-        <span className="proxima-star proxima-star-1" />
-        <span className="proxima-star proxima-star-2" />
-        <span className="proxima-star proxima-star-3" />
-        <span className="proxima-star proxima-star-4" />
-        <span className="proxima-star proxima-star-5" />
-        <span className="proxima-star proxima-star-6" />
-        <span className="proxima-star proxima-star-7" />
-        <span className={`proxima-red-dwarf ${pinged ? "is-pinged" : ""}`} />
-      </div>
-
       <div className="proxima-inner">
         <p className="eyebrow">
-          <span className="eyebrow-index">✦</span> HIDDEN PLATE · EPILOGUE · NOT ON THE MAIN MAP
+          <span className="eyebrow-index">Epilogue</span> A hidden page
         </p>
         <h1 id="proxima-title">
           You looked <em>up.</em>
         </h1>
         <p className="proxima-lede">
-          Proxima Centauri is the nearest star to Alpha Centauri — a faint, small red dwarf,
-          easy to miss unless you know where to look. It is not linked from the main
-          navigation. You found it anyway.
+          Proxima Centauri is the nearest star to Alpha Centauri: small, faint and easy to miss. It
+          isn&apos;t in the menu — you found it anyway. I&apos;m glad you did.
         </p>
         {visitedBefore && (
           <p className="proxima-return">
-            <Sparkles size={13} aria-hidden="true" /> Welcome back. The star remembers you — or at
-            least this browser does.
+            Welcome back. Good to have you here again.
           </p>
         )}
 
         <div className="proxima-grid">
           <figure className="proxima-chart">
-            <svg viewBox="0 0 560 420" role="img" aria-label="Illustrative star chart showing Alpha Centauri A and B, and Proxima Centauri on a wide orbit">
-              <defs>
-                <radialGradient id="pxAlpha" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#ffd29b" stopOpacity="0.55" />
-                  <stop offset="100%" stopColor="#ffd29b" stopOpacity="0" />
-                </radialGradient>
-                <radialGradient id="pxProx" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#ff8f62" stopOpacity="0.7" />
-                  <stop offset="100%" stopColor="#ff8f62" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-              <g fill="none" stroke="rgba(241,236,225,0.13)" strokeWidth="1">
-                <circle cx="250" cy="220" r="150" strokeDasharray="2 9" />
-                <ellipse cx="250" cy="220" rx="236" ry="120" stroke="rgba(229,155,94,0.32)" transform="rotate(-14 250 220)" />
-                <path d="M250 30v30M250 380v30M50 220h30M420 220h30" stroke="rgba(241,236,225,0.2)" />
-              </g>
-              <g fill="rgba(241,236,225,0.55)">
-                <circle cx="88" cy="74" r="1.4" />
-                <circle cx="470" cy="60" r="1.2" />
-                <circle cx="506" cy="316" r="1.6" />
-                <circle cx="60" cy="330" r="1.2" />
-                <circle cx="380" cy="368" r="1.1" />
-                <circle cx="190" cy="42" r="1.3" />
-                <circle cx="320" cy="92" r="1" />
-                <circle cx="146" cy="286" r="1.2" />
-              </g>
-              <circle cx="250" cy="220" r="62" fill="url(#pxAlpha)" />
-              <circle cx="236" cy="216" r="5" fill="#ffd9a8" />
-              <circle cx="264" cy="228" r="3.4" fill="#ffc27d" />
-              <g fontFamily="var(--font-mono), monospace" fontSize="8.5" letterSpacing="1.8" fill="rgba(241,236,225,0.62)">
-                <text x="278" y="212">α CENTAURI A · B</text>
-                <text x="278" y="226" fontSize="7.5" fill="rgba(241,236,225,0.38)">
-                  4.37 LY FROM HERE
+            <div className={pinged ? "proxima-chart-frame is-pinged" : "proxima-chart-frame"}>
+              <svg
+                viewBox="0 0 560 420"
+                role="img"
+                aria-label="Illustrative star chart showing Alpha Centauri A and B, and Proxima Centauri on a wide orbit"
+              >
+                <rect x="0" y="0" width="560" height="420" fill="#141310" />
+                <g fill="rgba(244,239,226,0.42)">
+                  <circle cx="64" cy="62" r="1.4" />
+                  <circle cx="492" cy="52" r="1.2" />
+                  <circle cx="522" cy="328" r="1.5" />
+                  <circle cx="42" cy="340" r="1.2" />
+                  <circle cx="360" cy="384" r="1.1" />
+                  <circle cx="164" cy="38" r="1.3" />
+                  <circle cx="304" cy="74" r="1" />
+                  <circle cx="126" cy="286" r="1.2" />
+                  <circle cx="508" cy="196" r="1" />
+                </g>
+                <g fill="none" stroke="rgba(244,239,226,0.16)" strokeWidth="1">
+                  <ellipse
+                    cx="250"
+                    cy="220"
+                    rx="232"
+                    ry="118"
+                    stroke="rgba(244,239,226,0.28)"
+                    strokeDasharray="3 7"
+                    transform="rotate(-14 250 220)"
+                  />
+                </g>
+
+                <circle cx="250" cy="220" r="26" fill="none" stroke="rgba(244,239,226,0.2)" strokeWidth="1" />
+                <circle cx="238" cy="214" r="6" fill="#f4efe2" />
+                <circle cx="264" cy="228" r="4.2" fill="#f2c94c" />
+                <g
+                  fontFamily="var(--font-manrope), sans-serif"
+                  fill="rgba(244,239,226,0.78)"
+                  fontSize="10"
+                  fontWeight="600"
+                >
+                  <text x="282" y="210">
+                    Alpha Centauri A · B
+                  </text>
+                  <text x="282" y="225" fontSize="9" fill="rgba(244,239,226,0.48)" fontWeight="500">
+                    4.37 light-years from here
+                  </text>
+                </g>
+
+                <path
+                  d="M268 230 C 330 250, 388 220, 438 154"
+                  fill="none"
+                  stroke="rgba(224,96,63,0.65)"
+                  strokeWidth="1.2"
+                  strokeDasharray="2 6"
+                />
+                {pinged && (
+                  <circle
+                    className="proxima-ping-ring"
+                    cx="438"
+                    cy="154"
+                    r="14"
+                    fill="none"
+                    stroke="#e0603f"
+                    strokeWidth="1.4"
+                  />
+                )}
+                <circle cx="438" cy="154" r="6" fill="#e0603f" />
+                <circle cx="438" cy="154" r="2.2" fill="#f4efe2" />
+                <g fontFamily="var(--font-manrope), sans-serif" fontSize="10" fontWeight="600" fill="#f0a48d">
+                  <text x="438" y="184" textAnchor="middle">
+                    Proxima Centauri
+                  </text>
+                  <text
+                    x="438"
+                    y="199"
+                    textAnchor="middle"
+                    fontSize="9"
+                    fontWeight="500"
+                    fill="rgba(240,164,141,0.7)"
+                  >
+                    4.2465 light-years · red dwarf
+                  </text>
+                </g>
+                <text
+                  x="28"
+                  y="396"
+                  fontFamily="var(--font-manrope), sans-serif"
+                  fontSize="8.5"
+                  fontWeight="500"
+                  letterSpacing="0.3"
+                  fill="rgba(244,239,226,0.42)"
+                >
+                  Illustrative chart · not to scale · separation exaggerated
                 </text>
-              </g>
-              <path d="M264 228 C 330 250, 384 218, 434 152" fill="none" stroke="rgba(255,143,98,0.45)" strokeWidth="1.2" strokeDasharray="2 6" />
-              <circle cx="434" cy="152" r="38" fill="url(#pxProx)" className={pinged ? "proxima-ping-ring" : undefined} />
-              <circle cx="434" cy="152" r="5.5" fill="#ff8f62" />
-              <g fontFamily="var(--font-mono), monospace" fontSize="8.5" letterSpacing="1.8" fill="#ffb08a">
-                <text x="446" y="140">PROXIMA CENTAURI</text>
-                <text x="446" y="154" fontSize="7.5" fill="rgba(255,176,138,0.62)">
-                  4.2465 LY · RED DWARF
-                </text>
-              </g>
-              <text x="28" y="398" fontFamily="var(--font-mono), monospace" fontSize="7" letterSpacing="1.6" fill="rgba(241,236,225,0.34)">
-                ILLUSTRATIVE STAR CHART · NOT TO SCALE · SEPARATION EXAGGERATED
-              </text>
-            </svg>
+              </svg>
+            </div>
             <figcaption>
               Proxima is gravitationally bound to Alpha Centauri, tracing a vast, slow orbit that
               takes roughly 550,000 years. From Alpha Centauri it would be a modest orange light in
@@ -121,9 +155,10 @@ export function ProximaView() {
             </dl>
 
             <div className="proxima-note">
-              <p className="mono-label">EPILOGUE · FROM DANIEL</p>
+              <p className="mono-label">A note from Daniel</p>
               <blockquote>
-                &ldquo;Every good observatory has one more star than you expect. Merry Christmas,
+                &ldquo;There&apos;s always a quieter star just past the ones everyone knows about.
+                I&apos;m glad you&apos;re the kind of person who looks for it. Merry Christmas,
                 Jeffrey — keep looking up.&rdquo;
               </blockquote>
               <span className="proxima-sign">— Daniel</span>
@@ -137,23 +172,23 @@ export function ProximaView() {
                 disabled={pinged}
               >
                 <Radio size={15} aria-hidden="true" />
-                {pinged ? "A simulated ping drifts outward…" : "Send a simulated ping"}
+                {pinged ? "A pretend ping drifts outward…" : "Send a pretend ping"}
               </button>
               <span className="proxima-ping-note" role="status" aria-live="polite">
                 {pinged
-                  ? "Imaginary photons only — nothing actually leaves this page. Proxima would not notice for 4.25 years."
-                  : "A small imagination exercise; no network, no telemetry."}
+                  ? "Imaginary photons only. Nothing leaves this page — they would travel 4.25 years to a star that never knew they were sent."
+                  : "A small wish sent toward the nearest star. No network, nothing leaves this page."}
               </span>
             </div>
           </div>
         </div>
 
-        <nav className="proxima-return-links" aria-label="Return to the observatory">
+        <nav className="proxima-return-links" aria-label="Return to the rest of the site">
           <Link className="btn btn-ghost" href="/">
-            <ArrowLeft size={15} aria-hidden="true" /> Return to the observatory
+            <ArrowLeft size={15} aria-hidden="true" /> Back to the front page
           </Link>
           <Link className="proxima-text-link" href="/signal">
-            Re-enter the Signal Room <ArrowUpRight size={13} aria-hidden="true" />
+            Open the Signal Room <ArrowUpRight size={13} aria-hidden="true" />
           </Link>
           <Link className="proxima-text-link" href="/logbook">
             Read the Logbook <ArrowUpRight size={13} aria-hidden="true" />

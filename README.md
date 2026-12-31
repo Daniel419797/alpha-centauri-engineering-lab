@@ -2,38 +2,45 @@
 
 A personal Christmas gift for **Jeffrey Agadia — the Schema Overlord**, built by Daniel.
 
-It is a warm, dark engineering observatory that grew from one page into a small place to
-explore: an editorial homepage with a live 3D tease and a real-time concept motherboard,
-a five-chapter Signal Room, a six-plate Specimen Atlas, the Overlord's Calibration (which
-issues a printable certificate), an honest making-of Logbook, a working operator console,
-a sealed note that opens into a letter, and one hidden star.
+It is a paper-and-ink workshop manual of a site: an editorial homepage with a live 3D
+concept board, a guided six-stop workbench, a five-chapter Signal Room, a six-plate
+Specimen Atlas, the Overlord's Calibration (which issues a printable certificate), an
+honest making-of Logbook, a working operator console, a sealed note that opens into a
+letter, and one hidden star.
 
 > The 3D machine, the signal journey, the workload meters and the calibration dials are
 > **illustrative simulations — no hardware is measured or monitored**, and nothing leaves
 > your browser. Progress is stored locally in `localStorage`.
 
+## Live addresses
+
+| Host | URL | Notes |
+|---|---|---|
+| GitHub Pages (permanent mirror) | `https://daniel419797.github.io/alpha-centauri-engineering-lab/` | Static export built by GitHub Actions on every push to `main`; no Vercel dependency. |
+| Vercel | `https://alpha-centauri-engineering-lab-rge6.vercel.app/` | Kept live as a second address while the platform build remains healthy. |
+
 ## Routes
 
 | Route | What it is |
 |---|---|
-| `/` | Homepage: hero with live 3D tease, guided workbench, Signal interstitial, operator console, note ceremony, Calibration pointer and footer colophon. |
+| `/` | Homepage: hero with live 3D tease, guided workbench, cobalt signal interlude, operator console, sealed note ceremony, Calibration pointer and footer colophon. |
 | `/signal` | **Signal Room** — a five-chapter simulated journey (Arrival → Fetch → Route → Persist → Reply) with play/pause, step, scrub timeline, live captions, local progress and a WebGL fallback schematic. |
-| `/atlas` and `/atlas/[part]` | **Specimen Atlas** — six specimen plates (`cpu`, `memory`, `storage`, `fabric`, `io`, `power`) with deep links, `←` / `→` navigation, parchment lab card, filmstrip, print styles and a real 404 for unknown plates. |
+| `/atlas` and `/atlas/[part]` | **Specimen Atlas** — six plates (`cpu`, `memory`, `storage`, `fabric`, `io`, `power`) with deep links, `←` / `→` navigation, a printed field card, plate strip, print styles and a real 404 for unknown plates. |
 | `/overlord` | **The Overlord's Calibration** — tune the clock to 72 ± 2 MHz, balance the fabric to 50 ± 3, press and hold the wax seal, and unlock the printable Certificate of Schematic Excellence (`AC-2026-1225`). |
-| `/logbook` | **The Logbook** — an honest making-of scrapbook of the build with links back into the experiences. |
-| `/proxima` | **Hidden epilogue** — reachable from the footer star map or the console; a small star chart, factual note and an imaginary ping. |
-| `/atlas/<unknown>` or any unknown path | Custom 404 page with a route back to the observatory. |
+| `/logbook` | **The Logbook** — an honest making-of record of the build with links back into the experiences. |
+| `/proxima` | **Hidden epilogue** — reachable from the footer link or the console; a small illustrative star chart, factual note and an imaginary ping. |
+| `/atlas/<unknown>` or any unknown path | Custom 404 page with routes back to the start and the Atlas. |
 
 ## What's inside
 
 | Section | What you can do |
 |---|---|
-| **Hero** | The gift copy, a live 3D tease of the motherboard, and shortcuts to the machine and to Daniel's note. "Explore the machine" plays a brief cinematic handoff into the workbench. |
-| **The Machine (3D workbench)** | A studio-lit, procedurally modelled motherboard rendered with Three.js / React Three Fiber: **CPU**, **system memory**, **NVMe storage**, **system interconnect** (chipset), **rear I/O**, and **power delivery** (VRM). Drag to orbit, pinch or Ctrl + wheel to zoom (a plain wheel still scrolls the page). Pick a component from the 3D model, the chips, or the keyboard. **Walk me through it** runs a guided six-stop tour that dims the other parts; engraved/brass gauges, drafting corners and a plate caption keep the board feeling like a drawing. Switch between **Assembled** and **Exploded**, **Reset view**, and **Run workload** to drive pulses, the chipset fan, status and meters for a few seconds before it settles back to idle. |
-| **Signal interstitial** | A midnight star-chart pause between the workbench and the console with an oversized pull quote, a plate strip linked to the Atlas, and a hand-off to the Signal Room. |
-| **The Console** | A local terminal with commands: `help`, `whoami`, `system.scan`, `hardware.inspect [part]`, `schema.status`, `christmas.message`, `note`, `ls`, `clear`, `cat note.txt`, plus the new route commands `signal`, `atlas`, `overlord`, `logbook` and `proxima`. Rich hardware cards link to Atlas plates. Tab completes and cycles commands, `↑` recalls history, output types on, and after calibration the badge reads `CALIBRATED · AC-2026-1225` and `overlord` prints the certificate summary. Nothing is sent anywhere. |
+| **Hero** | The gift copy ("For the mind that takes things apart."), a live 3D tease of the concept board, and shortcuts to the workbench and to Daniel's note. "Open the workbench" plays a brief handoff into the machine. |
+| **The Machine (3D workbench)** | A procedurally modelled motherboard rendered with Three.js / React Three Fiber: **CPU**, **system memory**, **NVMe storage**, **system interconnect** (chipset), **rear I/O**, and **power delivery** (VRM). Drag to orbit, pinch or Ctrl + wheel to zoom (a plain wheel still scrolls the page). Pick a component from the 3D model, the chips, or the keyboard. **Walk me through it** runs a guided six-stop tour that dims the other parts. Switch between **Assembled** and **Exploded**, **Reset view**, and **Run workload** to drive pulses, the chipset fan, status and simulated meters for a few seconds before it settles back to idle. |
+| **Signal interlude** | A solid cobalt band between the workbench and the console carrying the pull quote and six plain links into the Atlas plates, plus a hand-off to the Signal Room. |
+| **The Console** | A local terminal with commands: `help`, `whoami`, `system.scan`, `hardware.inspect [part]`, `schema.status`, `christmas.message`, `note`, `ls`, `clear`, `cat note.txt`, plus route commands `signal`, `atlas`, `overlord`, `logbook` and `proxima`. Hardware cards link to Atlas plates. Tab completes and cycles commands, `↑` recalls history, and after calibration the badge reads `Calibrated · AC-2026-1225` and `overlord` prints the certificate summary. Nothing is sent anywhere. |
 | **The Note** | A wax-sealed envelope with a full ceremony: the seal cracks, the flap opens, the paper unfolds into Daniel's original letter, and **Seal it again** restores the envelope. Close with the button, Escape, or the backdrop; focus is trapped inside and returned when it closes. A quiet Calibration pointer follows the note. |
-| **Navigation & footer** | Header navigation covers The Machine, Signal Room, Specimen Atlas, Console and The Note (with a mobile menu for small screens). The footer colophon carries the chapter links, Calibration, Logbook, serial `AC-2026-1225`, a star map whose Proxima star leads to the hidden page, and an optional ambient sound toggle that is **off by default**. |
+| **Navigation & footer** | Header navigation covers The Machine, Signal Room, Specimen Atlas, Console and The Note (with a mobile menu for small screens). The footer colophon carries the chapter links, Calibration, Logbook, serial `AC-2026-1225`, a link whose label is "Proxima — a nearer star (hidden page)", and an optional ambient sound toggle that is **off by default**. |
 
 Every interactive control outside the 3D canvas is ordinary semantic HTML: the component
 chips, inspector, workload meters, console, atlas plates, calibration dials and letter
@@ -42,17 +49,20 @@ polite live regions. Print styles isolate the Atlas plate and the Calibration ce
 
 ## Design and engineering notes
 
-- **Direction:** "studio-real, warm engineering observatory" — ink `#0a0c0b`, bone
-  `#f1ece1`, copper `#e59b5e`, signal-lime `#c9e36b`, one parchment console section,
-  Instrument Serif display type, Manrope body, JetBrains Mono labels, and a light film-grain
-  overlay.
+- **Direction:** "paper-and-ink workshop manual / printed field zine" — warm paper
+  `#f4efe2`, lighter paper cards `#fbf7ee`, ink `#1a1813`, cobalt spot ink `#2547d0`
+  (scene accent `#5c8dff`), vermilion `#c93a22` for stamps and wax, highlighter yellow
+  `#f2c94c` for selection, and dark ink panels `#141310` reserved for the 3D stages,
+  console and footer. Instrument Serif display headings (upright), Manrope body and UI,
+  JetBrains Mono only for code, terminal output and numeric data. Copy is plain, specific
+  and dry-humoured; identity strings and Daniel's note stay verbatim.
 - **Real 3D, no downloaded assets:** all geometry, canvas textures, labels and the studio
   lighting environment are generated in code. There are no GLB models, HDRIs, image CDNs or
   runtime font requests. Fonts live in `app/fonts` and load via `next/font/local`.
 - **Performance and code splitting:** the 3D scenes (homepage hero tease, workbench, Signal
-  Room) are dynamically imported on the client with `ssr: false`; the new pages are their
-  own statically rendered routes with small first-load JS (109–117 kB in the verified
-  build, `/` at 128 kB). Device pixel ratio is capped at 1.75.
+  Room) are dynamically imported on the client with `ssr: false`; subpages are their own
+  statically rendered routes with small first-load JS (roughly 109–126 kB in the verified
+  build). Device pixel ratio is capped at 1.75.
 - **Fallback:** if WebGL is unavailable, or the context is lost later, the workbench swaps to
   a fully interactive 2D board schematic with the same six hotspots, inspector, views and
   simulated workload, and the Signal Room shows a labelled 2D signal schematic with the same
@@ -64,7 +74,7 @@ polite live regions. Print styles isolate the Atlas plate and the Calibration ce
 - **Shared content and navigation:** typed modules (`lib/signal-data.ts`,
   `lib/atlas-data.ts`, `lib/calibration.ts`, `lib/logbook-data.ts`,
   `components/hardware-data.ts`) feed both the pages and tests, so copy and thresholds have
-  one source of truth. `components/subpage-shell.tsx` wraps new routes with the shared
+  one source of truth. `components/subpage-shell.tsx` wraps subpages with the shared
   header/footer; `ChapterNext` links the chapters together; `ChapterRail` tracks the
   homepage chapters and stays compact at laptop widths.
 - **Accessibility:** skip link, semantic landmarks and heading order, visible focus rings,
@@ -77,9 +87,9 @@ polite live regions. Print styles isolate the Atlas plate and the Calibration ce
   use `rel="noreferrer"`, no secrets, no analytics, no telemetry and no runtime network
   requests. The optional ambient hum is generated locally with the Web Audio API and starts
   only after an explicit click.
-- **Design review artifacts:** the approved concept boards live under `docs/concepts/` as
-  local HTML/CSS rendered to PNG with system Chrome; no AI image generation or external
-  assets were used.
+- **Design review artifacts:** concept boards and research notes live under `docs/concepts/`
+  as local HTML/CSS (and PNG captures where rendered with system Chrome); no AI image
+  generation or external assets are used for the product.
 
 ## Tech stack
 
@@ -107,17 +117,21 @@ npm run verify      # lint + typecheck + build + E2E
 ```
 
 `test:e2e` starts the production server on port 3100 if one is not already running and
-drives the installed Google Chrome (`channel: "chrome"`). Two specs cover the site:
+drives the installed Google Chrome (`channel: "chrome"`). Three specs cover the site:
 
-- `tests/gift.spec.ts` (9 journeys) — original hero, WebGL canvas and camera/selection
-  flow, simulated workload lifecycle, console, note dialog keyboard behaviour, mouse-wheel
+- `tests/gift.spec.ts` (9 journeys) — hero, WebGL canvas and camera/selection flow,
+  simulated workload lifecycle, console, note dialog keyboard behaviour, mouse-wheel
   scrolling over the stage, 390px mobile pass, reduced motion and WebGL fallback.
 - `tests/observatory.spec.ts` (10 journeys) — Signal Room play/scrub/step/completion/restore
   and WebGL fallback; Atlas deep links, arrow keys, print media and 404; the full Calibration
   ritual, press-and-hold seal, certificate print/persistence/reset; Logbook, hidden Proxima
-  and footer star/ambient links; hero handoff and six-stop guided tour; chapter rail
-  non-overlap; console commands, cards, Tab cycling, history and calibrated summary; note
-  re-seal ceremony; reduced-motion variants; 390px layout and mobile menu.
+  and footer/ambient links; hero handoff and six-stop guided tour; chapter rail non-overlap;
+  console commands, cards, Tab cycling, history and calibrated summary; note re-seal
+  ceremony; reduced-motion variants; 390px subpage layout and mobile menu.
+- `tests/pages-mirror.spec.ts` (1 journey) — serves the exported `out/` folder under
+  `/alpha-centauri-engineering-lab/` like GitHub Pages and checks every route, prefixed
+  `_next` assets, `.nojekyll`, 404 handling and that the browser loads the export cleanly
+  with no failed assets or external requests.
 
 Visual review captures are written to `test-results/visual/`.
 
@@ -128,6 +142,22 @@ build folder so the production build does not overwrite the dev server's `.next`
 $env:NEXT_DIST_DIR = ".next-verify"
 npm run verify
 ```
+
+## GitHub Pages mirror
+
+```powershell
+npm run build:pages   # static export into out/ with /alpha-centauri-engineering-lab/ prefix + .nojekyll
+```
+
+`scripts/build-pages.mjs` sets `GITHUB_PAGES=true` and runs `next build`. When
+`GITHUB_PAGES=true`, `next.config.ts` enables `output: "export"`, `trailingSlash: true`,
+`images.unoptimized`, and `basePath` `/alpha-centauri-engineering-lab` (override with
+`PAGES_BASE_PATH`). `.github/workflows/deploy-pages.yml` builds and deploys `out/` on pushes
+to `main` and on manual dispatch using the official GitHub Pages actions. In the repository
+settings, the Pages source must be set to **GitHub Actions**.
+
+Unknown paths on GitHub Pages render `404.html` with a 404 response from the Pages host (no
+custom server-side status logic).
 
 ## Project layout
 
@@ -146,25 +176,30 @@ components/
   machine-scene.tsx      client-only R3F Canvas, camera rig, lighting, route pulses
   scene/                 procedural models (board, CPU, RAM, SSD, chipset, I/O, VRM),
                          canvas textures and interaction helpers
-  signal-room.tsx, signal-scene.tsx, signal-interstitial.tsx   Signal journey + home pause
+  signal-room.tsx, signal-scene.tsx, signal-interstitial.tsx   Signal journey + home interlude
   atlas-view.tsx, atlas-art.tsx      plates, keyboard navigation, procedural SVG art
   calibration-view.tsx, calibration-pointer.tsx   ritual, certificate, post-note pointer
-  logbook-view.tsx       making-of scrapbook
-  proxima-view.tsx       hidden sky, ping and return links
+  logbook-view.tsx       making-of record
+  proxima-view.tsx       hidden star chart, ping and return links
   command-console.tsx    local terminal with completion, history and cards
   note-section.tsx       envelope ceremony + accessible letter dialog
   site-header.tsx, site-footer.tsx, ambient-sound.tsx, subpage-shell.tsx,
   chapter-rail.tsx, chapter-next.tsx, reveal.tsx
   hardware-data.ts       the six components, copy, hotspot geometry, tour text, constants
 lib/
-  gift-events.ts         tiny pub/sub for note opening + hero/hero handoff
+  gift-events.ts         tiny pub/sub for note opening + hero/workbench handoff
   progress.ts            guarded versioned localStorage helpers + PROGRESS_EVENT
   signal-data.ts, atlas-data.ts, calibration.ts, logbook-data.ts   typed content
+scripts/
+  build-pages.mjs        static export into out/ + .nojekyll
+.github/workflows/
+  deploy-pages.yml       GitHub Pages build/deploy workflow
 docs/                    EDID brief, requirements, architecture, plan, decisions, verification,
-                         concepts/ (approved local HTML/CSS boards)
+                         concepts/ (local research boards)
 tests/
   gift.spec.ts           original Playwright journeys
   observatory.spec.ts    expansion Playwright journeys
+  pages-mirror.spec.ts   GitHub Pages static-export smoke journey
 ```
 
 ## Dependency audit

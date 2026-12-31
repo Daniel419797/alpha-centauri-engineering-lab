@@ -45,3 +45,28 @@ extend the original gift without changing its identity, note text or simulated-d
 | NFR-1 | **Performance/build**: production build statically renders all 16 pages; 3D chunks stay dynamic; first-load JS stays in the ~103 kB shared + small per-route range; no runtime CDN/network assets. | Must | Build output + Playwright request logging |
 | NFR-2 | **Accessibility/responsiveness**: keyboard and screen-reader semantics, focus management, reduced-motion variants, print styles, no horizontal overflow at 390px on all new routes, chapter rail never overlaps workbench/console at 1440px. | Must | Playwright desktop/mobile/rail + reduced-motion journeys |
 | NFR-3 | **Maintainability/security**: strict TypeScript and ESLint clean; typed shared content modules; guarded storage access; React text rendering only; no secrets or dangerous HTML. | Must | `npm run lint`, `tsc --noEmit`, code review |
+
+## Editorial overhaul and GitHub Pages mirror (task `editorial-overhaul-pages-mirror`)
+
+> **Revision 2 (2026-12-31, owner request).** The first pass set a dry-humoured editorial
+> voice and kept Daniel's original note verbatim. The owner asked for warmer copy that feels
+> like a Christmas gift from a friend, and for a better letter from Daniel. FR-1 and FR-4 are
+> amended accordingly: the letter body is rewritten as a sincere personal letter (not dry or
+> jokey), identity strings and Daniel's signature stay, and the "note text verbatim" clause
+> applies only to earlier tasks. All functional, accessibility and hosting requirements stand.
+
+| ID | Requirement | Priority | Acceptance evidence |
+|---|---|---|---|
+| FR-1 | **Voice**: all route and component copy (hero, workbench, console, note frame, interstitial, calibration pointer, footer, Signal Room, Atlas, Calibration, Logbook, Proxima, 404, metadata, console lines) is rewritten in one warm, personal, gift-letter editorial voice — sincere and human, never dry-jokey or AI-slop — while preserving Jeffrey Agadia ("Schema Overlord"), Alpha Centauri Engineering Division and Christmas 2026. | Must | Code review + Playwright journeys |
+| FR-2 | **Visual system**: replace the dark green/copper/lime observatory with a paper-and-ink workshop-manual system (warm paper, ink, cobalt, vermilion, highlighter yellow; upright serif display; plain sentence-case labels; square controls); remove orbital rings, radial glows, film grain, wallpaper grids, mono all-caps kickers and decorative FIG/PLATE chrome. | Must | Visual captures + CSS review |
+| FR-3 | **Homepage hero**: framed 3D board tease on a colored plate with plain caption and meta; preserves live 3D tease, handoff to workbench and WebGL fallback. | Must | Playwright journeys + captures |
+| FR-4 | **Homepage sections**: workbench, cobalt signal band + plate strip, console, envelope note ceremony, calibration pointer and footer are restyled and recopied; all interactions, focus management and the note ceremony are preserved, and Daniel's letter is rewritten as a warmer personal Christmas letter (revision 2). | Must | `tests/gift.spec.ts` + `tests/observatory.spec.ts` |
+| FR-5 | **Subpages**: Signal Room, Atlas plates, Calibration certificate, Logbook, Proxima epilogue and 404 use the new system and copy while preserving simulation labels, keyboard navigation, local progress, print styles and reduced-motion behaviour. | Must | Playwright subpage journeys |
+| FR-6 | **Ornament removal**: decorative orbit SVGs, star-chart interstitial sky, drafting corners and certificate orbit chrome are removed from the DOM; the interstitial becomes a solid cobalt typographic band with the six Atlas links. | Must | Code review + captures |
+| FR-7 | **Accessibility and resilience**: readable contrast on paper and ink surfaces, visible focus, no horizontal overflow at 390px on all routes, reduced-motion overrides, print isolation and WebGL fallbacks continue to pass. | Must | Playwright desktop/mobile/reduced-motion/fallback/print checks |
+| FR-8 | **Tests, docs and assets**: test expectations that referenced decorative copy are updated to the new copy; favicon, metadata, requirements, decisions, architecture, verification log and README reflect the new direction and mirror. | Must | Repo review + passing checks |
+| FR-9 | **Permanent GitHub Pages mirror**: `npm run build:pages` emits a static export under `/alpha-centauri-engineering-lab` with `.nojekyll`; a GitHub Actions Pages workflow builds and deploys it; the public mirror URL loads all routes and assets, and the temporary hosts workaround is removed. | Must | `build:pages` log + local static-mirror smoke + public URL check |
+| NFR-1 | **Build and performance**: lint, typecheck, production build and Pages export pass; first-load JS stays code-split with three.js deferred; no runtime external requests or CDN assets. | Must | Build logs + Playwright request logging |
+| NFR-2 | **Browser verification**: every Playwright journey passes against the production server with screenshots captured at 1440px and 390px. | Must | Browser adapter evidence |
+| NFR-3 | **Security and privacy**: no secrets, telemetry, backend, unguarded storage or untrusted HTML injection; external links keep `rel="noreferrer"`. | Must | Lint/typecheck + code review |
+| NFR-4 | **Operational continuity**: Vercel deployment remains valid and the Pages mirror is served from `main` by CI without manual build artifacts committed. | Must | Workflow run + public URL check |

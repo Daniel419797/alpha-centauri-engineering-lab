@@ -1,20 +1,30 @@
 import type { HardwareId } from "@/components/hardware-data";
 import { ATLAS_BY_ID } from "@/lib/atlas-data";
 
-function GridFrame() {
+const INK = "#141310";
+const PANEL = "#201d16";
+const PANEL_LIGHT = "#2a261d";
+const CREAM = "#f4efe2";
+const LINE = "rgba(244,239,226,0.24)";
+const MUTED = "rgba(244,239,226,0.56)";
+const COBALT = "#5c8dff";
+const YELLOW = "#f2c94c";
+const VERMILION = "#e0603f";
+
+function Label({ x, y, children }: { x: number; y: number; children: string }) {
   return (
-    <g className="atlas-art-grid" aria-hidden="true">
-      <defs>
-        <pattern id="atlasGrid" width="26" height="26" patternUnits="userSpaceOnUse">
-          <path d="M26 0H0V26" fill="none" stroke="rgba(241,236,225,0.055)" strokeWidth="1" />
-        </pattern>
-      </defs>
-      <rect x="0" y="0" width="520" height="520" fill="url(#atlasGrid)" />
-      <g fill="none" stroke="rgba(241,236,225,0.2)" strokeWidth="1">
-        <path d="M28 28h34M28 28v34M492 28h-34M492 28v34M28 492h34M28 492v-34M492 492h-34M492 492v-34" />
-        <circle cx="260" cy="260" r="204" strokeDasharray="1 10" stroke="rgba(241,236,225,0.16)" />
-      </g>
-    </g>
+    <text
+      x={x}
+      y={y}
+      textAnchor="middle"
+      fontFamily="var(--font-manrope), sans-serif"
+      fontSize="9.5"
+      fontWeight="600"
+      letterSpacing="0.6"
+      fill={MUTED}
+    >
+      {children}
+    </text>
   );
 }
 
@@ -23,30 +33,30 @@ function CpuArt() {
     <>
       <defs>
         <linearGradient id="cpuSteel" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#f0f2f3" />
-          <stop offset="42%" stopColor="#b4babf" />
-          <stop offset="72%" stopColor="#dfe3e6" />
-          <stop offset="100%" stopColor="#8f969b" />
+          <stop offset="0%" stopColor="#f4efe2" />
+          <stop offset="48%" stopColor="#c2bbaa" />
+          <stop offset="100%" stopColor="#8e887a" />
         </linearGradient>
-        <linearGradient id="cpuPkg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#1c4a36" />
-          <stop offset="100%" stopColor="#0d2b1f" />
-        </linearGradient>
-        <radialGradient id="cpuGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ffc27d" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#ffc27d" stopOpacity="0" />
-        </radialGradient>
       </defs>
-      <circle cx="260" cy="260" r="210" fill="url(#cpuGlow)" />
-      <g fill="none" stroke="rgba(229,155,94,0.55)" strokeWidth="1.2" className="atlas-trace">
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <path key={i} d={`M${118 + i * 10} 104 H${90 + i * 12} V${210 + i * 14}`} />
+
+      <g fill="none" stroke={COBALT} strokeWidth="1.4" strokeLinecap="round">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <path key={`l${i}`} d={`M124 ${188 + i * 18} H86 V${150 + i * 18} H52`} />
         ))}
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <path key={`r${i}`} d={`M${402 - i * 10} 416 H${430 - i * 12} V${310 - i * 14}`} />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <path key={`r${i}`} d={`M396 ${188 + i * 18} H434 V${236 + i * 18} H468`} />
         ))}
       </g>
-      <rect x="126" y="126" width="268" height="268" rx="22" fill="#0f1413" stroke="rgba(241,236,225,0.22)" strokeWidth="1.4" />
+      <g fill={COBALT}>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <circle key={`lc${i}`} cx="52" cy={150 + i * 18} r="3" />
+        ))}
+        {[0, 1, 2, 3, 4].map((i) => (
+          <circle key={`rc${i}`} cx="468" cy={236 + i * 18} r="3" />
+        ))}
+      </g>
+
+      <rect x="122" y="122" width="276" height="276" rx="20" fill={INK} stroke={LINE} strokeWidth="1.4" />
       {[...Array(9)].map((_, i) => (
         <g key={i}>
           {[...Array(9)].map((__, j) => {
@@ -54,27 +64,36 @@ function CpuArt() {
             return (
               <circle
                 key={j}
-                cx={150 + j * 27.5}
-                cy={150 + i * 27.5}
-                r="4.2"
-                fill="#c9a56b"
-                opacity="0.8"
+                cx={146 + j * 28.5}
+                cy={146 + i * 28.5}
+                r="4"
+                fill={YELLOW}
+                opacity={i === 0 || i === 8 || j === 0 || j === 8 ? 0.72 : 0}
               />
             );
           })}
         </g>
       ))}
-      <rect x="176" y="176" width="168" height="168" rx="12" fill="url(#cpuPkg)" stroke="rgba(241,236,225,0.28)" strokeWidth="1.2" />
-      <rect x="196" y="196" width="128" height="128" rx="14" fill="url(#cpuSteel)" stroke="rgba(0,0,0,0.4)" strokeWidth="1.4" />
-      <path d="M212 252h96M212 270h96M238 224v72M282 224v72" stroke="rgba(20,24,22,0.4)" strokeWidth="1" fill="none" />
-      <circle cx="260" cy="260" r="22" fill="none" stroke="rgba(20,24,22,0.5)" strokeWidth="1.2" />
-      <text x="260" y="267" textAnchor="middle" fontFamily="var(--font-display), Georgia, serif" fontStyle="italic" fontSize="26" fill="#1e2422">
+      <rect x="176" y="176" width="168" height="168" rx="10" fill={PANEL_LIGHT} stroke={LINE} strokeWidth="1.2" />
+      <rect x="194" y="194" width="132" height="132" rx="12" fill="url(#cpuSteel)" stroke="rgba(20,19,16,0.55)" strokeWidth="1.4" />
+      <path d="M212 246h96M212 268h96M240 220v80M280 220v80" stroke="rgba(20,19,16,0.35)" strokeWidth="1" fill="none" />
+      <circle cx="260" cy="260" r="24" fill="none" stroke="rgba(20,19,16,0.5)" strokeWidth="1.2" />
+      <text
+        x="260"
+        y="267"
+        textAnchor="middle"
+        fontFamily="var(--font-instrument-serif), Georgia, serif"
+        fontStyle="italic"
+        fontSize="27"
+        fill="#1a1813"
+      >
         α
       </text>
-      <rect x="184" y="166" width="20" height="20" rx="3" fill="url(#cpuSteel)" />
-      <text x="260" y="444" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="9" letterSpacing="2.4" fill="rgba(241,236,225,0.55)">
-        AC-01 · LGA-STYLE SOCKET · IHS
-      </text>
+      <circle cx="194" cy="186" r="6" fill={COBALT} />
+      <circle cx="424" cy="394" r="5" fill={VERMILION} />
+      <Label x={260} y={444}>
+        AC-01 · LGA-style socket · IHS
+      </Label>
     </>
   );
 }
@@ -84,43 +103,49 @@ function MemoryArt() {
     <>
       <defs>
         <linearGradient id="ramStick" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#1f2a26" />
-          <stop offset="100%" stopColor="#0f1614" />
-        </linearGradient>
-        <linearGradient id="ramCopper" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f0b272" />
-          <stop offset="100%" stopColor="#b4632c" />
+          <stop offset="0%" stopColor="#2c271d" />
+          <stop offset="100%" stopColor="#17150f" />
         </linearGradient>
       </defs>
       {[0, 1].map((index) => {
-        const x = index === 0 ? 168 : 292;
+        const x = index === 0 ? 166 : 294;
         return (
           <g key={index} transform={`rotate(${index === 0 ? -3 : 3} ${x + 30} 260)`}>
-            <rect x={x} y="68" width="60" height="384" rx="10" fill="url(#ramStick)" stroke="rgba(241,236,225,0.24)" strokeWidth="1.3" />
-            <rect x={x + 8} y="88" width="44" height="36" rx="6" fill="url(#ramCopper)" />
+            <rect x={x} y="62" width="60" height="392" rx="8" fill="url(#ramStick)" stroke={LINE} strokeWidth="1.3" />
+            <rect x={x + 8} y="80" width="44" height="34" rx="4" fill={YELLOW} />
+            <text
+              x={x + 30}
+              y="102"
+              textAnchor="middle"
+              fontFamily="var(--font-manrope), sans-serif"
+              fontSize="9"
+              fontWeight="700"
+              fill={INK}
+            >
+              AC-DDR5
+            </text>
             {[...Array(8)].map((_, chip) => (
               <g key={chip}>
-                <rect x={x + 7} y={140 + chip * 37} width="46" height="28" rx="4" fill="#18201e" stroke="rgba(241,236,225,0.16)" />
-                <path d={`M${x + 12} ${154 + chip * 37}h36`} stroke="rgba(201,227,107,0.35)" strokeWidth="1" />
-                <circle cx={x + 14} cy={146 + chip * 37} r="1.6" fill="rgba(241,236,225,0.35)" />
+                <rect x={x + 7} y={132 + chip * 36} width="46" height="27" rx="3" fill={PANEL} stroke={LINE} />
+                <path d={`M${x + 13} ${146 + chip * 36}h34`} stroke={COBALT} strokeWidth="1.2" strokeLinecap="round" />
+                <circle cx={x + 44} cy={140 + chip * 36} r="2" fill={YELLOW} />
               </g>
             ))}
             {[...Array(14)].map((_, pin) => (
-              <rect key={pin} x={x + 5 + pin * 3.7} y="444" width="2" height="16" fill="#d8a560" opacity="0.85" />
+              <rect key={pin} x={x + 5 + pin * 3.7} y="440" width="2.2" height="14" rx="1" fill={YELLOW} opacity="0.85" />
             ))}
-            <path d={`M${x - 4} 300 h-26 M${x + 64} 300 h26`} stroke="rgba(229,155,94,0.5)" strokeWidth="1" strokeDasharray="3 4" />
           </g>
         );
       })}
-      <g fill="none" stroke="rgba(229,155,94,0.55)" strokeWidth="1.2">
-        <path d="M254 252 H212" strokeDasharray="3 5" />
-        <path d="M306 252 H348" strokeDasharray="3 5" />
+      <g fill="none" stroke={COBALT} strokeWidth="1.3">
+        <path d="M256 300 H226" strokeDasharray="4 5" />
+        <path d="M304 300 H334" strokeDasharray="4 5" />
       </g>
-      <circle cx="260" cy="252" r="12" fill="none" stroke="rgba(201,227,107,0.6)" />
-      <circle cx="260" cy="252" r="4" fill="#c9e36b" />
-      <text x="260" y="492" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="9" letterSpacing="2.4" fill="rgba(241,236,225,0.55)">
-        AC-DDR5 · DUAL CHANNEL · 2 OF 4 SLOTS
-      </text>
+      <circle cx="280" cy="300" r="11" fill={INK} stroke={YELLOW} strokeWidth="1.5" />
+      <circle cx="280" cy="300" r="4" fill={YELLOW} />
+      <Label x={260} y={484}>
+        AC-DDR5 · dual channel · 2 of 4 slots
+      </Label>
     </>
   );
 }
@@ -130,95 +155,140 @@ function StorageArt() {
     <>
       <defs>
         <linearGradient id="ssdBody" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#1b2320" />
-          <stop offset="100%" stopColor="#0c1110" />
+          <stop offset="0%" stopColor="#2c271d" />
+          <stop offset="100%" stopColor="#17150f" />
         </linearGradient>
         <linearGradient id="ssdGold" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#f3c784" />
-          <stop offset="100%" stopColor="#c8965a" />
+          <stop offset="0%" stopColor="#f7d766" />
+          <stop offset="100%" stopColor="#e3b53a" />
         </linearGradient>
       </defs>
-      <circle cx="260" cy="260" r="205" fill="none" stroke="rgba(241,236,225,0.12)" strokeDasharray="2 9" />
       <g transform="rotate(-16 260 260)">
-        <rect x="80" y="196" width="372" height="128" rx="14" fill="url(#ssdBody)" stroke="rgba(241,236,225,0.26)" strokeWidth="1.4" />
+        <rect x="76" y="192" width="376" height="132" rx="12" fill="url(#ssdBody)" stroke={LINE} strokeWidth="1.4" />
         <g fill="url(#ssdGold)">
           {[...Array(11)].map((_, i) => (
-            <rect key={i} x={88 + i * 8.5} y="208" width="5" height="104" rx="1.5" />
+            <rect key={i} x={84 + i * 8.5} y="206" width="5" height="104" rx="1.5" />
           ))}
         </g>
-        <rect x="179" y="208" width="10" height="104" fill="#0a0d0c" />
-        <rect x="206" y="216" width="74" height="88" rx="6" fill="#202b27" stroke="rgba(241,236,225,0.24)" />
-        <rect x="298" y="216" width="62" height="42" rx="5" fill="#18201e" stroke="rgba(241,236,225,0.18)" />
-        <rect x="298" y="266" width="62" height="38" rx="5" fill="#18201e" stroke="rgba(241,236,225,0.18)" />
-        <rect x="376" y="216" width="52" height="88" rx="5" fill="#18201e" stroke="rgba(241,236,225,0.18)" />
-        <path d="M216 260h54M243 232v56" stroke="rgba(201,227,107,0.5)" strokeWidth="1.1" fill="none" />
-        <text x="243" y="148" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="8" letterSpacing="2" fill="rgba(241,236,225,0.5)">
+        <rect x="178" y="206" width="9" height="104" fill={INK} />
+        <rect x="204" y="214" width="76" height="88" rx="6" fill={PANEL_LIGHT} stroke={LINE} />
+        <text
+          x="242"
+          y="262"
+          textAnchor="middle"
+          fontFamily="var(--font-manrope), sans-serif"
+          fontSize="9"
+          fontWeight="700"
+          fill={CREAM}
+        >
+          Controller
+        </text>
+        <path d="M218 278h48M242 250v40" stroke={COBALT} strokeWidth="1.3" fill="none" />
+        <rect x="298" y="214" width="62" height="42" rx="5" fill={PANEL} stroke={LINE} />
+        <rect x="298" y="264" width="62" height="38" rx="5" fill={PANEL} stroke={LINE} />
+        <rect x="376" y="214" width="52" height="88" rx="5" fill={PANEL} stroke={LINE} />
+        <g fontFamily="var(--font-manrope), sans-serif" fontSize="7.5" fontWeight="600" fill={MUTED}>
+          <text x="329" y="239" textAnchor="middle">
+            NAND
+          </text>
+          <text x="329" y="287" textAnchor="middle">
+            NAND
+          </text>
+          <text x="402" y="262" textAnchor="middle">
+            DRAM
+          </text>
+        </g>
+        <path d="M288 254 H298 M360 235 H376 M360 283 H376" stroke={COBALT} strokeWidth="1.2" />
+        <circle cx="418" cy="226" r="5" fill={VERMILION} />
+        <text
+          x="260"
+          y="164"
+          textAnchor="middle"
+          fontFamily="var(--font-manrope), sans-serif"
+          fontSize="9.5"
+          fontWeight="600"
+          fill={MUTED}
+        >
           M.2 2280 · PCIe ×4
         </text>
-        <path d="M280 206 L308 174 L336 174 M329 216 L352 199 L386 199" fill="none" stroke="rgba(229,155,94,0.55)" strokeWidth="1" />
-        <circle cx="344" cy="174" r="12" fill="rgba(255,194,125,0.12)" stroke="rgba(255,194,125,0.5)" />
-        <text x="344" y="178" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="8" fill="#ffc27d">
-          H
-        </text>
       </g>
-      <text x="260" y="482" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="9" letterSpacing="2.4" fill="rgba(241,236,225,0.55)">
-        NVMe CONTROLLER · NAND FLASH · COMMITTED
-      </text>
+      <Label x={260} y={480}>
+        NVMe controller · NAND flash · committed
+      </Label>
     </>
   );
 }
 
 function FabricArt() {
   const lanes = [
-    "M330 236 H424",
-    "M330 260 H446",
-    "M330 284 H424",
-    "M190 236 H96",
-    "M190 260 H74",
-    "M190 284 H96",
-    "M236 330 V424",
-    "M260 330 V448",
-    "M284 330 V424",
+    "M328 236 H420",
+    "M328 260 H448",
+    "M328 284 H420",
+    "M192 236 H100",
+    "M192 260 H72",
+    "M192 284 H100",
+    "M236 328 V420",
+    "M260 328 V448",
+    "M284 328 V420",
   ];
   return (
     <>
       <defs>
         <linearGradient id="fabBody" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#2a322f" />
-          <stop offset="55%" stopColor="#121716" />
-          <stop offset="100%" stopColor="#0b0f0e" />
+          <stop offset="0%" stopColor="#2d281d" />
+          <stop offset="100%" stopColor="#17150f" />
         </linearGradient>
-        <radialGradient id="fabGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#c9e36b" stopOpacity="0.26" />
-          <stop offset="100%" stopColor="#c9e36b" stopOpacity="0" />
-        </radialGradient>
       </defs>
-      <circle cx="260" cy="260" r="190" fill="url(#fabGlow)" />
       {lanes.map((d, index) => (
         <g key={d}>
-          <path d={d} fill="none" stroke="rgba(229,155,94,0.55)" strokeWidth="1.4" />
-          <path d={d} fill="none" stroke="#c9e36b" strokeWidth="1.4" strokeDasharray="5 26" className="atlas-pulse" style={{ animationDelay: `${index * 0.28}s` }} />
+          <path d={d} fill="none" stroke={LINE} strokeWidth="1.4" />
+          <path
+            d={d}
+            fill="none"
+            stroke={COBALT}
+            strokeWidth="1.6"
+            strokeDasharray="5 26"
+            className="atlas-pulse"
+            style={{ animationDelay: `${index * 0.28}s` }}
+          />
         </g>
       ))}
       {[236, 260, 284].map((y) => (
         <g key={y}>
-          <circle cx="424" cy={y} r="5" fill="#141a18" stroke="#e59b5e" strokeWidth="1.3" />
-          <circle cx="96" cy={y} r="5" fill="#141a18" stroke="#e59b5e" strokeWidth="1.3" />
+          <circle cx="420" cy={y} r="5" fill={INK} stroke={YELLOW} strokeWidth="1.4" />
+          <circle cx="100" cy={y} r="5" fill={INK} stroke={YELLOW} strokeWidth="1.4" />
         </g>
       ))}
       {[236, 260, 284].map((x) => (
-        <circle key={x} cx={x} cy="424" r="5" fill="#141a18" stroke="#e59b5e" strokeWidth="1.3" />
+        <circle key={x} cx={x} cy="420" r="5" fill={INK} stroke={YELLOW} strokeWidth="1.4" />
       ))}
-      <rect x="176" y="176" width="168" height="168" rx="16" fill="url(#fabBody)" stroke="rgba(241,236,225,0.28)" strokeWidth="1.4" />
-      <path d="M196 196h128M196 216h128M196 236h128M196 256h128M196 276h128M196 296h128M196 316h128" stroke="rgba(241,236,225,0.2)" strokeWidth="1.1" />
-      <path d="M196 196v120M226 196v120M256 196v120M286 196v120M316 196v120M326 196v120" stroke="rgba(241,236,225,0.14)" strokeWidth="1" />
-      <circle cx="260" cy="260" r="30" fill="none" stroke="rgba(201,227,107,0.5)" strokeWidth="1.2" />
-      <text x="260" y="266" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="10" letterSpacing="1.6" fill="#c9e36b">
-        HUB
+      <rect x="176" y="176" width="168" height="168" rx="14" fill="url(#fabBody)" stroke={LINE} strokeWidth="1.4" />
+      <path
+        d="M196 198h128M196 218h128M196 238h128M196 258h128M196 278h128M196 298h128M196 318h128"
+        stroke="rgba(244,239,226,0.16)"
+        strokeWidth="1.1"
+      />
+      <path
+        d="M196 198v120M226 198v120M256 198v120M286 198v120M316 198v120"
+        stroke="rgba(244,239,226,0.12)"
+        strokeWidth="1"
+      />
+      <circle cx="260" cy="260" r="34" fill={INK} stroke={COBALT} strokeWidth="1.6" />
+      <text
+        x="260"
+        y="265"
+        textAnchor="middle"
+        fontFamily="var(--font-manrope), sans-serif"
+        fontSize="11"
+        fontWeight="700"
+        fill={COBALT}
+      >
+        Hub
       </text>
-      <text x="260" y="468" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="9" letterSpacing="2.4" fill="rgba(241,236,225,0.55)">
-        CHIPSET FABRIC · PCIe · USB · STORAGE LINKS
-      </text>
+      <circle cx="260" cy="216" r="4" fill={VERMILION} />
+      <Label x={260} y={472}>
+        Chipset fabric · PCIe · USB · storage links
+      </Label>
     </>
   );
 }
@@ -228,56 +298,66 @@ function IoArt() {
     <>
       <defs>
         <linearGradient id="ioPlate" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#cfd4d7" />
-          <stop offset="45%" stopColor="#8f969b" />
-          <stop offset="100%" stopColor="#5f666b" />
+          <stop offset="0%" stopColor="#e6dfcf" />
+          <stop offset="48%" stopColor="#a8a191" />
+          <stop offset="100%" stopColor="#716b5e" />
         </linearGradient>
       </defs>
-      <circle cx="260" cy="260" r="202" fill="none" stroke="rgba(241,236,225,0.12)" strokeDasharray="2 9" />
-      <rect x="86" y="150" width="348" height="220" rx="20" fill="url(#ioPlate)" stroke="rgba(0,0,0,0.4)" strokeWidth="1.4" />
-      <rect x="100" y="164" width="320" height="192" rx="12" fill="#111615" stroke="rgba(255,255,255,0.08)" />
+      <rect x="80" y="148" width="360" height="224" rx="18" fill="url(#ioPlate)" stroke="rgba(20,19,16,0.55)" strokeWidth="1.4" />
+      <rect x="94" y="162" width="332" height="196" rx="11" fill={INK} stroke="rgba(244,239,226,0.1)" />
       {/* USB-C */}
-      <rect x="122" y="182" width="66" height="26" rx="13" fill="#0a0d0c" stroke="#e59b5e" strokeWidth="1.5" />
-      <rect x="138" y="191" width="34" height="8" rx="4" fill="rgba(241,236,225,0.35)" />
+      <rect x="116" y="180" width="68" height="26" rx="13" fill="#0e0d0a" stroke={COBALT} strokeWidth="1.5" />
+      <rect x="132" y="189" width="36" height="8" rx="4" fill="rgba(244,239,226,0.4)" />
       {/* USB-A x2 */}
-      {[228, 302].map((x) => (
+      {[226, 302].map((x) => (
         <g key={x}>
-          <rect x={x} y="182" width="54" height="28" rx="3" fill="#0a0d0c" stroke="rgba(241,236,225,0.28)" />
-          <rect x={x + 9} y="189" width="36" height="14" rx="1.5" fill="#2b5b8c" opacity="0.75" />
-          <path d={`M${x + 9} 194h36`} stroke="rgba(241,236,225,0.4)" strokeWidth="1" />
+          <rect x={x} y="180" width="54" height="28" rx="3" fill="#0e0d0a" stroke={LINE} />
+          <rect x={x + 9} y="187" width="36" height="14" rx="1.5" fill={COBALT} opacity="0.65" />
+          <path d={`M${x + 9} 192h36`} stroke="rgba(244,239,226,0.45)" strokeWidth="1" />
         </g>
       ))}
       {/* RJ45 */}
-      <rect x="122" y="236" width="72" height="64" rx="5" fill="#0a0d0c" stroke="rgba(241,236,225,0.28)" />
-      <path d="M138 252h40v20h-10v8h-20v-8h-10z" fill="#1a2320" stroke="rgba(201,227,107,0.55)" strokeWidth="1.2" />
+      <rect x="116" y="234" width="72" height="64" rx="5" fill="#0e0d0a" stroke={LINE} />
+      <path d="M132 250h40v20h-10v8h-20v-8h-10z" fill={PANEL} stroke={YELLOW} strokeWidth="1.2" />
       {[...Array(6)].map((_, i) => (
-        <path key={i} d={`M${144 + i * 6} 270v9`} stroke="rgba(229,155,94,0.8)" strokeWidth="1.4" />
+        <path key={i} d={`M${138 + i * 6} 268v9`} stroke={YELLOW} strokeWidth="1.4" />
       ))}
       {/* HDMI */}
-      <path d="M222 246h86v24l-14 16h-58l-14-16z" fill="#0a0d0c" stroke="rgba(241,236,225,0.28)" />
+      <path d="M218 246h86v24l-14 16h-58l-14-16z" fill="#0e0d0a" stroke={LINE} />
       {[...Array(9)].map((_, i) => (
-        <rect key={i} x={230 + i * 8} y="254" width="4" height="12" rx="1" fill="#c9a56b" opacity="0.8" />
+        <rect key={i} x={226 + i * 8} y="254" width="4" height="12" rx="1" fill={YELLOW} opacity="0.8" />
       ))}
       {/* audio jacks */}
       {[334, 378].map((x, index) => (
         <g key={x}>
-          <circle cx={x} cy="258" r="17" fill="#0a0d0c" stroke="rgba(241,236,225,0.28)" />
-          <circle cx={x} cy="258" r="8" fill={index === 0 ? "#c9e36b" : "#e59b5e"} opacity="0.75" />
+          <circle cx={x} cy="258" r="17" fill="#0e0d0a" stroke={LINE} />
+          <circle cx={x} cy="258" r="8" fill={index === 0 ? COBALT : VERMILION} opacity="0.85" />
         </g>
       ))}
-      {/* controller line */}
-      <path d="M128 320h262" stroke="rgba(241,236,225,0.18)" strokeDasharray="3 5" />
-      <g fontFamily="var(--font-mono), monospace" fontSize="7" letterSpacing="1.4" fill="rgba(241,236,225,0.55)">
-        <text x="155" y="218" textAnchor="middle">USB-C</text>
-        <text x="255" y="226" textAnchor="middle">USB-A</text>
-        <text x="329" y="226" textAnchor="middle">USB-A</text>
-        <text x="158" y="312" textAnchor="middle">RJ45</text>
-        <text x="265" y="298" textAnchor="middle">HDMI</text>
-        <text x="356" y="288" textAnchor="middle">AUDIO</text>
+      <path d="M122 320h272" stroke={LINE} strokeDasharray="3 5" />
+      <g fontFamily="var(--font-manrope), sans-serif" fontSize="8" fontWeight="600" letterSpacing="0.4" fill={MUTED}>
+        <text x="150" y="222" textAnchor="middle">
+          USB-C
+        </text>
+        <text x="253" y="230" textAnchor="middle">
+          USB-A
+        </text>
+        <text x="329" y="230" textAnchor="middle">
+          USB-A
+        </text>
+        <text x="152" y="314" textAnchor="middle">
+          RJ45
+        </text>
+        <text x="261" y="300" textAnchor="middle">
+          HDMI
+        </text>
+        <text x="356" y="290" textAnchor="middle">
+          Audio
+        </text>
       </g>
-      <text x="260" y="446" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="9" letterSpacing="2.4" fill="rgba(241,236,225,0.55)">
-        REAR I/O · CONTROLLERS · PHYs · DMA
-      </text>
+      <Label x={260} y={446}>
+        Rear I/O · controllers · PHYs · DMA
+      </Label>
     </>
   );
 }
@@ -287,36 +367,42 @@ function PowerArt() {
   return (
     <>
       <defs>
-        <linearGradient id="pwrCopper" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#ffd09a" />
-          <stop offset="55%" stopColor="#c67a44" />
-          <stop offset="100%" stopColor="#7e431c" />
+        <linearGradient id="pwrCoil" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#f7d766" />
+          <stop offset="55%" stopColor="#e5a53a" />
+          <stop offset="100%" stopColor="#b85a2a" />
         </linearGradient>
         <linearGradient id="pwrRail" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#e59b5e" />
-          <stop offset="100%" stopColor="#c9e36b" />
+          <stop offset="0%" stopColor={VERMILION} />
+          <stop offset="100%" stopColor={YELLOW} />
         </linearGradient>
       </defs>
-      <circle cx="260" cy="270" r="200" fill="none" stroke="rgba(241,236,225,0.12)" strokeDasharray="2 9" />
-      <text x="102" y="122" fontFamily="var(--font-mono), monospace" fontSize="9" letterSpacing="2.2" fill="rgba(241,236,225,0.6)">
-        12 V IN
+      <text
+        x="102"
+        y="128"
+        fontFamily="var(--font-manrope), sans-serif"
+        fontSize="10"
+        fontWeight="700"
+        fill={CREAM}
+      >
+        12 V in
       </text>
-      <path d="M102 136 H420" stroke="url(#pwrRail)" strokeWidth="2" />
-      <path d="M102 136 l10 -5 v10 z" fill="#e59b5e" />
+      <path d="M102 142 H420" stroke="url(#pwrRail)" strokeWidth="2.2" />
+      <path d="M102 142 l11 -5 v10 z" fill={VERMILION} />
       {coils.map((i) => {
         const x = 104 + i * 64;
         return (
           <g key={i}>
-            <rect x={x} y="176" width="46" height="58" rx="8" fill="#151b19" stroke="rgba(241,236,225,0.24)" strokeWidth="1.2" />
+            <rect x={x} y="180" width="46" height="58" rx="7" fill={PANEL} stroke={LINE} strokeWidth="1.2" />
             <path
-              d={`M${x + 8} 224 V188 a15 15 0 0 1 30 0 V224`}
+              d={`M${x + 8} 228 V192 a15 15 0 0 1 30 0 V228`}
               fill="none"
-              stroke="url(#pwrCopper)"
+              stroke="url(#pwrCoil)"
               strokeWidth="5"
               strokeLinecap="round"
             />
-            <circle cx={x + 23} cy="188" r="4" fill="#ffc27d" opacity="0.8" />
-            <path d={`M${x + 23} 234 v14`} stroke="rgba(241,236,225,0.28)" strokeWidth="1.4" />
+            <circle cx={x + 23} cy="192" r="3.5" fill={YELLOW} />
+            <path d={`M${x + 23} 238 v14`} stroke={LINE} strokeWidth="1.4" />
           </g>
         );
       })}
@@ -324,38 +410,38 @@ function PowerArt() {
         const x = 110 + i * 64;
         return (
           <g key={`cap-${i}`}>
-            <circle cx={x + 16} cy="292" r="17" fill="#121716" stroke="rgba(241,236,225,0.26)" strokeWidth="1.2" />
-            <circle cx={x + 16} cy="292" r="11" fill="#1e2523" stroke="rgba(229,155,94,0.45)" />
-            <path d={`M${x + 16} 279 v6 M${x - 1} 292 h6`} stroke="rgba(241,236,225,0.4)" strokeWidth="1" />
+            <circle cx={x + 16} cy="294" r="17" fill={INK} stroke={LINE} strokeWidth="1.2" />
+            <circle cx={x + 16} cy="294" r="10" fill={PANEL_LIGHT} stroke={COBALT} strokeWidth="1.2" />
+            <path d={`M${x + 16} 281 v6 M${x - 1} 294 h6`} stroke={MUTED} strokeWidth="1" />
           </g>
         );
       })}
-      <path d="M104 344 H420" stroke="url(#pwrRail)" strokeWidth="2" />
-      {["CPU RAIL", "MEM RAIL", "FABRIC RAIL", "IO RAIL"].map((label, index) => (
+      <path d="M104 344 H420" stroke="url(#pwrRail)" strokeWidth="2.2" />
+      {["CPU rail", "Memory rail", "Fabric rail", "I/O rail"].map((label, index) => (
         <g key={label}>
           <path
-            d={`M${150 + index * 84} 344 V376`}
-            stroke={index < 2 ? "#c9e36b" : "#e59b5e"}
+            d={`M${150 + index * 84} 344 V372`}
+            stroke={index < 2 ? YELLOW : COBALT}
             strokeWidth="1.4"
             strokeDasharray="4 4"
           />
-          <circle cx={150 + index * 84} cy="382" r="5" fill="#101513" stroke={index < 2 ? "#c9e36b" : "#e59b5e"} strokeWidth="1.4" />
+          <circle cx={150 + index * 84} cy="378" r="5" fill={INK} stroke={index < 2 ? YELLOW : COBALT} strokeWidth="1.4" />
           <text
             x={150 + index * 84}
-            y="402"
+            y="400"
             textAnchor="middle"
-            fontFamily="var(--font-mono), monospace"
-            fontSize="7.5"
-            letterSpacing="1.2"
-            fill="rgba(241,236,225,0.55)"
+            fontFamily="var(--font-manrope), sans-serif"
+            fontSize="8.5"
+            fontWeight="600"
+            fill={MUTED}
           >
             {label}
           </text>
         </g>
       ))}
-      <text x="260" y="470" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="9" letterSpacing="2.4" fill="rgba(241,236,225,0.55)">
-        MULTI-PHASE VRM · REGULATED RAILS · STEADY
-      </text>
+      <Label x={260} y={466}>
+        Multi-phase VRM · regulated rails · steady
+      </Label>
     </>
   );
 }
@@ -377,9 +463,9 @@ export function AtlasArt({ id }: { id: HardwareId }) {
       className={`atlas-svg atlas-svg-${id}`}
       viewBox="0 0 520 520"
       role="img"
-      aria-label={`Procedural figure for plate ${plate.plateNo}, ${plate.filmLabel}`}
+      aria-label={`Drawing for plate ${plate.plateNo}, ${plate.shortLabel}`}
     >
-      <GridFrame />
+      <rect x="0" y="0" width="520" height="520" fill={INK} />
       <Figure />
     </svg>
   );

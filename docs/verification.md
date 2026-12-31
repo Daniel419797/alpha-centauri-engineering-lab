@@ -180,3 +180,121 @@ build, and the browser adapter (19 Playwright journeys) passed on 2026-12-30. Ev
 stored under `.edid/evidence/20261230T141334282Z-observatory-expansion/` and
 `.edid/adapter-evidence/20261230T141516275Z-browser/`. Not deployed; production-proven
 status is not claimed.
+
+# Editorial overhaul and GitHub Pages mirror verification (2026-12-31)
+
+All checks below were run locally against the working tree for task
+`editorial-overhaul-pages-mirror` (contract revision 2, which includes the owner's request
+to warm the copy and rewrite Daniel's note). Deployment evidence is appended in the
+completion section once the public mirror is verified.
+
+## Acceptance matrix
+
+| Requirement | Acceptance evidence | Result | Date |
+|---|---|---|---|
+| FR-1 Warm personal voice; identity preserved | Code review of every route, component, metadata block and shared data module (`hero`, `machine-section`, `command-console`, `note-section`, `signal-interstitial`, `calibration-pointer`, `site-footer`, `not-found`, `app/layout.tsx`, subpage views, `hardware-data`, `atlas-data`, `logbook-data`, `signal-data`, `calibration`); Playwright asserts hero copy, console lines, new letter body, Proxima letter, Logbook entry/closing copy and 404 copy; "Jeffrey Agadia", "Schema Overlord", "Alpha Centauri Engineering Division" and "Christmas 2026" remain | Pass | 2026-12-31 |
+| FR-2 Paper-and-ink visual system | `app/globals.css` rewritten from scratch (5,160 lines / 102,482 bytes); `rg` confirms no legacy orbit, star field, radial gradient, drafting corner, brass gauge or mono all-caps kicker rules; warm paper/ink/cobalt/vermilion/yellow tokens; upright Instrument Serif display, Manrope UI, JetBrains Mono only for code/data; visual captures reviewed | Pass | 2026-12-31 |
+| FR-3 Homepage hero | Hero lede, CTA labels, framed 3D board tease, plate caption and meta asserted in `tests/gift.spec.ts`; live 3D handoff, guided tour, reduced-motion and WebGL-fallback journeys pass; captures `desktop-01-hero`, `obs-09-home-hero`, `mobile-01-hero`, `reduced-home-hero` reviewed | Pass | 2026-12-31 |
+| FR-4 Homepage sections + warmer letter | Workbench, cobalt signal band + Atlas plate strip, console, envelope note ceremony (open, focus trap, close, seal again, persists cracked seal), calibration pointer and footer journeys pass; Daniel's letter rewritten as a sincere Christmas letter and asserted in `tests/gift.spec.ts` (revision 2) | Pass | 2026-12-31 |
+| FR-5 Subpages | Signal Room play/scrub/complete/persist + fallback + reduced-motion journeys; Atlas deep links, arrow keys, print, 404 journey; Calibration unlock/persistence/print certificate journey; Logbook and hidden Proxima journey; all pass; simulation labels intact | Pass | 2026-12-31 |
+| FR-6 Ornament removal | `rg` finds no orbit SVG, star-chart sky, drafting-corner or certificate orbit markup in `app/`, `components/`, `lib/`; interstitial is a solid cobalt typographic band with the six Atlas links; captures confirmed | Pass | 2026-12-31 |
+| FR-7 Accessibility and resilience | Desktop 1440×900, mobile 390×844, reduced-motion, print-media and WebGL-fallback journeys all pass; `overflow=0` on all 17 fresh review captures; print captures show Atlas plate and certificate isolated from site chrome; reduced-motion captures show static content with working controls | Pass | 2026-12-31 |
+| FR-8 Tests, docs and assets | `tests/gift.spec.ts` and `tests/observatory.spec.ts` updated to the new copy/markup; new `tests/pages-mirror.spec.ts`; favicon, metadata, README, requirements, decisions (ADR-8..11), architecture and verification updated; lint, typecheck and both builds pass | Pass | 2026-12-31 |
+| FR-9 Permanent GitHub Pages mirror | `npm run build:pages` exports all 16 routes to `out/` (14 HTML files: `404.html`, `404/index.html` and 12 route pages) with prefixed `_next`/asset URLs and `out/.nojekyll`; `tests/pages-mirror.spec.ts` passes against a GitHub-Pages-like static server; public URL verification recorded in the completion section | Local pass; public check pending | 2026-12-31 |
+| NFR-1 Build and performance | Production build and Pages export pass; shared First Load JS 103 kB, route bundles 109–126 kB, three.js scene chunks deferred; `externalRequests` assertions in journeys are empty; pages-mirror browser pass makes no failed or external requests | Pass | 2026-12-31 |
+| NFR-2 Browser verification | Full suite: 20 journeys (9 gift, 10 observatory, 1 pages-mirror). First complete run 19/20 in 15.0m exposed one console-reveal timing flake (fixed, see notes); targeted rerun passed; final independent evaluation run passed 20/20 in 9.2m (browser adapter `20261231T013758092Z-browser`) | Pass | 2026-12-31 |
+| NFR-3 Security and privacy | `npm run lint` and `npm run typecheck` exit 0; no backend, telemetry or secrets; guarded `localStorage`; React text rendering only; `npm audit --audit-level=moderate` reports 0 vulnerabilities locally (GitHub Dependabot still reports 1 moderate advisory on the default branch; see unresolved items) | Pass (local) | 2026-12-31 |
+| NFR-4 Operational continuity | Vercel configuration untouched (`next.config.ts` only branches on `GITHUB_PAGES=true`); `scripts/build-pages.mjs` sets the production `.next` build aside and restores it around the export build (verified BUILD_ID unchanged); workflow deploys `out/` on push to `main`; no build artifacts committed (`out/`, `.next` gitignored) | Pass (local); CI run pending | 2026-12-31 |
+
+## Observed runs (2026-12-31)
+
+| Check | Observed result |
+|---|---|
+| `npm run lint` | Exit 0, no errors or warnings |
+| `npm run typecheck` (`tsc --noEmit`) | Exit 0, no type errors |
+| `npm run build` | Exit 0; Next.js 15.5.31 compiled in 2.6m; 16 static pages generated; BUILD_ID `bOWc5eMcNvf2-TeIsZLem` |
+| `npm run build:pages` | Exit 0 after 2.7m compile + export; `out/index.html` refreshed, `.nojekyll` present; production `.next` restored with BUILD_ID unchanged (`bOWc5eMcNvf2-TeIsZLem`); no `.next.server-backup` left behind |
+| `npx playwright test` (first complete run) | 19 passed, 1 failed in 15.0m; the failure was `console supports new commands…` waiting for 6 `.console-hw-card` elements (count observed climbing 0→1→3→5 under software WebGL load before the 12 s expect timeout). Console output is staggered on 58 ms timers; not a logic defect |
+| `npx playwright test tests/observatory.spec.ts --grep "console supports new commands"` | 1 passed in 1.3m after allowing 45 s for the two staggered card-count assertions |
+| `node test-results/review-capture.mjs` | 17 fresh captures: 8 desktop subpages (Signal, Atlas, `/atlas/memory`, Overlord, issued certificate, Logbook, Proxima, 404), 5 mobile subpages, print-media Atlas plate and certificate, reduced-motion home hero and Signal Room. `overflow=0` on every capture; no console/page errors except the expected 404 resource entry on `/atlas/not-a-part` |
+| `npm audit --audit-level=moderate` | 0 vulnerabilities locally |
+| EDID independent evaluation (`Evaluate -TaskId editorial-overhaul-pages-mirror -BuilderId opencode-builder -EvaluatorId opencode-evaluator`) | Verdict `pass` (`20261231T013337014Z-editorial-overhaul-pages-mirror`, `independent: true`): lint, typecheck, production-build, pages-static-export and browser-journeys (browser adapter `20261231T013758092Z-browser`, 20 passed in 9.2m) all pass | 2026-12-31 |
+
+## Notes from verification
+
+- **Leftover dev server corrupted `.next`:** a `next dev` process from earlier work was still
+  running on port 3000 and shared the default `.next` directory. It rewrote hot-update and
+  server chunks during the production run, which caused a later `next start` to fail with
+  `MODULE_NOT_FOUND` for a vendor chunk. The dev server was stopped, `.next` was deleted, and
+  the production build plus Pages export were rebuilt cleanly. No dev server is running
+  during builds, tests or evaluation. This was a local process conflict, not an application
+  defect.
+- **Console reveal timing:** the console still types entries on staggered timers; the two
+  full-card count assertions in `tests/observatory.spec.ts` now allow 45 s because software
+  WebGL can starve the timer queue. The behaviour itself is unchanged.
+- **Build script safety:** `scripts/build-pages.mjs` now renames an existing `.next` to
+  `.next.server-backup`, runs the export build, and restores the backup in a `finally`
+  block. Without this, running `build:pages` after `build` (as the contract checks and
+  evaluation do) would leave server mode broken. Verified by comparing `BUILD_ID` and mtime
+  before/after the Pages build.
+- **Visual review:** all 17 fresh captures under `test-results/visual/review/` were
+  reviewed: Signal Room, Atlas index/plate, Calibration pre/post certificate, Logbook,
+  Proxima, 404 at 1440px; Signal, Atlas, Calibration, Logbook, Proxima at 390px; print
+  Atlas plate and certificate; reduced-motion home hero and Signal Room. Layout, typography,
+  contrast and print isolation look clean; the only logged error is the intentional 404
+  resource on `/atlas/not-a-part`.
+- **Warmth pass:** copy was reviewed across all routes and warmed from dry editorial to a
+  sincere personal register; Daniel's letter was rewritten and `tests/gift.spec.ts` updated
+  to assert the new passages. Simulation disclaimers and technical labels remain precise.
+
+## Unresolved evidence and external gates
+
+- **GitHub Pages deployment and public URL verification:** pending commit/push, enabling
+  Pages (GitHub Actions source) and checking the workflow run on GitHub; appended below
+  once observed.
+- **Temporary hosts workaround:** still active on this PC until the public mirror is
+  verified, then removed (restoring the pre-change hosts state).
+- **Dependabot advisory:** local `npm audit` is clean, but GitHub reports 1 moderate advisory
+  on the default branch; not resolved in this task (no failing local range), tracked as a
+  follow-up.
+- **Physical GPU / touch / audio:** automated journeys still use system Chrome with
+  software WebGL (SwiftShader flags); real-GPU frame rate, touch gestures and speakers were
+  not measured.
+- **AI image generation:** remains unavailable (`Invalid credential`); visuals are
+  procedural code/SVG/CSS.
+
+# Website design types research catalogue (2026-12-31)
+
+Research artifact only — no application code, routes or tests were changed.
+
+## Artifacts
+
+- `docs/research/website-design-types.md` — 79 entries (29 visual styles, 13 layout
+  patterns, 37 website purposes) with 79 locally hosted reference screenshots, definitions,
+  signature moves, best-for/watch-outs, project-fit notes, 275 study links and a link-check
+  appendix.
+- `docs/research/website-design-types.html` — filterable paper-and-ink board generated
+  from `docs/research/data/*.mjs` by `docs/research/build.mjs`; `website-design-types-board.png`
+  is a 1440×900 preview.
+- `docs/research/website-design-types/` — 79 unique JPEGs (max 1280 px wide, ~5.7 MB).
+- `docs/research/references-manifest.json` — image sources: 54 live Playwright captures
+  (31 Dec 2026), 13 filtercoffee.dev style demos, 12 Ploy layout examples.
+- `docs/research/check-links.mjs` → `link-check.json`, and `capture-references.mjs` for
+  reproducing the live captures.
+
+## Observed checks
+
+- **Link check** (`node docs/research/check-links.mjs`, 2026-12-31 01:34 UTC): 211 unique
+  URLs → 178 OK, 32 bot-walled (HTTP 401/403/429; expected to open in a normal browser),
+  1 connection timeout (`elevenmadisonpark.com`, which returned HTTP 200 on the first pass
+  and timed out on the recheck). Zero not-found responses. No entry with fewer than 3 links.
+- **Board audit** (Playwright, bundled Chromium, file:// load): 79 cards, 102 images total,
+  0 broken images, 0 duplicate IDs, 0 broken internal anchors, 0 external requests, no
+  console errors; all four font faces loaded; 1440 px viewport has no horizontal overflow.
+- **Filters/search**: Styles=29, Layouts=13, Purposes=37, Fits=9, search "brutal"=2,
+  no-match shows empty state, reset returns 79 of 79.
+- **Mobile**: 390×844 viewport, `scrollWidth` 390 (no horizontal overflow).
+- **Capture script smoke test**: `--list` prints 54 live entries; single capture of
+  `style-minimalism` to a temp directory returned OK and wrote a JPEG + report.
+- **Unrun**: no live re-capture of all 54 sites from this final tree, and no commit/push
+  (working tree left untouched).

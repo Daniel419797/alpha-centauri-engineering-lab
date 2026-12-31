@@ -30,15 +30,15 @@ export function isFabricBalanced(value: number): boolean {
 }
 
 export const CERTIFICATE_COPY = {
-  issuer: "ALPHA CENTAURI · ENGINEERING DIVISION",
+  issuer: "Alpha Centauri · Engineering Division",
   serial: "AC / 2026",
-  kicker: "CERTIFICATE OF SCHEMATIC EXCELLENCE",
+  kicker: "Certificate of Schematic Excellence",
   title: "Schema Overlord",
   name: "Jeffrey Agadia",
   description:
-    "In recognition of a mind that takes things apart — and puts them back better. Appointed keeper of this machine, its signals, and its secrets on Christmas Day, 2026.",
-  charms: "CURIOSITY · RIGOR · WONDER",
+    "For taking things apart to see how they work, and putting them back a little better. For a curious mind and a generous heart. Keeper of this machine, its signals and its secrets. Christmas Day, 2026.",
+  charms: "Curiosity · rigour · wonder",
   signature: "Daniel",
-  signatureNote: "DANIEL · ENGINEERING, WITH INTENT.",
+  signatureNote: "Daniel · Christmas 2026",
   number: CERTIFICATE_ID,
 } as const;

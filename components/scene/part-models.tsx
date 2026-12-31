@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { RoundedBox } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
@@ -13,12 +13,12 @@ import {
   createSsdLabelTexture,
 } from "./pcb-textures";
 
-const GOLD = "#d8a560";
-const GOLD_DEEP = "#c8965a";
-const STEEL = "#bac0c5";
-const STEEL_DARK = "#8e9599";
-const DARK_METAL = "#222726";
-const BLACK_PLASTIC = "#141817";
+const GOLD = "#e2c05a";
+const GOLD_DEEP = "#c9a53a";
+const STEEL = "#cfc9ba";
+const STEEL_DARK = "#9a9485";
+const DARK_METAL = "#22252d";
+const BLACK_PLASTIC = "#14161b";
 
 /* -------------------------------------------------------------------------- */
 /*  Processor                                                                 */
@@ -50,7 +50,7 @@ export function CpuModel({
           receiveShadow
           castShadow
         >
-          <meshStandardMaterial color="#0f1312" roughness={0.48} metalness={0.5} />
+          <meshStandardMaterial color="#10131a" roughness={0.48} metalness={0.5} />
         </RoundedBox>
 
         {/* warm light seam inside the socket frame */}
@@ -122,7 +122,7 @@ export function CpuModel({
             position={[0, 0.225, 0]}
             castShadow
           >
-            <meshStandardMaterial color="#0d3526" roughness={0.5} metalness={0.28} />
+            <meshStandardMaterial color="#131c2c" roughness={0.5} metalness={0.28} />
           </RoundedBox>
 
           {/* substrate SMD capacitors */}
@@ -130,7 +130,7 @@ export function CpuModel({
             [-0.68, 0.68].map((z) => (
               <mesh key={`${x}-${z}`} position={[x, 0.285, z]} castShadow>
                 <boxGeometry args={[0.1, 0.045, 0.055]} />
-                <meshStandardMaterial color="#b39a7b" roughness={0.6} metalness={0.2} />
+                <meshStandardMaterial color="#b9b09a" roughness={0.6} metalness={0.2} />
               </mesh>
             )),
           )}
@@ -149,7 +149,7 @@ export function CpuModel({
             position={[0, 0.337, 0]}
             castShadow
           >
-            <meshStandardMaterial color="#c6cacd" metalness={1} roughness={0.27} />
+            <meshStandardMaterial color="#d5d0c2" metalness={1} roughness={0.27} />
           </RoundedBox>
           <mesh position={[0, 0.414, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <planeGeometry args={[0.98, 0.98]} />
@@ -181,7 +181,7 @@ function Dimm({
     <group position={[x, 0, 0]}>
       <mesh position={[0, 0.82, 0]} castShadow>
         <boxGeometry args={[0.05, 1.26, 3.74]} />
-        <meshStandardMaterial color="#0c2119" roughness={0.5} metalness={0.3} />
+        <meshStandardMaterial color="#121925" roughness={0.5} metalness={0.3} />
       </mesh>
       <mesh position={[0, 0.3, 0]}>
         <boxGeometry args={[0.064, 0.2, 3.62]} />
@@ -196,11 +196,11 @@ function Dimm({
           position={[side * 0.085, 1.02, 0]}
           castShadow
         >
-          <meshStandardMaterial color="#1e2528" metalness={0.88} roughness={0.34} />
+          <meshStandardMaterial color="#1e222c" metalness={0.88} roughness={0.34} />
         </RoundedBox>
       ))}
       <RoundedBox args={[0.26, 0.07, 3.52]} radius={0.03} smoothness={2} position={[0, 1.52, 0]} castShadow>
-        <meshStandardMaterial color="#c67a44" metalness={0.95} roughness={0.3} />
+        <meshStandardMaterial color="#d9b24a" metalness={0.95} roughness={0.3} />
       </RoundedBox>
       <mesh position={[0, 1.575, 0]} material={glow}>
         <boxGeometry args={[0.15, 0.035, 3.3]} />
@@ -229,7 +229,7 @@ export function RamModel({
   onHover,
 }: PartRuntimeProps) {
   const liftRef = useLift(exploded ? 1.55 : 0, hovered, reducedMotion);
-  const glow = useGlow(active, hovered, running, reducedMotion, "#ffb35e", {
+  const glow = useGlow(active, hovered, running, reducedMotion, "#5c8dff", {
     base: 0.9,
     active: 2.6,
     running: 4.2,
@@ -253,14 +253,14 @@ export function RamModel({
                 receiveShadow
               >
                 <meshStandardMaterial
-                  color={populated ? "#1b201f" : "#171b1a"}
+                  color={populated ? "#1b1e26" : "#171a21"}
                   roughness={0.5}
                   metalness={0.35}
                 />
               </RoundedBox>
               <mesh position={[0, 0.174, 0]}>
                 <boxGeometry args={[0.075, 0.012, 3.84]} />
-                <meshStandardMaterial color="#050706" roughness={0.9} />
+                <meshStandardMaterial color="#090b10" roughness={0.9} />
               </mesh>
               {[-1, 1].map((end) => (
                 <RoundedBox
@@ -272,7 +272,7 @@ export function RamModel({
                   castShadow
                 >
                   <meshStandardMaterial
-                    color={populated ? "#3a4140" : "#2b3130"}
+                    color={populated ? "#3a3f4a" : "#2b2f38"}
                     roughness={0.5}
                     metalness={0.35}
                   />
@@ -305,7 +305,7 @@ export function SsdModel({
   onHover,
 }: PartRuntimeProps) {
   const liftRef = useLift(exploded ? 1.0 : 0, hovered, reducedMotion);
-  const glow = useGlow(active, hovered, running, reducedMotion, "#ffb35e", {
+  const glow = useGlow(active, hovered, running, reducedMotion, "#5c8dff", {
     base: 0.7,
     active: 2.4,
     running: 4,
@@ -341,7 +341,7 @@ export function SsdModel({
         </RoundedBox>
         <mesh position={[-0.05, 0.028, 1.05]}>
           <boxGeometry args={[2.36, 0.035, 0.12]} />
-          <meshStandardMaterial color="#131716" roughness={0.55} metalness={0.3} />
+          <meshStandardMaterial color="#151821" roughness={0.55} metalness={0.3} />
         </mesh>
         <mesh position={[1.25, 0.06, 1.05]}>
           <cylinderGeometry args={[0.06, 0.06, 0.12, 14]} />
@@ -357,7 +357,7 @@ export function SsdModel({
             position={[0, 0.115, 0]}
             castShadow
           >
-            <meshStandardMaterial color="#0b1e16" roughness={0.5} metalness={0.3} />
+            <meshStandardMaterial color="#111722" roughness={0.5} metalness={0.3} />
           </RoundedBox>
           <mesh position={[-1.2, 0.115, 0]}>
             <boxGeometry args={[0.2, 0.056, 0.72]} />
@@ -372,7 +372,7 @@ export function SsdModel({
             position={[-0.95, 0.175, 0]}
             castShadow
           >
-            <meshStandardMaterial color="#191d1e" roughness={0.42} metalness={0.45} />
+            <meshStandardMaterial color="#191c24" roughness={0.42} metalness={0.45} />
           </RoundedBox>
           <mesh position={[-0.95, 0.222, 0]}>
             <boxGeometry args={[0.24, 0.02, 0.24]} />
@@ -381,21 +381,21 @@ export function SsdModel({
           {[-0.19, 0.19].map((z) => (
             <group key={z} position={[-0.47, 0.165, z]}>
               <RoundedBox args={[0.38, 0.06, 0.3]} radius={0.02} smoothness={2} castShadow>
-                <meshStandardMaterial color="#222728" roughness={0.45} metalness={0.35} />
+                <meshStandardMaterial color="#22252e" roughness={0.45} metalness={0.35} />
               </RoundedBox>
               <mesh position={[0, 0.036, 0]}>
                 <boxGeometry args={[0.08, 0.008, 0.08]} />
-                <meshStandardMaterial color="#c98a55" metalness={0.8} roughness={0.35} />
+                <meshStandardMaterial color="#e0bd55" metalness={0.8} roughness={0.35} />
               </mesh>
             </group>
           ))}
           <mesh position={[-0.1, 0.148, 0.27]} castShadow>
             <boxGeometry args={[0.08, 0.03, 0.045]} />
-            <meshStandardMaterial color="#b39a7b" roughness={0.6} />
+            <meshStandardMaterial color="#b9b09a" roughness={0.6} />
           </mesh>
           <mesh position={[0.02, 0.148, -0.27]} castShadow>
             <boxGeometry args={[0.08, 0.03, 0.045]} />
-            <meshStandardMaterial color="#b39a7b" roughness={0.6} />
+            <meshStandardMaterial color="#b9b09a" roughness={0.6} />
           </mesh>
 
           {/* copper heat spreader with printed label */}
@@ -406,7 +406,7 @@ export function SsdModel({
             position={[0.66, 0.18, 0]}
             castShadow
           >
-            <meshStandardMaterial color="#bb7542" metalness={0.92} roughness={0.3} />
+            <meshStandardMaterial color="#c79a16" metalness={0.92} roughness={0.3} />
           </RoundedBox>
           <mesh position={[0.66, 0.2285, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <planeGeometry args={[0.98, 0.6]} />
@@ -425,7 +425,7 @@ export function SsdModel({
           </mesh>
           <mesh position={[1.25, 0.186, 0]}>
             <boxGeometry args={[0.09, 0.012, 0.022]} />
-            <meshStandardMaterial color="#3a4043" metalness={0.6} roughness={0.45} />
+            <meshStandardMaterial color="#3a3f4a" metalness={0.6} roughness={0.45} />
           </mesh>
         </group>
       </Selectable>
@@ -447,7 +447,7 @@ export function ChipsetModel({
   onHover,
 }: PartRuntimeProps) {
   const liftRef = useLift(exploded ? 1.05 : 0, hovered, reducedMotion);
-  const glow = useGlow(active, hovered, running, reducedMotion, "#ffb35e");
+  const glow = useGlow(active, hovered, running, reducedMotion, "#5c8dff");
   const badgeTexture = useMemo(() => createChipBadgeTexture(), []);
   const fanTexture = useMemo(() => createFanHubTexture(), []);
   useEffect(
@@ -472,7 +472,7 @@ export function ChipsetModel({
     <group position={[5.65, 0, 2.75]}>
       <Selectable id="fabric" onSelect={onSelect} onHover={onHover}>
         <RoundedBox args={[1.24, 0.08, 1.24]} radius={0.03} smoothness={2} position={[0, 0.04, 0]} castShadow>
-          <meshStandardMaterial color="#0e2a20" roughness={0.5} metalness={0.28} />
+          <meshStandardMaterial color="#131c2c" roughness={0.5} metalness={0.28} />
         </RoundedBox>
         {[-0.8, 0.8].map((offset) => (
           <group key={offset}>
@@ -498,7 +498,7 @@ export function ChipsetModel({
           {finPositions.map((x) => (
             <mesh key={x} position={[x, 0.47, 0]} castShadow>
               <boxGeometry args={[0.065, 0.24, 1.3]} />
-              <meshStandardMaterial color="#2c3231" metalness={0.85} roughness={0.34} />
+              <meshStandardMaterial color="#2c3039" metalness={0.85} roughness={0.34} />
             </mesh>
           ))}
 
@@ -511,30 +511,30 @@ export function ChipsetModel({
           {/* fan support struts */}
           <mesh position={[0, 0.62, 0]} rotation={[0, Math.PI / 4, 0]}>
             <boxGeometry args={[1.56, 0.05, 0.07]} />
-            <meshStandardMaterial color="#191e1d" metalness={0.6} roughness={0.45} />
+            <meshStandardMaterial color="#191c24" metalness={0.6} roughness={0.45} />
           </mesh>
           <mesh position={[0, 0.62, 0]} rotation={[0, -Math.PI / 4, 0]}>
             <boxGeometry args={[1.56, 0.05, 0.07]} />
-            <meshStandardMaterial color="#191e1d" metalness={0.6} roughness={0.45} />
+            <meshStandardMaterial color="#191c24" metalness={0.6} roughness={0.45} />
           </mesh>
 
           {/* fan shroud ring */}
           <mesh position={[0, 0.67, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
             <torusGeometry args={[0.56, 0.075, 12, 44]} />
-            <meshStandardMaterial color="#1a1f1e" metalness={0.7} roughness={0.4} />
+            <meshStandardMaterial color="#1a1d25" metalness={0.7} roughness={0.4} />
           </mesh>
 
           {/* spinning fan */}
           <group ref={spinRef} position={[0, 0.67, 0]}>
             <mesh castShadow>
               <cylinderGeometry args={[0.2, 0.2, 0.14, 24]} />
-              <meshStandardMaterial color="#141817" metalness={0.65} roughness={0.42} />
+              <meshStandardMaterial color="#14161b" metalness={0.65} roughness={0.42} />
             </mesh>
             {Array.from({ length: 7 }, (_, index) => (
               <group key={index} rotation={[0, (index * Math.PI * 2) / 7, 0]}>
                 <mesh position={[0.35, 0.02, 0]} rotation={[0.48, 0, 0.14]} castShadow>
                   <boxGeometry args={[0.3, 0.022, 0.135]} />
-                  <meshStandardMaterial color="#2b3130" metalness={0.5} roughness={0.42} />
+                  <meshStandardMaterial color="#2b2f38" metalness={0.5} roughness={0.42} />
                 </mesh>
               </group>
             ))}
@@ -559,8 +559,8 @@ const IO_PORTS = {
   rj45: 0.12,
   hdmi: 0.74,
   audio: [
-    { z: 1.35, color: "#7fc76d" },
-    { z: 1.72, color: "#e58aa0" },
+    { z: 1.35, color: "#f2c94c" },
+    { z: 1.72, color: "#e0603f" },
   ],
 };
 
@@ -574,7 +574,7 @@ export function IoModel({
   onHover,
 }: PartRuntimeProps) {
   const liftRef = useLift(exploded ? 0.85 : 0, hovered, reducedMotion);
-  const glow = useGlow(active, hovered, running, reducedMotion, "#ffb35e", {
+  const glow = useGlow(active, hovered, running, reducedMotion, "#5c8dff", {
     base: 0.55,
     active: 2.2,
     running: 3.6,
@@ -592,7 +592,7 @@ export function IoModel({
             castShadow
             receiveShadow
           >
-            <meshStandardMaterial color="#24292b" metalness={0.82} roughness={0.42} />
+            <meshStandardMaterial color="#242831" metalness={0.82} roughness={0.42} />
           </RoundedBox>
 
           {/* USB-A ×2 */}
@@ -603,11 +603,11 @@ export function IoModel({
               </RoundedBox>
               <mesh position={[0, 0.724, 0]}>
                 <boxGeometry args={[0.34, 0.02, 0.3]} />
-                <meshStandardMaterial color="#090b0b" roughness={0.85} />
+                <meshStandardMaterial color="#090b10" roughness={0.85} />
               </mesh>
               <mesh position={[-0.04, 0.74, 0]}>
                 <boxGeometry args={[0.17, 0.03, 0.1]} />
-                <meshStandardMaterial color="#3c7ddd" roughness={0.42} metalness={0.2} />
+                <meshStandardMaterial color="#5c8dff" roughness={0.42} metalness={0.2} />
               </mesh>
             </group>
           ))}
@@ -619,7 +619,7 @@ export function IoModel({
             </RoundedBox>
             <mesh position={[0, 0.644, 0]}>
               <boxGeometry args={[0.32, 0.02, 0.11]} />
-              <meshStandardMaterial color="#090b0b" roughness={0.85} />
+              <meshStandardMaterial color="#090b10" roughness={0.85} />
             </mesh>
             <mesh position={[0, 0.66, 0]}>
               <boxGeometry args={[0.22, 0.028, 0.036]} />
@@ -634,7 +634,7 @@ export function IoModel({
             </RoundedBox>
             <mesh position={[0, 0.764, 0]}>
               <boxGeometry args={[0.34, 0.02, 0.38]} />
-              <meshStandardMaterial color="#090b0b" roughness={0.85} />
+              <meshStandardMaterial color="#090b10" roughness={0.85} />
             </mesh>
             {[0, 1, 2, 3].map((index) => (
               <mesh key={index} position={[0.05, 0.781, -0.09 + index * 0.06]}>
@@ -651,7 +651,7 @@ export function IoModel({
             </RoundedBox>
             <mesh position={[0, 0.664, 0]}>
               <boxGeometry args={[0.32, 0.02, 0.17]} />
-              <meshStandardMaterial color="#090b0b" roughness={0.85} />
+              <meshStandardMaterial color="#090b10" roughness={0.85} />
             </mesh>
             <mesh position={[0, 0.68, 0]}>
               <boxGeometry args={[0.2, 0.02, 0.055]} />
@@ -664,7 +664,7 @@ export function IoModel({
             <group key={z} position={[0, 0, z]}>
               <mesh position={[0, 0.4, 0]} castShadow>
                 <cylinderGeometry args={[0.155, 0.155, 0.2, 22]} />
-                <meshStandardMaterial color="#1a1e1e" metalness={0.7} roughness={0.4} />
+                <meshStandardMaterial color="#1a1d25" metalness={0.7} roughness={0.4} />
               </mesh>
               <mesh position={[0, 0.515, 0]}>
                 <cylinderGeometry args={[0.145, 0.145, 0.045, 22]} />
@@ -672,7 +672,7 @@ export function IoModel({
               </mesh>
               <mesh position={[0, 0.535, 0]}>
                 <cylinderGeometry args={[0.075, 0.075, 0.022, 18]} />
-                <meshStandardMaterial color="#070909" roughness={0.9} />
+                <meshStandardMaterial color="#07090d" roughness={0.9} />
               </mesh>
             </group>
           ))}
@@ -680,10 +680,10 @@ export function IoModel({
           {/* I/O controller chip on the board */}
           <group position={[1.63, 0, 2.75]}>
             <RoundedBox args={[0.7, 0.08, 0.7]} radius={0.03} smoothness={2} position={[0, 0.04, 0]} castShadow>
-              <meshStandardMaterial color="#0f2e22" roughness={0.5} metalness={0.28} />
+              <meshStandardMaterial color="#141d2e" roughness={0.5} metalness={0.28} />
             </RoundedBox>
             <RoundedBox args={[0.46, 0.05, 0.46]} radius={0.03} smoothness={2} position={[0, 0.105, 0]} castShadow>
-              <meshStandardMaterial color="#b3b9be" metalness={0.95} roughness={0.32} />
+              <meshStandardMaterial color="#c9c4b6" metalness={0.95} roughness={0.32} />
             </RoundedBox>
             <mesh position={[0.17, 0.125, 0.17]} material={glow}>
               <boxGeometry args={[0.07, 0.03, 0.07]} />
@@ -714,7 +714,7 @@ export function VrmModel({
   const heatsinkRef = useLift(exploded ? 0.95 : 0, hovered, reducedMotion);
   const inductorRef = useLift(exploded ? 0.5 : 0, hovered, reducedMotion, 0.035);
   const capRef = useLift(exploded ? 0.5 : 0, hovered, reducedMotion, 0.035);
-  const glow = useGlow(active, hovered, running, reducedMotion, "#c9e36b", {
+  const glow = useGlow(active, hovered, running, reducedMotion, "#f2c94c", {
     base: 0.4,
     active: 2.3,
     running: 3.8,
@@ -738,12 +738,12 @@ export function VrmModel({
         {finX.map((x) => (
           <mesh key={x} position={[x, 0.51, -4.28]} castShadow>
             <boxGeometry args={[0.065, 0.46, 0.88]} />
-            <meshStandardMaterial color="#2b3130" metalness={0.85} roughness={0.33} />
+            <meshStandardMaterial color="#2b2f38" metalness={0.85} roughness={0.33} />
           </mesh>
         ))}
         <mesh position={[-4.35, 0.765, -4.28]} rotation={[0, 0, Math.PI / 2]} castShadow>
           <cylinderGeometry args={[0.05, 0.05, 2.5, 14]} />
-          <meshStandardMaterial color="#c67a44" metalness={0.95} roughness={0.3} />
+          <meshStandardMaterial color="#d9b24a" metalness={0.95} roughness={0.3} />
         </mesh>
       </group>
 
@@ -752,10 +752,10 @@ export function VrmModel({
         {INDUCTOR_X.map((x) => (
           <group key={x} position={[x, 0, -3.45]}>
             <RoundedBox args={[0.46, 0.36, 0.46]} radius={0.07} smoothness={2} position={[0, 0.18, 0]} castShadow>
-              <meshStandardMaterial color="#2b2e2d" metalness={0.45} roughness={0.5} />
+              <meshStandardMaterial color="#2b2e37" metalness={0.45} roughness={0.5} />
             </RoundedBox>
             <RoundedBox args={[0.32, 0.05, 0.32]} radius={0.04} smoothness={2} position={[0, 0.385, 0]} castShadow>
-              <meshStandardMaterial color="#434746" metalness={0.7} roughness={0.35} />
+              <meshStandardMaterial color="#434752" metalness={0.7} roughness={0.35} />
             </RoundedBox>
           </group>
         ))}

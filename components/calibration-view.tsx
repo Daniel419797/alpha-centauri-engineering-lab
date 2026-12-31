@@ -37,7 +37,7 @@ function TickMeter({
   min: number;
   max: number;
   count: number;
-  tone: "copper" | "lime";
+  tone: "cobalt" | "yellow";
   target: number;
   tolerance: number;
   done: boolean;
@@ -146,7 +146,7 @@ export function CalibrationView() {
     holdingRef.current = false;
     setHolding(false);
     setHoldPct(0);
-    setSealMsg("Nearly — keep holding until the wax gives way.");
+    setSealMsg("Not yet. Keep holding until the wax gives way.");
   }, []);
 
   function handleClock(value: number) {
@@ -205,19 +205,18 @@ export function CalibrationView() {
       <div className="cal-grid">
         <div className="cal-panel">
           <p className="eyebrow">
-            <span className="eyebrow-index">04</span> AFTER THE NOTE · CALIBRATION RITUAL
+            <span className="eyebrow-index">Calibration</span> After the note
           </p>
           <h1 id="cal-title" className="cal-title">
             The Overlord&apos;s <em>Calibration.</em>
           </h1>
           <p className="cal-lede">
-            A well-kept machine is never finished — only tuned. Three small instruments stand
-            between a good board and a legendary one. Align them all and the observatory will draw
-            up your certificate.
+            A machine is never finished, only tuned. Set the clock, balance the fabric, then press
+            the wax seal — and this page will draw up your certificate as Schema Overlord.
           </p>
 
           <div className="cal-progress" role="status" aria-live="polite">
-            <span className="mono-label">INSTRUMENTS ALIGNED</span>
+            <span className="mono-label">Aligned</span>
             <span className="cal-progress-pips" aria-hidden="true">
               <i className={clockDone ? "on" : undefined} />
               <i className={fabricDone ? "on" : undefined} />
@@ -232,11 +231,11 @@ export function CalibrationView() {
               <div className="dial-body">
                 <div className="dial-head">
                   <div>
-                    <span className="dial-name">TUNE THE CLOCK</span>
+                    <span className="dial-name">Tune the clock</span>
                     <small>
                       {clockDone
-                        ? "The clock hums at 72 MHz. Curiosity, resonance intact."
-                        : "Slide the processor clock into the brass band around 72 MHz."}
+                        ? "The clock sits at 72 MHz. Good place for it."
+                        : "Slide the processor clock into the band around 72 MHz."}
                     </small>
                   </div>
                   <span className="dial-value" aria-hidden="true">
@@ -249,7 +248,7 @@ export function CalibrationView() {
                   min={CLOCK_INSTRUMENT.min}
                   max={CLOCK_INSTRUMENT.max}
                   count={CLOCK_TICKS}
-                  tone="copper"
+                  tone="cobalt"
                   target={CLOCK_INSTRUMENT.target}
                   tolerance={CLOCK_INSTRUMENT.tolerance}
                   done={clockDone}
@@ -268,14 +267,14 @@ export function CalibrationView() {
                 />
                 <div className="dial-scale" aria-hidden="true">
                   <span>{CLOCK_INSTRUMENT.min}</span>
-                  <span>band · 70–74</span>
+                  <span>target band · 70–74</span>
                   <span>{CLOCK_INSTRUMENT.max}</span>
                 </div>
               </div>
               <span className={`dial-done ${clockDone ? "" : "is-pending"}`}>
                 {clockDone ? (
                   <>
-                    <Check size={12} aria-hidden="true" /> IN TUNE
+                    <Check size={12} aria-hidden="true" /> In tune
                   </>
                 ) : (
                   `${clockOffset} MHz off`
@@ -288,11 +287,11 @@ export function CalibrationView() {
               <div className="dial-body">
                 <div className="dial-head">
                   <div>
-                    <span className="dial-name">BALANCE THE FABRIC</span>
+                    <span className="dial-name">Balance the fabric</span>
                     <small>
                       {fabricDone
-                        ? "Every lane balanced. No signal has to fight for a road home."
-                        : "Centre the chipset fabric beam at 50 — within three points either way."}
+                        ? "Every lane is balanced. Nothing has to fight for a road home."
+                        : "Centre the chipset fabric at 50, within three points either way."}
                     </small>
                   </div>
                   <span className="dial-value" aria-hidden="true">
@@ -305,13 +304,13 @@ export function CalibrationView() {
                   min={FABRIC_INSTRUMENT.min}
                   max={FABRIC_INSTRUMENT.max}
                   count={FABRIC_TICKS}
-                  tone="lime"
+                  tone="yellow"
                   target={FABRIC_INSTRUMENT.target}
                   tolerance={FABRIC_INSTRUMENT.tolerance}
                   done={fabricDone}
                 />
                 <input
-                  className="cal-slider cal-slider-lime"
+                  className="cal-slider cal-slider-yellow"
                   type="range"
                   min={FABRIC_INSTRUMENT.min}
                   max={FABRIC_INSTRUMENT.max}
@@ -324,14 +323,14 @@ export function CalibrationView() {
                 />
                 <div className="dial-scale" aria-hidden="true">
                   <span>0</span>
-                  <span>balanced · 47–53</span>
+                  <span>target band · 47–53</span>
                   <span>100</span>
                 </div>
               </div>
               <span className={`dial-done ${fabricDone ? "" : "is-pending"}`}>
                 {fabricDone ? (
                   <>
-                    <Check size={12} aria-hidden="true" /> BALANCED
+                    <Check size={12} aria-hidden="true" /> Balanced
                   </>
                 ) : (
                   `${fabricOffset} pts off`
@@ -344,13 +343,13 @@ export function CalibrationView() {
               <div className="dial-body">
                 <div className="dial-head">
                   <div>
-                    <span className="dial-name">SEAL THE SCHEMA</span>
+                    <span className="dial-name">Seal the schema</span>
                     <small>
                       {schemaDone
                         ? "The wax is set. The Schema Overlord is officially calibrated."
                         : instrumentsReady
-                          ? "Press and hold the wax seal for a moment — release early and it stays soft."
-                          : "Tune both instruments first; the wax only takes to a balanced machine."}
+                          ? "Press and hold the wax seal for a moment. Let go early and it stays soft."
+                          : "Set both instruments first. The wax only takes to a balanced machine."}
                     </small>
                   </div>
                   <button
@@ -391,7 +390,7 @@ export function CalibrationView() {
                     </span>
                     <span className="cal-seal-copy">
                       <strong>{schemaDone ? "Schema sealed" : holding ? "Pressing…" : "Hold to seal"}</strong>
-                      <small>{schemaDone ? "Certificate issued" : "about a second of pressure"}</small>
+                      <small>{schemaDone ? "Certificate issued" : "About a second of pressure"}</small>
                     </span>
                   </button>
                 </div>
@@ -402,18 +401,18 @@ export function CalibrationView() {
               <span className={`dial-done ${schemaDone ? "" : "is-pending"}`}>
                 {schemaDone ? (
                   <>
-                    <Check size={12} aria-hidden="true" /> SEALED
+                    <Check size={12} aria-hidden="true" /> Sealed
                   </>
                 ) : (
-                  "Awaiting wax"
+                  "Waiting on wax"
                 )}
               </span>
             </li>
           </ol>
 
           <p className="cal-fine">
-            A local ritual, saved only in this browser. Simulated instruments — no hardware is
-            measured or monitored.
+            A small ritual, just for you — saved only in this browser. The instruments are
+            simulated; nothing here measures hardware.
           </p>
         </div>
 
@@ -422,7 +421,7 @@ export function CalibrationView() {
             <>
               <div className="cal-issued">
                 <p className="mono-label">
-                  <span className="status-dot" aria-hidden="true" /> CERTIFICATE ISSUED ·{" "}
+                  <span className="status-dot" aria-hidden="true" /> Certificate issued ·{" "}
                   {CERTIFICATE_COPY.number}
                 </p>
                 <button type="button" className="btn btn-primary cal-print-btn" onClick={() => window.print()}>
@@ -434,16 +433,6 @@ export function CalibrationView() {
               </div>
 
               <section className="certificate" id="certificate" aria-labelledby="cert-title">
-                <span className="cert-frame" aria-hidden="true" />
-                <svg className="cert-orbit" viewBox="0 0 586 700" aria-hidden="true">
-                  <g fill="none" stroke="rgba(120,92,54,0.22)" strokeWidth="1">
-                    <circle cx="293" cy="350" r="248" strokeDasharray="1 9" />
-                    <ellipse cx="293" cy="350" rx="270" ry="110" transform="rotate(-18 293 350)" />
-                    <ellipse cx="293" cy="350" rx="240" ry="170" transform="rotate(22 293 350)" stroke="rgba(120,92,54,0.14)" />
-                  </g>
-                  <circle cx="511" cy="264" r="3" fill="#b4632c" opacity="0.55" />
-                  <circle cx="78" cy="430" r="2.4" fill="#5a7a2d" opacity="0.5" />
-                </svg>
                 <div className="cert-inner">
                   <div className="cert-top">
                     <span>{CERTIFICATE_COPY.issuer}</span>
@@ -466,13 +455,13 @@ export function CalibrationView() {
                     </div>
                   </div>
                   <p className="cert-number">
-                    CERTIFICATE NO. {CERTIFICATE_COPY.number} · CHRISTMAS DAY, 2026
+                    Certificate no. {CERTIFICATE_COPY.number} · Christmas Day, 2026
                   </p>
                 </div>
               </section>
 
               <p className="cal-issued-note">
-                Signed, sealed and printable. Next: see how the observatory was made in the{" "}
+                Signed, sealed and ready to print. Next: read how this place was made in the{" "}
                 <Link href="/logbook">
                   Logbook <ArrowRight size={12} aria-hidden="true" />
                 </Link>
@@ -481,7 +470,7 @@ export function CalibrationView() {
           ) : (
             <div className="cal-locked" aria-label="Certificate preview, sealed until calibration is complete">
               <div className="cal-locked-frame">
-                <p className="mono-label">CERTIFICATE OF SCHEMATIC EXCELLENCE</p>
+                <p className="mono-label">Certificate of Schematic Excellence</p>
                 <div className="cal-locked-seal" aria-hidden="true">
                   <Lock size={22} />
                   <span>α</span>
@@ -490,22 +479,25 @@ export function CalibrationView() {
                   A certificate for the <em>Schema Overlord.</em>
                 </h2>
                 <p>
-                  Awaiting three instruments. When the clock, the fabric and the wax all agree,
-                  this plate becomes a signed, sealed and printable certificate for Jeffrey Agadia.
+                  Three small things stand between you and a signed, sealed, printable certificate
+                  for Jeffrey Agadia. The list below keeps track.
                 </p>
                 <ul className="cal-locked-list">
                   <li className={clockDone ? "is-done" : undefined}>
-                    <span aria-hidden="true">{clockDone ? "✦" : "01"}</span> Tune the clock to 72 MHz
+                    <span aria-hidden="true">{clockDone ? <Check size={13} /> : "01"}</span>
+                    Tune the clock to 72 MHz
                   </li>
                   <li className={fabricDone ? "is-done" : undefined}>
-                    <span aria-hidden="true">{fabricDone ? "✦" : "02"}</span> Balance the fabric at 50
+                    <span aria-hidden="true">{fabricDone ? <Check size={13} /> : "02"}</span>
+                    Balance the fabric at 50
                   </li>
                   <li className={schemaDone ? "is-done" : undefined}>
-                    <span aria-hidden="true">{schemaDone ? "✦" : "03"}</span> Press and hold the wax seal
+                    <span aria-hidden="true">{schemaDone ? <Check size={13} /> : "03"}</span>
+                    Press and hold the wax seal
                   </li>
                 </ul>
                 <p className="cal-locked-serial">
-                  CERTIFICATE NO. {CERTIFICATE_ID} · CHRISTMAS 2026
+                  Certificate no. {CERTIFICATE_ID} · Christmas 2026
                 </p>
               </div>
             </div>

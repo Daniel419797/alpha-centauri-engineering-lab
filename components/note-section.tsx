@@ -9,89 +9,76 @@ function EnvelopeArt() {
   return (
     <svg className="envelope-svg" viewBox="0 0 520 350" role="presentation" aria-hidden="true">
       <defs>
-        <linearGradient id="envPaper" x1="0" y1="0" x2="0.4" y2="1">
-          <stop offset="0%" stopColor="#f8f3e8" />
-          <stop offset="100%" stopColor="#e7dfce" />
-        </linearGradient>
-        <linearGradient id="envFlap" x1="0" y1="0" x2="0.2" y2="1">
-          <stop offset="0%" stopColor="#f3ecdf" />
-          <stop offset="100%" stopColor="#e2d8c4" />
-        </linearGradient>
-        <radialGradient id="envSeal" cx="36%" cy="30%" r="80%">
-          <stop offset="0%" stopColor="#ffd5a6" />
-          <stop offset="46%" stopColor="#e39a5b" />
-          <stop offset="100%" stopColor="#99501f" />
-        </radialGradient>
-        <filter id="sealShadow" x="-30%" y="-30%" width="160%" height="170%">
-          <feDropShadow dx="0" dy="5" stdDeviation="5" floodColor="#2a1206" floodOpacity="0.45" />
-        </filter>
         <clipPath id="sealLeftClip">
           <rect x="196" y="136" width="64" height="120" />
         </clipPath>
         <clipPath id="sealRightClip">
           <rect x="260" y="136" width="64" height="120" />
         </clipPath>
-        <linearGradient id="sealCrackGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2d1607" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#2d1607" stopOpacity="0.3" />
-        </linearGradient>
       </defs>
 
-      <rect x="10" y="14" width="500" height="322" rx="16" fill="url(#envPaper)" stroke="rgba(31,24,16,0.16)" strokeWidth="1.5" />
+      <rect
+        x="10"
+        y="14"
+        width="500"
+        height="322"
+        rx="6"
+        fill="#f8f3e6"
+        stroke="#1a1813"
+        strokeWidth="1.5"
+      />
       <g className="envelope-flap">
         <path
-          d="M10 30 Q10 14 26 14 L494 14 Q510 14 510 30 L281 191 Q260 205 239 191 Z"
-          fill="url(#envFlap)"
-          stroke="rgba(31,24,16,0.16)"
+          d="M10 20 Q10 14 16 14 L504 14 Q510 14 510 20 L281 191 Q260 205 239 191 Z"
+          fill="#efe7d5"
+          stroke="#1a1813"
           strokeWidth="1.5"
         />
-        <path d="M10 336 L224 201 M510 336 L296 201" fill="none" stroke="rgba(31,24,16,0.1)" strokeWidth="1.2" />
+        <path d="M10 336 L224 201 M510 336 L296 201" fill="none" stroke="rgba(26,24,19,0.28)" strokeWidth="1.2" />
       </g>
-      <path d="M10 34 L10 336 M510 34 L510 336" fill="none" stroke="rgba(31,24,16,0.08)" strokeWidth="1.2" />
 
       {/* address block */}
-      <g fontFamily="var(--font-jetbrains-mono), monospace" fill="#3a3228">
-        <text x="46" y="234" fontSize="9.5" letterSpacing="2.2" fillOpacity="0.55">
-          TO
+      <g fontFamily="var(--font-sans), sans-serif" fill="#1a1813">
+        <text x="46" y="234" fontSize="11" fillOpacity="0.6">
+          To
         </text>
-        <text x="46" y="258" fontSize="15" letterSpacing="1.6" fontWeight="600">
-          JEFFREY AGADIA
+        <text x="46" y="260" fontSize="20" fontWeight="700" letterSpacing="0.4">
+          Jeffrey Agadia
         </text>
-        <text x="46" y="280" fontSize="11" letterSpacing="2" fillOpacity="0.72">
-          SCHEMA OVERLORD
+        <text x="46" y="284" fontSize="13" fontWeight="600" fillOpacity="0.75">
+          Schema Overlord
         </text>
-        <text x="46" y="304" fontSize="9.5" letterSpacing="1.8" fill="#9c5a2a">
-          OPEN WHEN CURIOUS
+        <text x="46" y="308" fontSize="11" fill="#c93a22" fontWeight="600">
+          Open whenever you like
         </text>
       </g>
 
       {/* postmark */}
-      <g transform="translate(444 76)" fill="none" stroke="#3a3228" strokeOpacity="0.42">
+      <g transform="translate(444 76)" fill="none" stroke="#1a1813" strokeOpacity="0.55">
         <circle r="31" strokeWidth="1.3" />
         <circle r="23" strokeWidth="1" strokeDasharray="2 4" />
         <path d="M-38 22h76M-44 30h88" strokeWidth="1" />
         <text
           x="0"
-          y="4"
+          y="3"
           textAnchor="middle"
-          fontFamily="var(--font-jetbrains-mono), monospace"
-          fontSize="10.5"
-          letterSpacing="1.2"
-          fill="#3a3228"
-          fillOpacity="0.7"
+          fontFamily="var(--font-sans), sans-serif"
+          fontSize="11"
+          fontWeight="600"
+          fill="#1a1813"
+          fillOpacity="0.75"
           stroke="none"
         >
-          25 · XII
+          25 Dec
         </text>
         <text
           x="0"
-          y="36"
+          y="17"
           textAnchor="middle"
-          fontFamily="var(--font-jetbrains-mono), monospace"
-          fontSize="8.5"
-          letterSpacing="2"
-          fill="#3a3228"
-          fillOpacity="0.55"
+          fontFamily="var(--font-sans), sans-serif"
+          fontSize="9.5"
+          fill="#1a1813"
+          fillOpacity="0.6"
           stroke="none"
         >
           2026
@@ -99,23 +86,21 @@ function EnvelopeArt() {
       </g>
 
       {/* signature line bottom right */}
-      <g fontFamily="var(--font-jetbrains-mono), monospace" textAnchor="end" fill="#3a3228">
-        <text x="486" y="298" fontSize="9" letterSpacing="1.8" fillOpacity="0.55">
+      <g fontFamily="var(--font-sans), sans-serif" textAnchor="end" fill="#1a1813">
+        <text x="486" y="300" fontSize="10" letterSpacing="1.4" fillOpacity="0.6">
           ALPHA CENTAURI
         </text>
-        <text x="486" y="314" fontSize="8.5" letterSpacing="1.6" fill="#9c5a2a" fillOpacity="0.85">
-          CHRISTMAS 2026
+        <text x="486" y="316" fontSize="10" fill="#c93a22" fontWeight="600">
+          Christmas 2026
         </text>
       </g>
 
       {/* wax seal, split into two halves so the crack can open and later be resealed */}
       <g className="envelope-seal">
         <g clipPath="url(#sealLeftClip)" className="envelope-seal-half envelope-seal-half-l">
-          <g filter="url(#sealShadow)">
-            <circle cx="260" cy="196" r="48" fill="url(#envSeal)" />
-            <circle cx="260" cy="196" r="39" fill="none" stroke="rgba(46,20,6,0.4)" strokeWidth="1.4" strokeDasharray="2 5" />
-            <circle cx="260" cy="196" r="44" fill="none" stroke="rgba(255,224,190,0.28)" strokeWidth="1" />
-          </g>
+          <circle cx="260" cy="196" r="48" fill="#c93a22" />
+          <circle cx="260" cy="196" r="39" fill="none" stroke="rgba(89,22,10,0.55)" strokeWidth="1.4" strokeDasharray="2 5" />
+          <circle cx="260" cy="196" r="44" fill="none" stroke="rgba(255,240,225,0.35)" strokeWidth="1" />
           <text
             x="260"
             y="213"
@@ -123,17 +108,15 @@ function EnvelopeArt() {
             fontFamily="var(--font-instrument-serif), Georgia, serif"
             fontStyle="italic"
             fontSize="50"
-            fill="#2d1607"
+            fill="#f8f3e6"
           >
             α
           </text>
         </g>
         <g clipPath="url(#sealRightClip)" className="envelope-seal-half envelope-seal-half-r">
-          <g filter="url(#sealShadow)">
-            <circle cx="260" cy="196" r="48" fill="url(#envSeal)" />
-            <circle cx="260" cy="196" r="39" fill="none" stroke="rgba(46,20,6,0.4)" strokeWidth="1.4" strokeDasharray="2 5" />
-            <circle cx="260" cy="196" r="44" fill="none" stroke="rgba(255,224,190,0.28)" strokeWidth="1" />
-          </g>
+          <circle cx="260" cy="196" r="48" fill="#c93a22" />
+          <circle cx="260" cy="196" r="39" fill="none" stroke="rgba(89,22,10,0.55)" strokeWidth="1.4" strokeDasharray="2 5" />
+          <circle cx="260" cy="196" r="44" fill="none" stroke="rgba(255,240,225,0.35)" strokeWidth="1" />
           <text
             x="260"
             y="213"
@@ -141,7 +124,7 @@ function EnvelopeArt() {
             fontFamily="var(--font-instrument-serif), Georgia, serif"
             fontStyle="italic"
             fontSize="50"
-            fill="#2d1607"
+            fill="#f8f3e6"
           >
             α
           </text>
@@ -151,7 +134,7 @@ function EnvelopeArt() {
         className="envelope-seal-crack"
         d="M260 152 L255 176 L264 190 L254 208 L262 224 L259 240"
         fill="none"
-        stroke="url(#sealCrackGrad)"
+        stroke="#5a1608"
         strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -243,31 +226,25 @@ export function NoteSection() {
     : justSealed
       ? "Sealed again. Press the seal to open."
       : cracked
-        ? "Seal cracked — press it to read the note again."
+        ? "Seal cracked. Press it to read the note again."
         : "Press the seal to open";
 
   return (
     <section className="note-section" id="note" data-chapter="note" aria-labelledby="note-section-title">
-      <div className="note-backdrop-decor" aria-hidden="true" />
       <div className="note-inner">
         <div className="note-copy">
           <p className="eyebrow">
-            <span className="eyebrow-index">03</span> A NOTE FROM DANIEL
+            <span className="eyebrow-index">05</span> A note from Daniel
           </p>
           <h2 id="note-section-title">
             Some things are <em>better on paper.</em>
           </h2>
           <p className="note-lede">
-            A few words for you, Jeffrey — sealed, stamped, and waiting. It won&apos;t take
-            long. Open it whenever you&apos;re ready.
+            I wrote you a proper letter — the kind that&rsquo;s nicer to hold onto. It&rsquo;s sealed
+            in wax, so open it whenever you&rsquo;re ready.
           </p>
-          <div className="note-points" aria-hidden="true">
-            <span>SEALED 25 · XII · 2026</span>
-            <span>ONE OF ONE</span>
-          </div>
         </div>
         <div className="note-stage">
-          <div className="note-stage-ring" aria-hidden="true" />
           <button
             type="button"
             className={`envelope ${cracked ? "is-cracked" : ""} ${open ? "is-open" : ""}`}
@@ -318,19 +295,29 @@ export function NoteSection() {
             <div id="note-body" className="letter-body">
               <p>Merry Christmas, bro.</p>
               <p>
-                I wanted to make you something different. A little corner of the internet
-                shaped around the things you enjoy: engineering, systems, and understanding
-                how things work beneath the surface.
+                I wanted to make you something you could actually get lost in — not a card you
+                read once, but a little workshop full of the things you love: a machine to take
+                apart, a console to poke at, some pages to wander through, and a certificate with
+                your name on it.
               </p>
               <p>
-                Keep questioning things. Keep building. Keep pushing beyond what is
-                ordinary. I hope the coming year brings you bigger problems to solve, better
-                ideas to explore, and the opportunity to bring them to life.
+                You have this way of looking at things. You notice how they fit together, you ask
+                the question after the obvious one, and you care enough to see what&apos;s really
+                going on underneath. That&apos;s one of my favourite things about you, and honestly
+                the world is better for it. So I built Alpha Centauri for you. Take your time with
+                it — there&apos;s no right order. Pull the machine apart, try the console, come back
+                to this letter whenever you like. It&apos;s yours.
               </p>
+              <p>
+                Thank you for being such a good friend. This year I hope you get to work on things
+                that light you up, build things you&apos;re proud of, and spend your days with
+                people who see how much you give.
+              </p>
+              <p>Merry Christmas, Jeffrey. I hope you have the best day.</p>
             </div>
             <div className="letter-signoff">
               <span className="letter-signature">Daniel</span>
-              <span className="letter-signature-note">from Daniel, with care</span>
+              <span className="letter-signature-note">Christmas 2026</span>
             </div>
             <div className="letter-footer">
               <span>ALPHA CENTAURI · ENGINEERING DIVISION</span>

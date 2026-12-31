@@ -119,3 +119,139 @@ API and is off by default.
 external assets. Visual fidelity depends on code craftsmanship rather than generated
 imagery; richer art changes require editing components/CSS, but bundle weight and network
 independence stay under control.
+
+## ADR-8 - Move to a paper-and-ink workshop manual design and plain editorial voice
+
+**Status.** Accepted
+
+**Context.** A review of the shipped observatory against real-world design writing
+(slopstrap-style "AI tells" critiques on dev.to, nxtlevelcode and buildtolaunch; editorial
+references worksinprogress.co and stripe.press; product references teenage.engineering)
+showed the site leaning on a recognizable AI-generated visual grammar: near-black green
+canvas, copper serif with italic accent words, neon lime status chips, monospace
+all-caps kickers with star glyphs, orbital rings and glow gradients, wallpaper grid lines,
+and "FIG. / PLATE / SPECIMEN / INTERSECTION" labels on nearly every surface. The copy
+matched that register with promotional cadence ("Explore", "Enter", "legendary",
+"Engineering, with intent") and decorative numbering that added chrome instead of meaning.
+The direction also clashed with the actual product: a warm, personal Christmas gift from
+Daniel to Jeffrey inside a playful engineering in-joke.
+
+**Decision.** Replace the visual system with a light "workshop manual / printed field
+zine" language:
+
+- Warm paper canvas (`#f4efe2`), lighter paper cards, an ink (`#1a1813`) reading colour,
+  one cobalt spot ink (`#2547d0`) for links/actions, vermilion (`#c93a22`) for physical
+  stamps and wax, and highlighter yellow (`#f2c94c`) for marker/selection moments.
+  Dark ink panels (`#141310`) are reserved for the 3D stages, the console and the footer,
+  like printed plates tipped into a paper book — not as the page's default atmosphere.
+- Instrument Serif upright for display headings (italic only for signatures or true
+  editorial emphasis, never colored accent words). Manrope for body and UI. JetBrains
+  Mono only for code, terminal output and numeric data. Labels and eyebrows become short
+  sentence-case phrases in Manrope; no monospace all-caps kickers, no star glyphs.
+- Remove the orbital emblem, radial glows, film grain, gridline backgrounds, drafting
+  corners, brass-gauge rendering and the midnight star-chart interstitial. Replace the
+  interstitial with a solid cobalt typographic band carrying the pull quote and a plain
+  strip of Atlas links.
+- Layout follows editorial print: asymmetric two-column spreads, hairline rules, generous
+  margins, one strong colour block per page, square-ish controls (4–6 px radius), solid
+  ink buttons instead of pills and glows.
+- Copy is rewritten across routes, components, console lines, metadata and footer in a
+  plain, specific, dry-humoured first-person/editorial voice: short sentences, concrete
+  nouns, contractions, no rhetorical triads, no "embark/unlock/seamless" boilerplate, no
+  invented authority. Identity strings stay: Jeffrey Agadia ("Schema Overlord"), Alpha
+  Centauri Engineering Division, Christmas 2026, and Daniel's note text verbatim.
+- Preserve every functional invariant: simulated/illustrative labels, no backend or
+  telemetry, no runtime CDN, self-hosted fonts, keyboard/focus/reduced-motion/390px/
+  WebGL fallback/print behaviour, guarded local progress and the existing route map.
+
+**Consequences.** `app/globals.css` is rewritten around the new tokens instead of being
+layered over 8,700 lines of the old dark system; the existing class contracts remain so
+components keep their behaviour while their copy and ornamental markup are simplified.
+The 3D scenes keep their procedural geometry but their HUD/copy colour constants move
+from copper/lime to highlight yellow/cobalt/cream, and the Atlas plates stay dark ink
+plates with the same palette remap. Tests that asserted decorative copy are updated;
+identity, interaction and simulated-data assertions stay. This direction is cheap to
+revert (CSS tokens, copy and small markup edits) and can evolve without touching state or
+storage boundaries.
+
+## ADR-9 - Host a permanent static GitHub Pages mirror under the repository subpath
+
+**Status.** Accepted
+
+**Context.** Public visitors on networks whose resolver returned the stale Vercel edge
+address hit an edge timeout, while the Vercel deployment itself is healthy. A hosts-file
+entry only helps this PC. The site is already fully static and client-side, with no
+backend, APIs or telemetry, so a second static host costs nothing and removes dependence
+on one provider's DNS.
+
+**Decision.** Add a static-export build for GitHub Pages:
+
+- `next.config.ts` switches to `output: "export"`, `trailingSlash: true`,
+  `images.unoptimized`, and `basePath` `/alpha-centauri-engineering-lab` (overridable via
+  `PAGES_BASE_PATH`) when `GITHUB_PAGES=true`.
+- `npm run build:pages` runs `scripts/build-pages.mjs`, which builds into `out/` and
+  writes `out/.nojekyll` so GitHub Pages' Jekyll step keeps `_next/`.
+- `.github/workflows/deploy-pages.yml` builds and deploys `out/` on pushes to `main` and
+  manual dispatch using the official `actions/configure-pages`, `upload-pages-artifact`
+  and `deploy-pages` actions.
+- Pages is enabled on the repository with "GitHub Actions" as the source. The canonical
+  mirror URL is `https://daniel419797.github.io/alpha-centauri-engineering-lab/`; the
+  Vercel deployment remains live as a second address.
+
+**Consequences.** All internal links, routed `<Link>` navigation, fonts and `_next`
+assets are emitted under the subpath; `next start` development and Playwright checks are
+unchanged because the export mode only activates with `GITHUB_PAGES=true`. GitHub Pages
+serves `404.html` for unknown paths (no server-side 404 status, but the custom 404 page
+renders). Deployments run on GitHub's runners at no cost. The temporary local hosts entry
+is removed once the public Pages URL is verified from a non-host-modified path.
+
+## ADR-10 - Rewrite the visual system from scratch rather than overriding old layers
+
+**Status.** Accepted
+
+**Context.** The existing `app/globals.css` is ~8,700 lines of dark-theme component CSS
+with colour literals, gradients, glows and motion scattered across sections. Appending a
+light theme on top would leave dead rules, specificity conflicts and hidden dark surfaces,
+and would make future edits error-prone.
+
+**Decision.** Replace `app/globals.css` with a smaller token-driven stylesheet (~2,000
+lines) organized as base/tokens, shared atoms, shell, homepage sections, subpages,
+responsive rules, print and reduced-motion. Keep the existing semantic class names so
+component behaviour and tests keep working, and delete markup for ornaments that no
+longer exist (orbit SVG, star-chart interstitial sky, drafting corners, certificate
+orbit).
+
+**Consequences.** One source of truth for the new palette and spacing; dead CSS from the
+old direction is gone. The rewrite is verified by the full Playwright suite and a visual
+screenshot review of every route at desktop and 390px, plus print and reduced-motion
+passes.
+
+## ADR-11 - Warm the editorial voice and rewrite Daniel's note
+
+**Status.** Accepted
+
+**Context.** ADR-8 moved the site from a promotional AI-slop register to a plain, specific,
+dry-humoured editorial voice and kept Daniel's original note text verbatim. On review the
+owner asked for warmer copy: the site is a Christmas gift from Daniel to Jeffrey, so the
+dry register read as detached and jokey, and the original letter was too generic. The owner
+also asked for a better letter in Daniel's voice. Separately, ADR-10 estimated the rewritten
+stylesheet at ~2,000 lines; the actual file measured 5,160 lines / 102,482 bytes after the
+rewrite.
+
+**Decision.** Keep the paper-and-ink visual system from ADR-8/ADR-10 unchanged and warm the
+copy throughout: hero and section ledes, console messages, calibration and certificate
+text, Logbook entries and closing note, Proxima letter and ping copy, 404, and metadata.
+Rewrite Daniel's letter body in `components/note-section.tsx` as a sincere, personal
+Christmas letter about friendship and curiosity, replacing the "note text verbatim" clause
+for this task (owner request, 2026-12-31; recorded as revision 2 in `docs/requirements.md`).
+Identity strings stay: Jeffrey Agadia ("Schema Overlord"), Alpha Centauri Engineering
+Division, Christmas 2026, Daniel's signature. Simulation/illustrative disclaimers and
+technical labels remain precise; only tone changes. This ADR also corrects the ADR-10 size
+record without editing the earlier entry.
+
+**Consequences.** Playwright expectations for the letter text are updated to the new
+letter; all other identity, interaction, storage, accessibility, print and hosting
+invariants stand. The change is copy-only and trivially reversible. The rewrite of
+`scripts/build-pages.mjs` sets the existing `.next` production build aside and restores it
+around the static export build, so `npm run build:pages` can run between `npm run build`
+and `next start`/Playwright without breaking the production server.

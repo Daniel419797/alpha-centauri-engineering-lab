@@ -5,7 +5,7 @@ import { LogbookView } from "@/components/logbook-view";
 export const metadata: Metadata = {
   title: "The Logbook — Alpha Centauri",
   description:
-    "Six entries from the making of the Alpha Centauri observatory: the brief, the 3D machine, the Signal Room, the Specimen Atlas, the Overlord's Calibration and the hidden star.",
+    "Six notes on how this Christmas gift was made: the brief, the 3D board, the Signal Room, the Atlas, the Calibration and the hidden star.",
 };
 
 export default function LogbookPage() {

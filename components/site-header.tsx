@@ -47,8 +47,8 @@ export function SiteHeader() {
           α
         </span>
         <span className="wordmark-text">
-          ALPHA CENTAURI
-          <small>ENGINEERING DIVISION</small>
+          Alpha Centauri
+          <small>Engineering Division</small>
         </span>
       </Link>
 

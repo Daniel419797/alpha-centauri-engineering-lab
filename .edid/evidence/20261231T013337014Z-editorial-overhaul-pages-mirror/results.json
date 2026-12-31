@@ -1,0 +1,56 @@
+{
+    "id":  "20261231T013337014Z-editorial-overhaul-pages-mirror",
+    "task_id":  "editorial-overhaul-pages-mirror",
+    "builder_id":  "opencode-builder",
+    "evaluator_id":  "opencode-evaluator",
+    "independent":  true,
+    "verdict":  "pass",
+    "results":  [
+                    {
+                        "check_id":  "lint",
+                        "type":  "command",
+                        "required":  true,
+                        "evidence_kind":  "tests",
+                        "result":  "pass",
+                        "summary":  "Exit code 0; expected 0",
+                        "artifact_path":  ".edid/evidence/20261231T013337014Z-editorial-overhaul-pages-mirror/lint.log"
+                    },
+                    {
+                        "check_id":  "typecheck",
+                        "type":  "command",
+                        "required":  true,
+                        "evidence_kind":  "tests",
+                        "result":  "pass",
+                        "summary":  "Exit code 0; expected 0",
+                        "artifact_path":  null
+                    },
+                    {
+                        "check_id":  "production-build",
+                        "type":  "command",
+                        "required":  true,
+                        "evidence_kind":  "build",
+                        "result":  "pass",
+                        "summary":  "Exit code 0; expected 0",
+                        "artifact_path":  ".edid/evidence/20261231T013337014Z-editorial-overhaul-pages-mirror/production-build.log"
+                    },
+                    {
+                        "check_id":  "pages-static-export",
+                        "type":  "command",
+                        "required":  true,
+                        "evidence_kind":  "build",
+                        "result":  "pass",
+                        "summary":  "Exit code 0; expected 0",
+                        "artifact_path":  ".edid/evidence/20261231T013337014Z-editorial-overhaul-pages-mirror/pages-static-export.log"
+                    },
+                    {
+                        "check_id":  "browser-journeys",
+                        "type":  "adapter",
+                        "required":  true,
+                        "evidence_kind":  "browser",
+                        "result":  "pass",
+                        "summary":  "Exit code 0; expected 0",
+                        "artifact_path":  ".edid/evidence/20261231T013337014Z-editorial-overhaul-pages-mirror/browser-journeys.log"
+                    }
+                ],
+    "evaluated_at":  "2026-12-31T01:47:20.1010458Z"
+}

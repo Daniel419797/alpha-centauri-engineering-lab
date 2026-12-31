@@ -17,8 +17,8 @@ import { readCalibrationProgress, subscribeToProgress } from "@/lib/progress";
 import { HARDWARE, HARDWARE_BY_ID, type HardwareId } from "./hardware-data";
 
 const WELCOME = [
-  "Alpha Centauri operator console — v3.0",
-  "Type `help` to see what this machine knows.",
+  "Alpha Centauri operator console",
+  "Type `help` for the list of commands.",
 ];
 
 const SUGGESTIONS = [
@@ -51,32 +51,33 @@ const COMMANDS = [
 
 const HELP_LINES = [
   "Available commands:",
-  "  help               show this list",
-  "  whoami             who this observatory belongs to",
-  "  system.scan        overview of the concept machine",
-  "  hardware.inspect   inspect the six modelled components (or: hardware.inspect cpu)",
-  "  schema.status      check the Schema Overlord's domain",
-  "  christmas.message  a seasonal transmission",
-  "  signal             open the Signal Room — one thought, end to end",
-  "  atlas              open the Specimen Atlas — six plates",
-  "  overlord           check (or begin) the Overlord's Calibration",
-  "  logbook            open the making-of logbook",
-  "  note               break the seal on Daniel's note",
-  "  ls                 list what lives in this corner of the internet",
+  "  help               this list",
+  "  whoami             who this machine belongs to",
+  "  system.scan        what's on the board",
+  "  hardware.inspect   notes on the six parts (or: hardware.inspect cpu)",
+  "  schema.status      check on the Schema Overlord's domain",
+  "  christmas.message  a short seasonal note",
+  "  signal             open the Signal Room",
+  "  atlas              open the Specimen Atlas",
+  "  overlord           check or begin the Calibration",
+  "  logbook            read how this was made",
+  "  note               open Daniel's note",
+  "  ls                 list what's here",
   "  proxima            a nearer star, if you know its name",
-  "  clear              wipe the console",
+  "  clear              clear the console",
 ];
 
 const OUTPUT: Record<string, string[]> = {
   whoami: ["Jeffrey Agadia", "Alias: Alpha Centauri", "Designation: Schema Overlord", "Status: curious"],
   "system.scan": [
-    "System model: conceptual, studio-lit, fully inspectable",
+    "Concept board AC-01: six parts, drawn in code and lit in the browser.",
     "Processor · Memory · NVMe storage · Interconnect · Rear I/O · Power",
-    "Six components online. Scroll up to The Machine to turn them over.",
+    "Six parts online. Scroll up to the workbench and turn them over.",
   ],
   "schema.status": ["Constraints: enforced", "Relationships: consistent", "Integrity: intact."],
   "christmas.message": [
     "Merry Christmas, Jeffrey.",
+    "I'm really glad we're friends.",
     "Keep building things worth understanding.",
     "— Daniel",
   ],
@@ -216,7 +217,7 @@ export function CommandConsole() {
 
       if (normalized === "note") {
         requestOpenNote();
-        entries.push(...textEntries("output", ["Breaking the seal…"]));
+        entries.push(...textEntries("output", ["Opening the envelope…"]));
       } else if (normalized === "help") {
         entries.push(...textEntries("output", HELP_LINES));
       } else if (normalized === "hardware.inspect" || normalized.startsWith("hardware.inspect ")) {
@@ -258,7 +259,7 @@ export function CommandConsole() {
               "  Recipient:  Jeffrey Agadia — Schema Overlord",
               "  Issued:     Christmas Day, 2026",
               `  Serial:     ${CERTIFICATE_ID}`,
-              "  Signed:     Daniel · Engineering, with intent.",
+              "  Signed:     Daniel",
             ]),
           );
           entries.push({
@@ -273,7 +274,7 @@ export function CommandConsole() {
           entries.push(
             ...textEntries("output", [
               "Calibration incomplete — the certificate is still sealed.",
-              "Three instruments await: tune the clock, balance the fabric, seal the schema.",
+              "Three things to set: the clock, the fabric and the wax.",
               `Aligned so far: ${aligned} / 3.`,
             ]),
           );
@@ -286,20 +287,20 @@ export function CommandConsole() {
           });
         }
       } else if (normalized === "signal") {
-        entries.push(...textEntries("output", ["Opening the Signal Room — one thought, end to end…"]));
+        entries.push(...textEntries("output", ["Opening the Signal Room…"]));
         navigate("/signal");
       } else if (normalized === "atlas") {
-        entries.push(...textEntries("output", ["Opening the Specimen Atlas — six plates…"]));
+        entries.push(...textEntries("output", ["Opening the Specimen Atlas…"]));
         navigate("/atlas");
       } else if (normalized === "logbook") {
-        entries.push(...textEntries("output", ["Opening the making-of logbook…"]));
+        entries.push(...textEntries("output", ["Opening the Logbook…"]));
         navigate("/logbook");
       } else if (normalized === "proxima") {
-        entries.push(...textEntries("output", ["Proxima… the nearest star. You know how to look."]));
+        entries.push(...textEntries("output", ["Proxima — the nearest star. You knew where to look."]));
         navigate("/proxima");
       } else if (normalized === "sudo" || normalized.startsWith("sudo ")) {
         entries.push(
-          ...textEntries("output", ["Nice try, Schema Overlord. No root here — only curiosity."]),
+          ...textEntries("output", ["Nice try, Schema Overlord. No root here, just curiosity."]),
         );
       } else if (
         normalized === "cat note.txt" ||
@@ -403,7 +404,7 @@ export function CommandConsole() {
         </span>
         <span className="terminal-title">alpha-centauri — operator console</span>
         <span className={`terminal-badge ${calibrated ? "is-calibrated" : ""}`}>
-          {calibrated ? `CALIBRATED · ${CERTIFICATE_ID}` : "LOCAL · SIMULATED"}
+          {calibrated ? `Calibrated · ${CERTIFICATE_ID}` : "Local · simulated"}
         </span>
       </div>
 
@@ -512,7 +513,7 @@ export function CommandConsole() {
       )}
 
       <div className="terminal-suggestions" aria-label="Try a command">
-        <span className="terminal-suggestions-label">TRY</span>
+        <span className="terminal-suggestions-label">Try one</span>
         {SUGGESTIONS.map((suggestion) => (
           <button
             key={suggestion}

@@ -12,11 +12,11 @@ const ARTIFACT_ICONS: Record<NonNullable<LogbookEntry["artifact"]>, typeof FileT
 };
 
 const ARTIFACT_LINKS: Partial<Record<NonNullable<LogbookEntry["artifact"]>, { href: string; label: string }>> = {
-  brief: { href: "/", label: "Back to the observatory" },
+  brief: { href: "/", label: "Back to the front page" },
   machine: { href: "/#machine", label: "Open the workbench" },
-  signal: { href: "/signal", label: "Enter the Signal Room" },
-  atlas: { href: "/atlas", label: "Turn the Specimen Atlas" },
-  calibration: { href: "/overlord", label: "Begin the Calibration" },
+  signal: { href: "/signal", label: "Open the Signal Room" },
+  atlas: { href: "/atlas", label: "Open the Specimen Atlas" },
+  calibration: { href: "/overlord", label: "Try the Calibration" },
 };
 
 function ArtifactGlyph({ artifact }: { artifact: NonNullable<LogbookEntry["artifact"]> }) {
@@ -24,71 +24,71 @@ function ArtifactGlyph({ artifact }: { artifact: NonNullable<LogbookEntry["artif
     case "brief":
       return (
         <svg viewBox="0 0 220 140" aria-hidden="true">
-          <rect x="26" y="18" width="168" height="104" rx="8" fill="none" stroke="rgba(241,236,225,0.3)" />
-          <path d="M26 26 110 84 194 26" fill="none" stroke="rgba(229,155,94,0.7)" />
-          <circle cx="110" cy="84" r="10" fill="rgba(229,155,94,0.75)" />
-          <path d="M46 104h60M46 94h38" stroke="rgba(241,236,225,0.25)" />
+          <rect x="26" y="18" width="168" height="104" rx="8" fill="none" stroke="rgba(244,239,226,0.3)" />
+          <path d="M26 26 110 84 194 26" fill="none" stroke="#f2c94c" strokeWidth="1.6" />
+          <circle cx="110" cy="84" r="10" fill="#c93a22" />
+          <path d="M46 104h60M46 94h38" stroke="rgba(244,239,226,0.28)" strokeWidth="1.4" />
         </svg>
       );
     case "machine":
       return (
         <svg viewBox="0 0 220 140" aria-hidden="true">
-          <rect x="22" y="14" width="176" height="112" rx="8" fill="none" stroke="rgba(241,236,225,0.28)" />
-          <rect x="76" y="42" width="44" height="44" rx="4" fill="rgba(229,155,94,0.25)" stroke="#e59b5e" />
-          <rect x="136" y="34" width="20" height="68" rx="3" fill="rgba(201,227,107,0.2)" stroke="#c9e36b" />
-          <rect x="38" y="34" width="20" height="68" rx="3" fill="rgba(241,236,225,0.12)" stroke="rgba(241,236,225,0.35)" />
-          <path d="M98 86v20M58 102h40M146 102h44" stroke="rgba(229,155,94,0.6)" />
-          <circle cx="98" cy="64" r="4" fill="#ffc27d" />
+          <rect x="22" y="14" width="176" height="112" rx="8" fill="none" stroke="rgba(244,239,226,0.28)" />
+          <rect x="76" y="42" width="44" height="44" rx="4" fill="rgba(92,141,255,0.2)" stroke="#5c8dff" />
+          <rect x="136" y="34" width="20" height="68" rx="3" fill="rgba(242,201,76,0.18)" stroke="#f2c94c" />
+          <rect x="38" y="34" width="20" height="68" rx="3" fill="rgba(244,239,226,0.1)" stroke="rgba(244,239,226,0.35)" />
+          <path d="M98 86v20M58 102h40M146 102h44" stroke="#5c8dff" strokeWidth="1.4" />
+          <circle cx="98" cy="64" r="4" fill="#f2c94c" />
         </svg>
       );
     case "signal":
       return (
         <svg viewBox="0 0 220 140" aria-hidden="true">
-          <path d="M14 104 C 56 104, 58 34, 98 34 S 150 94, 206 30" fill="none" stroke="url(#logSigGrad)" strokeWidth="2.2" />
           <defs>
             <linearGradient id="logSigGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#e59b5e" />
-              <stop offset="100%" stopColor="#c9e36b" />
+              <stop offset="0%" stopColor="#5c8dff" />
+              <stop offset="100%" stopColor="#f2c94c" />
             </linearGradient>
           </defs>
-          <circle cx="14" cy="104" r="4" fill="#e59b5e" />
-          <circle cx="98" cy="34" r="4" fill="#ffd29b" />
-          <circle cx="206" cy="30" r="4" fill="#c9e36b" />
-          <path d="M14 120h192" stroke="rgba(241,236,225,0.16)" strokeDasharray="2 6" />
+          <path d="M14 104 C 56 104, 58 34, 98 34 S 150 94, 206 30" fill="none" stroke="url(#logSigGrad)" strokeWidth="2.2" />
+          <circle cx="14" cy="104" r="4" fill="#5c8dff" />
+          <circle cx="98" cy="34" r="4" fill="#f4efe2" />
+          <circle cx="206" cy="30" r="4" fill="#f2c94c" />
+          <path d="M14 120h192" stroke="rgba(244,239,226,0.16)" strokeDasharray="2 6" />
         </svg>
       );
     case "atlas":
       return (
         <svg viewBox="0 0 220 140" aria-hidden="true">
-          <rect x="48" y="12" width="124" height="116" rx="4" fill="none" stroke="rgba(241,236,225,0.34)" />
-          <rect x="60" y="24" width="100" height="92" fill="none" stroke="rgba(241,236,225,0.14)" strokeDasharray="2 5" />
-          <circle cx="110" cy="70" r="28" fill="none" stroke="rgba(229,155,94,0.65)" />
-          <path d="M82 70h56M110 42v56" stroke="rgba(229,155,94,0.35)" />
-          <circle cx="110" cy="70" r="7" fill="rgba(229,155,94,0.7)" />
+          <rect x="48" y="12" width="124" height="116" rx="4" fill="none" stroke="rgba(244,239,226,0.34)" />
+          <rect x="60" y="24" width="100" height="92" fill="none" stroke="rgba(244,239,226,0.14)" strokeDasharray="2 5" />
+          <circle cx="110" cy="70" r="28" fill="none" stroke="#5c8dff" strokeWidth="1.4" />
+          <path d="M82 70h56M110 42v56" stroke="rgba(92,141,255,0.4)" />
+          <circle cx="110" cy="70" r="7" fill="#f2c94c" />
         </svg>
       );
     case "calibration":
       return (
         <svg viewBox="0 0 220 140" aria-hidden="true">
-          <circle cx="110" cy="70" r="40" fill="rgba(229,155,94,0.16)" stroke="#e59b5e" strokeWidth="1.5" />
-          <circle cx="110" cy="70" r="30" fill="none" stroke="rgba(255,194,125,0.5)" strokeDasharray="2 5" />
-          <text x="110" y="84" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="38" fill="#ffc27d">
+          <circle cx="110" cy="70" r="40" fill="rgba(201,58,34,0.22)" stroke="#e0603f" strokeWidth="1.5" />
+          <circle cx="110" cy="70" r="30" fill="none" stroke="rgba(244,239,226,0.32)" strokeDasharray="2 5" />
+          <text x="110" y="84" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="38" fill="#f4efe2">
             α
           </text>
-          <path d="M32 110h44M144 110h44" stroke="rgba(241,236,225,0.25)" />
+          <path d="M32 110h44M144 110h44" stroke="rgba(244,239,226,0.25)" />
         </svg>
       );
     case "proxima":
       return (
         <svg viewBox="0 0 220 140" aria-hidden="true">
-          <circle cx="110" cy="70" r="52" fill="none" stroke="rgba(241,236,225,0.14)" strokeDasharray="1 8" />
-          <circle cx="78" cy="64" r="3" fill="#ffd9a8" />
-          <circle cx="86" cy="70" r="2.2" fill="#ffc27d" />
-          <circle cx="148" cy="44" r="4.5" fill="#ff8f62" />
-          <circle cx="148" cy="44" r="16" fill="rgba(255,143,98,0.16)" />
-          <path d="M86 70 C 106 70, 118 52, 136 46" fill="none" stroke="rgba(255,143,98,0.4)" strokeDasharray="2 4" />
-          <circle cx="46" cy="104" r="1.5" fill="rgba(241,236,225,0.5)" />
-          <circle cx="182" cy="100" r="1.5" fill="rgba(241,236,225,0.5)" />
+          <circle cx="110" cy="70" r="52" fill="none" stroke="rgba(244,239,226,0.14)" strokeDasharray="1 8" />
+          <circle cx="78" cy="64" r="3" fill="#f4efe2" />
+          <circle cx="86" cy="70" r="2.2" fill="#f2c94c" />
+          <circle cx="148" cy="44" r="4.5" fill="#e0603f" />
+          <circle cx="148" cy="44" r="15" fill="rgba(224,96,63,0.18)" />
+          <path d="M86 70 C 106 70, 118 52, 136 46" fill="none" stroke="rgba(224,96,63,0.5)" strokeDasharray="2 4" />
+          <circle cx="46" cy="104" r="1.5" fill="rgba(244,239,226,0.5)" />
+          <circle cx="182" cy="100" r="1.5" fill="rgba(244,239,226,0.5)" />
         </svg>
       );
   }
@@ -100,18 +100,18 @@ export function LogbookView() {
       <header className="logbook-hero">
         <div className="logbook-hero-copy">
           <p className="eyebrow">
-            <span className="eyebrow-index">✦</span> THE LOGBOOK · MAKING OF THE OBSERVATORY
+            <span className="eyebrow-index">Logbook</span> Making of
           </p>
           <h1>
-            How a small observatory <em>got built.</em>
+            How this place <em>got built.</em>
           </h1>
           <p className="logbook-lede">
-            Six dated entries from the making of this gift — the brief, the machine, the signal,
-            the plates, the ritual and the star that isn&apos;t on the map. Written plainly, with
-            no invented history and no pretend screenshots.
+            Six notes from making your Christmas gift: the idea, the board, the signal, the plates,
+            the calibration and one quiet hidden star. Everything here is real — no borrowed
+            history, no pretend screenshots.
           </p>
         </div>
-        <dl className="logbook-facts" aria-label="Observatory facts">
+        <dl className="logbook-facts" aria-label="Facts about the build">
           {LOGBOOK_ARTIFACTS.map((fact) => (
             <div key={fact.label}>
               <dt>{fact.label}</dt>
@@ -157,10 +157,8 @@ export function LogbookView() {
               </div>
               {entry.artifact && (
                 <div className="log-entry-art" aria-hidden="true">
-                  <span className="corner corner-tl" />
-                  <span className="corner corner-br" />
                   <ArtifactGlyph artifact={entry.artifact} />
-                  <span className="log-entry-art-label">ARTIFACT · {entry.no}</span>
+                  <span className="log-entry-art-label">Artifact {entry.no}</span>
                 </div>
               )}
             </article>
@@ -170,21 +168,22 @@ export function LogbookView() {
 
       <footer className="logbook-end">
         <p className="eyebrow">
-          <span className="eyebrow-index">✦</span> END OF THE LOGBOOK
+          <span className="eyebrow-index">End</span> Of the logbook
         </p>
         <h2>
-          The best entry is the one <em>not written yet.</em>
+          Here&rsquo;s to the things <em>you&rsquo;ll take apart next.</em>
         </h2>
         <p>
-          This observatory was made as a Christmas gift for Jeffrey Agadia — with care, a little
-          copper, and a great deal of curiosity.
+          This site was made as a Christmas gift for Jeffrey Agadia, with care, a few late nights
+          and a great deal of curiosity. Merry Christmas, Jeffrey — here&rsquo;s to a year full of
+          good questions and better answers.
         </p>
         <div className="logbook-end-actions">
           <Link className="btn btn-primary" href="/overlord">
-            Visit the Calibration <ArrowRight size={15} aria-hidden="true" />
+            Try the Calibration <ArrowRight size={15} aria-hidden="true" />
           </Link>
           <Link className="btn btn-ghost" href="/signal">
-            Re-enter the Signal Room
+            Revisit the Signal Room
           </Link>
         </div>
       </footer>

@@ -42,22 +42,22 @@ export const SIGNAL_CHAPTERS: SignalChapter[] = [
     caption:
       "A keypress lands at the edge of the machine. The I/O controller raises an interrupt: something needs attention, now.",
     path: "Rear I/O → interrupt controller → processor",
-    marker: "REAR I/O",
+    marker: "Rear I/O",
   },
   {
     id: "fetch",
     index: "02",
     title: "Fetch",
-    subtitle: "The processor asks what happens next.",
+    subtitle: "The processor works out what happens next.",
     timeLabel: "00:04",
     startMs: 4000,
     endMs: 9000,
     focus: "cpu",
     curve: [0.16, 0.34],
     caption:
-      "The processor wakes, fetches the next instruction and decodes what it means. A few hundred gates agree on the question.",
+      "The processor wakes, fetches the next instruction and decodes it. A few hundred gates agree on the question.",
     path: "Program counter → instruction cache → decode",
-    marker: "PROCESSOR",
+    marker: "Processor",
   },
   {
     id: "route",
@@ -72,7 +72,7 @@ export const SIGNAL_CHAPTERS: SignalChapter[] = [
     caption:
       "Memory answers with the working set while the fabric routes context to the lanes that need it. Nothing travels alone.",
     path: "Processor ↔ memory ↔ chipset fabric",
-    marker: "SYSTEM MEMORY",
+    marker: "System memory",
   },
   {
     id: "persist",
@@ -87,7 +87,7 @@ export const SIGNAL_CHAPTERS: SignalChapter[] = [
     caption:
       "The result is written to NVMe storage — committed to flash so it survives the lights going out.",
     path: "Host → NVMe controller → NAND flash",
-    marker: "NVMe STORAGE",
+    marker: "NVMe storage",
   },
   {
     id: "reply",
@@ -102,7 +102,7 @@ export const SIGNAL_CHAPTERS: SignalChapter[] = [
     caption:
       "The answer leaves through the chipset and the edge of the board. One thought, end to end — and the machine is changed.",
     path: "Chipset fabric → PCIe lanes → the outside world",
-    marker: "CHIPSET FABRIC",
+    marker: "Chipset fabric",
   },
 ];
 
@@ -120,11 +120,11 @@ export function formatSignalMs(ms: number): string {
   return `00:${String(seconds).padStart(2, "0")}`;
 }
 
-/** Linear interpolation from copper to signal-lime along the path (0-1). */
+/** Linear interpolation from cobalt to highlighter yellow along the path (0-1). */
 export function signalColor(t: number): string {
   const clamped = Math.min(1, Math.max(0, t));
-  const from = [255, 194, 125];
-  const to = [201, 227, 107];
+  const from = [92, 141, 255];
+  const to = [242, 201, 76];
   const mixed = from.map((channel, index) => Math.round(channel + (to[index] - channel) * clamped));
   return `rgb(${mixed[0]}, ${mixed[1]}, ${mixed[2]})`;
 }

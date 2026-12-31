@@ -29,23 +29,23 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Alpha Centauri — A Christmas Gift for Jeffrey",
+  title: "Alpha Centauri — A Christmas gift for Jeffrey",
   description:
-    "An interactive engineering observatory built for Jeffrey Agadia, the Schema Overlord: explore a concept motherboard in real 3D, follow a simulated signal, turn the Specimen Atlas, try the console, read Daniel's note and earn the printable certificate.",
-  applicationName: "Alpha Centauri // Engineering Division",
+    "A Christmas gift from Daniel to Jeffrey Agadia: a concept motherboard you can turn and take apart, a small console, a signal to follow, six specimen plates and a sealed note.",
+  applicationName: "Alpha Centauri · Engineering Division",
   authors: [{ name: "Daniel" }],
   keywords: ["Alpha Centauri", "engineering", "3D", "motherboard", "Christmas gift"],
   openGraph: {
-    title: "Alpha Centauri — A Christmas Gift for Jeffrey",
+    title: "Alpha Centauri — A Christmas gift for Jeffrey",
     description:
-      "A small observatory for a systems mind. Turn the machine, open the note, stay curious.",
+      "A small workshop on the internet, built for Jeffrey Agadia — Schema Overlord. Christmas 2026.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0c0b",
-  colorScheme: "dark",
+  themeColor: "#f4efe2",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

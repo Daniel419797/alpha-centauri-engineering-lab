@@ -3,17 +3,17 @@
 import { useEffect, useState } from "react";
 
 const CHAPTERS = [
-  { id: "top", no: "01", label: "The Gift" },
-  { id: "machine", no: "02", label: "The Machine" },
-  { id: "signal-room", no: "03", label: "The Signal" },
-  { id: "console", no: "04", label: "The Console" },
-  { id: "note", no: "05", label: "The Note" },
+  { id: "top", no: "01", label: "Gift" },
+  { id: "machine", no: "02", label: "Machine" },
+  { id: "signal-room", no: "03", label: "Signal" },
+  { id: "console", no: "04", label: "Console" },
+  { id: "note", no: "05", label: "Note" },
   { id: "calibration", no: "06", label: "Calibration" },
 ] as const;
 
 /**
- * Editorial chapter rail: a quiet fixed index on the homepage that marks
- * which chapter is crossing the middle of the viewport.
+ * Chapter rail: a quiet fixed index on the homepage that marks which section
+ * is crossing the middle of the viewport.
  */
 export function ChapterRail() {
   const [active, setActive] = useState<string>("top");

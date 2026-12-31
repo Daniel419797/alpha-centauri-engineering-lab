@@ -21,40 +21,37 @@ function FooterStarMap() {
   return (
     <div className="footer-map">
       <svg viewBox="0 0 320 150" role="presentation" aria-hidden="true">
-        <defs>
-          <radialGradient id="mapAlphaGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#ffc27d" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#ffc27d" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="mapProximaGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#ff9a6c" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#ff9a6c" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <g fill="none" stroke="rgba(241,236,225,0.16)" strokeWidth="1">
-          <circle cx="132" cy="76" r="58" strokeDasharray="1 6" />
-          <ellipse cx="132" cy="76" rx="112" ry="42" transform="rotate(-16 132 76)" stroke="rgba(229,155,94,0.32)" />
-          <ellipse cx="132" cy="76" rx="96" ry="64" transform="rotate(24 132 76)" stroke="rgba(241,236,225,0.1)" />
+        <g fill="none" stroke="rgba(244,239,226,0.28)" strokeWidth="1">
+          <path d="M58 118 C 100 86, 150 76, 200 52" strokeDasharray="3 6" />
+          <path d="M24 34h34M24 34v22M296 116h-34M296 116v-22" stroke="rgba(244,239,226,0.22)" />
         </g>
-        <g fill="#f1ece1" opacity="0.55">
-          <circle cx="42" cy="30" r="1.1" />
-          <circle cx="274" cy="26" r="1" />
-          <circle cx="292" cy="108" r="1.2" />
-          <circle cx="36" cy="122" r="1" />
-          <circle cx="206" cy="132" r="1" />
-          <circle cx="226" cy="46" r="1.4" fill="#c9e36b" />
-          <circle cx="78" cy="96" r="1.2" />
-          <circle cx="166" cy="22" r="1" />
+        <g fill="#f4efe2">
+          <circle cx="200" cy="52" r="2.6" />
+          <circle cx="212" cy="46" r="2" opacity="0.75" />
+          <circle cx="78" cy="30" r="1.2" opacity="0.5" />
+          <circle cx="278" cy="94" r="1.2" opacity="0.45" />
+          <circle cx="150" cy="124" r="1" opacity="0.4" />
+          <circle cx="38" cy="92" r="1" opacity="0.4" />
         </g>
-        <circle cx="132" cy="76" r="22" fill="url(#mapAlphaGlow)" />
-        <circle cx="132" cy="76" r="3" fill="#ffc27d" />
-        <text x="142" y="72" fill="rgba(241,236,225,0.6)" fontFamily="var(--font-mono), monospace" fontSize="7" letterSpacing="1.6">
-          α CENTAURI
+        <text
+          x="224"
+          y="56"
+          fill="rgba(244,239,226,0.72)"
+          fontFamily="var(--font-sans), sans-serif"
+          fontSize="10"
+          fontWeight="600"
+        >
+          α Centauri
         </text>
-        <text x="142" y="84" fill="rgba(241,236,225,0.34)" fontFamily="var(--font-mono), monospace" fontSize="6" letterSpacing="1.2">
-          A · B · 4.37 LY
+        <text
+          x="224"
+          y="70"
+          fill="rgba(244,239,226,0.48)"
+          fontFamily="var(--font-sans), sans-serif"
+          fontSize="8.5"
+        >
+          A · B · 4.37 light-years
         </text>
-        <circle cx="257" cy="44" r="12" fill="url(#mapProximaGlow)" />
       </svg>
       <Link
         className="proxima-star"
@@ -79,13 +76,12 @@ export function SiteFooter() {
               α
             </span>
             <span className="wordmark-text">
-              ALPHA CENTAURI
-              <small>ENGINEERING DIVISION</small>
+              Alpha Centauri
+              <small>Engineering Division</small>
             </span>
           </Link>
           <p className="footer-note">
-            Made by Daniel <span aria-hidden="true">·</span> Christmas 2026{" "}
-            <span aria-hidden="true">·</span> with care and a little copper
+            Made by Daniel <span aria-hidden="true">·</span> Christmas 2026
           </p>
           <Link className="footer-top" href="/#top">
             Back to top <ArrowUp size={13} aria-hidden="true" />
@@ -93,8 +89,8 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-grid">
-          <nav className="footer-col" aria-label="Observatory pages">
-            <p className="mono-label">Explore</p>
+          <nav className="footer-col" aria-label="Pages">
+            <p className="mono-label">Pages</p>
             <ul>
               {EXPLORE_LINKS.map((link) => (
                 <li key={link.href}>
@@ -104,8 +100,8 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav className="footer-col" aria-label="Further in">
-            <p className="mono-label">Further in</p>
+          <nav className="footer-col" aria-label="More">
+            <p className="mono-label">More</p>
             <ul>
               {FURTHER_LINKS.map((link) => (
                 <li key={link.href}>
@@ -121,30 +117,33 @@ export function SiteFooter() {
           </nav>
 
           <div className="footer-col footer-col-map">
-            <p className="mono-label">Star map · AC-2026-1225</p>
+            <p className="mono-label">Star map</p>
             <FooterStarMap />
-            <p className="footer-col-note">A small star chart for the neighborhood. Look closely.</p>
+            <p className="footer-col-note">
+              Alpha Centauri has a third neighbour most maps leave out. Look closely.
+            </p>
           </div>
 
           <div className="footer-col footer-col-ambient">
-            <p className="mono-label">Atmosphere</p>
+            <p className="mono-label">Ambient sound</p>
             <AmbientSound />
             <p className="footer-col-note">
-              Off by default. A little fan hum and relay clicks, synthesized in your browser.
+              Off by default. A little fan hum and the odd relay click, made with the Web Audio
+              API in your browser.
             </p>
           </div>
         </div>
 
         <div className="footer-base">
           <p className="footer-fine">
-            A personal gift, not a product. The 3D machine is a conceptual model and all activity
-            shown on this site — workload, signal and calibration — is an illustrative simulation;
-            no hardware is measured or monitored, and nothing leaves your browser.
+            A personal gift, not a product. The 3D machine is a conceptual model and everything it
+            does — workload, signal and calibration — is an illustrative simulation; no hardware is
+            measured or monitored, and nothing leaves your browser.
           </p>
           <p className="footer-serial">
-            α-CENTAURI · AC-2026-1225
-            <span>CHRISTMAS 2026</span>
-            <span>ONE OF ONE</span>
+            α-Centauri · AC-2026-1225
+            <span>Christmas 2026</span>
+            <span>One of one</span>
           </p>
         </div>
       </div>

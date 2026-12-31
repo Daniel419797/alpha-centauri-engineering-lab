@@ -31,36 +31,36 @@ export default function Home() {
             <div className="console-grid">
               <Reveal className="console-intro">
                 <p className="eyebrow">
-                  <span className="eyebrow-index">02</span> THE CONSOLE
+                  <span className="eyebrow-index">04</span> The console
                 </p>
                 <h2 id="console-title">
-                  Ask the <em>machine.</em>
+                  A terminal for <em>this page.</em>
                 </h2>
                 <p className="console-lede">
-                  A small, real terminal that lives in this page. Type a command, press
-                  Enter, and see what the observatory has to say. Not sure where to start?
-                  Try one of these — Tab completes, ↑ recalls history.
+                  A little terminal that lives right here in the page. It knows a handful of
+                  commands about your machine and your gift — type one below, or press Tab to
+                  finish a word and the up arrow to bring back what you typed before.
                 </p>
                 <ul className="console-tips">
                   <li>
                     <code>system.scan</code>
-                    <span>Overview of the concept machine</span>
+                    <span>What&rsquo;s on the board</span>
                   </li>
                   <li>
                     <code>hardware.inspect</code>
-                    <span>Rich specimen cards for all six parts</span>
+                    <span>Notes on all six parts</span>
                   </li>
                   <li>
                     <code>overlord</code>
-                    <span>Check — or begin — the Overlord&apos;s Calibration</span>
+                    <span>How your certificate is coming along</span>
                   </li>
                   <li>
                     <code>signal</code>
-                    <span>Open the Signal Room, chapter by chapter</span>
+                    <span>Open the Signal Room</span>
                   </li>
                 </ul>
                 <p className="console-fine">
-                  This console runs locally in your browser. Nothing is sent anywhere.
+                  Everything stays in this tab. Nothing is sent anywhere.
                 </p>
               </Reveal>
               <Reveal delay={110}>
@@ -71,7 +71,7 @@ export default function Home() {
               index="05"
               title="A note from Daniel"
               href="#note"
-              blurb="Sealed, stamped, and waiting — one wax seal away."
+              blurb="A letter I wrote for you, sealed in wax."
             />
           </div>
         </section>

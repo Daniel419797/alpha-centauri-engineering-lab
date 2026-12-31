@@ -50,7 +50,7 @@ function TeaseContents({ reducedMotion }: { reducedMotion: boolean }) {
           <Lightformer
             form="rect"
             intensity={4.6}
-            color="#fff0da"
+            color="#f4efe2"
             position={[0, 6, 0]}
             rotation-x={Math.PI / 2}
             scale={[14, 9, 1]}
@@ -58,7 +58,7 @@ function TeaseContents({ reducedMotion }: { reducedMotion: boolean }) {
           <Lightformer
             form="rect"
             intensity={2.1}
-            color="#ffc48a"
+            color="#f2c94c"
             position={[-9, 2, 2]}
             rotation-y={Math.PI / 2}
             scale={[7, 5, 1]}
@@ -66,17 +66,17 @@ function TeaseContents({ reducedMotion }: { reducedMotion: boolean }) {
           <Lightformer
             form="rect"
             intensity={2.6}
-            color="#9cc0dd"
+            color="#5c8dff"
             position={[9, 3, -4]}
             rotation-y={-Math.PI / 2}
             scale={[7, 6, 1]}
           />
         </group>
       </Environment>
-      <ambientLight intensity={0.36} color="#cbd8d1" />
-      <directionalLight position={[-7, 12, 8]} intensity={2.2} color="#ffe6cb" />
-      <directionalLight position={[9, 6, -7]} intensity={0.8} color="#8fb6d6" />
-      <fog attach="fog" args={["#0b100d", 24, 44]} />
+      <ambientLight intensity={0.36} color="#d8d2c4" />
+      <directionalLight position={[-7, 12, 8]} intensity={2.2} color="#f4efe2" />
+      <directionalLight position={[9, 6, -7]} intensity={0.8} color="#5c8dff" />
+      <fog attach="fog" args={["#f4efe2", 26, 48]} />
       <Board />
       <CpuModel {...shared} />
       <RamModel {...shared} />

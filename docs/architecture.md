@@ -211,3 +211,77 @@ and the console.
   boundary; if 3D chunk weight/FPS regresses on physical devices, simplify `SignalScene`
   first. AI image generation was unavailable in this environment, so approved concept boards
   are local HTML/CSS; visuals in-app are procedural code, keeping the no-external-assets rule.
+
+## Editorial overhaul and GitHub Pages mirror (task `editorial-overhaul-pages-mirror`)
+
+### What changed and why
+
+- **Visual system (ADR-8, ADR-10):** `app/globals.css` was replaced with a token-driven
+  paper-and-ink stylesheet (~5,160 lines / ~102 KB) using warm paper `#f4efe2`, light paper
+  `#fbf7ee`, deep paper `#eae2cf`, ink `#1a1813`, cobalt `#2547d0` (scene accent `#5c8dff`),
+  vermilion `#c93a22`, highlighter `#f2c94c` and dark ink panels `#141310` for 3D stages,
+  the console and the footer. The old orbit emblem, radial glows, film grain, gridlines,
+  drafting corners, brass gauges, star-chart interstitial, mono all-caps kickers and
+  decorative FIG/PLATE chrome were removed. Instrument Serif (upright) is display type,
+  Manrope is body/UI, JetBrains Mono is limited to code/terminal/data. 3D scene materials
+  and HUD constants were remapped to the same palette.
+- **Copy:** all routes, components, console responses, metadata, footer and hidden-page
+  copy were rewritten in a plain, specific, dry-humoured editorial voice. Identity strings
+  (Jeffrey Agadia / Schema Overlord, Alpha Centauri Engineering Division, Christmas 2026)
+  and Daniel's letter text are unchanged.
+- **Structure and behaviour:** route map, semantic class contracts, state machines, storage
+  keys, dynamic 3D imports, WebGL fallbacks, reduced-motion alternatives, print styles,
+  keyboard/focus handling and no-external-request invariants are unchanged. Markup for
+  deleted ornaments (orbit SVGs, star sky, drafting corners, certificate orbit) was removed.
+
+### Hosting topology and delivery
+
+| Surface | Build | Output | Served from |
+|---|---|---|---|
+| Vercel project (kept live) | `npm run build` / `next build` | `.next/` | Vercel edge/Node hosting |
+| GitHub Pages mirror | `npm run build:pages` (`GITHUB_PAGES=true`) | `out/` + `out/.nojekyll` | GitHub Pages project subpath `/alpha-centauri-engineering-lab/` |
+
+- `next.config.ts` keeps `NEXT_DIST_DIR` support for verification builds and enables
+  `output: "export"`, `basePath` (`/alpha-centauri-engineering-lab`, override
+  `PAGES_BASE_PATH`), `trailingSlash: true`, `images.unoptimized` only when
+  `GITHUB_PAGES=true`. Normal production starts (`next start`) remain unchanged.
+- `scripts/build-pages.mjs` is a cross-shell wrapper around `next build` plus `.nojekyll`
+  creation. It sets any existing production `.next` build aside and restores it afterward,
+  so `npm run build:pages` can run between `npm run build` and `next start`/Playwright
+  without breaking the server build. `.github/workflows/deploy-pages.yml` runs on pushes to
+  `main` and manual dispatch with `pages: write`/`id-token: write`, building with Node 22
+  and deploying via the official Pages actions.
+- **Why GitHub Pages:** the public Vercel hostname resolved to healthy edge addresses from
+  public resolvers, but some networks (including this PC's router) resolved stale addresses
+  and timed out. A static mirror on GitHub Pages gives visitors a second, independent URL
+  without changing the application architecture or adding cost. The local hosts-file
+  workaround is temporary and is removed once the mirror is verified.
+
+### Verification strategy for this task
+
+- `tests/gift.spec.ts` and `tests/observatory.spec.ts` were updated for the new copy and
+  markup while retaining identity, simulated-data, no-external-request, keyboard, 390px,
+  reduced-motion, print and WebGL fallback assertions.
+- `tests/pages-mirror.spec.ts` serves `out/` under `/alpha-centauri-engineering-lab/` like
+  GitHub Pages and checks all routes, prefixed `_next` assets, `.nojekyll`, 404 handling
+  and a real browser pass with zero failed or external requests. It expects `npm run
+  build:pages` to have been run before the suite.
+- Visual review covers 1440px, 390px, print media and reduced motion, with captures in
+  `test-results/visual/`.
+
+### Tradeoffs, risks and reassessment triggers
+
+- **Two hosting targets:** Vercel and GitHub Pages remain live. Both serve the same tree;
+  if Vercel's platform build ever diverges, the Pages workflow is the canonical static
+  output. If maintaining two targets stops being useful, removing the Vercel project needs
+  no code change.
+- **Subpath coupling:** the Pages export depends on `basePath` being applied to every
+  internal link and asset. The smoke test guards this; custom domains or a root user-site
+  deployment only need `PAGES_BASE_PATH` set to the new path (or `""` for root).
+- **One-frame/SEO duplication:** the mirror is a static snapshot; no canonical URL
+  rewriting is added beyond Next's metadata. GitHub Pages returns `404.html` with HTTP 404
+  for unknown paths; Vercel keeps server-side 404 status.
+- **CSS size:** the rewritten stylesheet is ~102 KB uncompressed (about 16–18 KB gzipped
+  by the build's asset serving), reasonable for an image-free site with many static pages
+  and self-hosted fonts; if it grows past ~150 KB, split page-specific sections into CSS
+  modules. Reassess after the visual review if any helper rules remain unused.
