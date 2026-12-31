@@ -3,6 +3,7 @@ node_modules/
 .next-verify/
 .next-pages/
 .next.server-backup/
+.next-*.server-backup/
 .vercel/
 out/
 build/

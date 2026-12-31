@@ -107,7 +107,7 @@ export function LogbookView() {
           </h1>
           <p className="logbook-lede">
             Six notes from making your Christmas gift: the idea, the board, the signal, the plates,
-            the calibration and one quiet hidden star. Everything here is real — no borrowed
+            the calibration and one quiet hidden star. Everything here is real, with no borrowed
             history, no pretend screenshots.
           </p>
         </div>
@@ -175,7 +175,7 @@ export function LogbookView() {
         </h2>
         <p>
           This site was made as a Christmas gift for Jeffrey Agadia, with care, a few late nights
-          and a great deal of curiosity. Merry Christmas, Jeffrey — here&rsquo;s to a year full of
+          and a great deal of curiosity. Merry Christmas, Jeffrey. Here&rsquo;s to a year full of
           good questions and better answers.
         </p>
         <div className="logbook-end-actions">

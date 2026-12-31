@@ -212,7 +212,7 @@ export function CalibrationView() {
           </h1>
           <p className="cal-lede">
             A machine is never finished, only tuned. Set the clock, balance the fabric, then press
-            the wax seal — and this page will draw up your certificate as Schema Overlord.
+            the wax seal, and this page will draw up your certificate as Schema Overlord.
           </p>
 
           <div className="cal-progress" role="status" aria-live="polite">
@@ -267,7 +267,7 @@ export function CalibrationView() {
                 />
                 <div className="dial-scale" aria-hidden="true">
                   <span>{CLOCK_INSTRUMENT.min}</span>
-                  <span>target band · 70–74</span>
+                  <span>target band · 70-74</span>
                   <span>{CLOCK_INSTRUMENT.max}</span>
                 </div>
               </div>
@@ -323,7 +323,7 @@ export function CalibrationView() {
                 />
                 <div className="dial-scale" aria-hidden="true">
                   <span>0</span>
-                  <span>target band · 47–53</span>
+                  <span>target band · 47-53</span>
                   <span>100</span>
                 </div>
               </div>
@@ -382,7 +382,7 @@ export function CalibrationView() {
                         ? "Schema sealed"
                         : instrumentsReady
                           ? "Press and hold to seal the schema"
-                          : "Seal the schema — tune both instruments first"
+                          : "Seal the schema: tune both instruments first"
                     }
                   >
                     <span className="cal-seal-wax" aria-hidden="true">
@@ -411,7 +411,7 @@ export function CalibrationView() {
           </ol>
 
           <p className="cal-fine">
-            A small ritual, just for you — saved only in this browser. The instruments are
+            A small ritual, just for you, saved only in this browser. The instruments are
             simulated; nothing here measures hardware.
           </p>
         </div>

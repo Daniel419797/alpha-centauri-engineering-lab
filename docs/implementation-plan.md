@@ -28,3 +28,23 @@ Each milestone is a vertical slice with an observable result and its own verific
 - Optionally add real touch-device checks and a mid-range laptop FPS check.
 - Optional future ideas from the brief: real GLB assets behind the same `HardwareId`
   contract, deep links to parts, ambient audio.
+
+## Hardware realism, Full build view and release hygiene (`hardware-realism-full-build`)
+
+| Milestone | User-visible outcome | Requirements | Verification | Status |
+|---|---|---|---|---|
+| H1 References and dossier | 12 credited, openly licensed hardware photos stored locally and mapped to modelled details in `docs/research/hardware-realism.md` | FR-1 | Dossier review | Complete |
+| H2 Scene primitives and textures | Shared Selectable/useLift/useGlow/Instances/Capacitor helpers and expanded procedural PCB/decal textures | FR-2, FR-3, NFR-1, NFR-4 | lint, typecheck | Complete |
+| H3 Detailed board and parts | Rebuilt motherboard and six component models with realistic proportion, labels and small hardware | FR-2, FR-3, NFR-1 | Visual captures + browser journeys | Complete |
+| H4 Full build view | Third "Full build" view mounting the selectable board in a detailed showcase tower with fans, cooler, vertical GPU, shroud and cables | FR-4, NFR-1, NFR-2 | Full build browser journeys, mobile, reduced motion, fallback | Complete |
+| H5 Copy and release guards | Live source free of em/en dashes; release records current; repair packets resolved; guard scripts in `verify` | FR-5, FR-6 | `check:copy`, `check:docs`, docs review | Complete |
+| H6 Final verification and mirror | Full gate suite, independent evaluation, commit/push `main`, republish `out/` to `gh-pages`, public mirror smoke | FR-7, FR-8 | Harness Evaluate + public URL checks | In verification |
+
+### Risks and mitigations
+
+| Item | Impact | Mitigation | Status |
+|---|---|---|---|
+| Tower geometry adds software-WebGL render cost | Slower screenshots/frame rate on SwiftShader | Tower only mounts in tower mode; instancing/merged geometry; DPR cap; verify timings in Playwright | Monitoring |
+| RoundedBox radius larger than half thickness | Broken/inverted geometry | Audited all RoundedBox calls and clamped radii below half minimum dimension | Resolved |
+| Em/en dash regressions | Copy audit drift | `npm run check:copy` wired into `verify` and contract | Resolved |
+| Stale release records | Handoff/ops drift | `npm run check:docs` wired into `verify` and contract | Resolved |

@@ -25,7 +25,7 @@ export function CalibrationPointer() {
           </h2>
           <p>
             Before you go: set the clock, balance the fabric, then press the wax seal until it sets.
-            Do all three and your certificate as Schema Overlord is ready — signed by Daniel and
+            Do all three and your certificate as Schema Overlord is ready, signed by Daniel and
             made to be printed.
           </p>
         </div>

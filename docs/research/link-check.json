@@ -1,0 +1,1998 @@
+{
+  "checkedAt": "2026-12-31T01:34:11.331Z",
+  "summary": {
+    "urls": 211,
+    "ok": 178,
+    "bot-walled": 32,
+    "error": 1
+  },
+  "results": {
+    "https://a24films.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://a24films.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-03-flagship",
+        "purpose-32-entertainment"
+      ]
+    },
+    "https://activetheory.net/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://activetheory.net/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-13-agency"
+      ]
+    },
+    "https://agencewagner.com/webdesigns/examples/Claymorphism.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://agencewagner.com/webdesigns/examples/Claymorphism.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-claymorphism"
+      ]
+    },
+    "https://amplitude.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://amplitude.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-08-tabbed-panel"
+      ]
+    },
+    "https://asana.com/product": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://asana.com/product",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-02-signup-hero"
+      ]
+    },
+    "https://atlassian.design/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://atlassian.design/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-flat-material"
+      ]
+    },
+    "https://balsamiq.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://balsamiq.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-sketch"
+      ]
+    },
+    "https://bandcamp.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://bandcamp.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-31-music"
+      ]
+    },
+    "https://bauhaus-dessau.de/en/welcome/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://bauhaus-dessau.de/en/welcome/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-bauhaus"
+      ]
+    },
+    "https://baymard.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://baymard.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-01-ecommerce"
+      ]
+    },
+    "https://better-design.com/blog/website-layout": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://better-design.com/blog/website-layout",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-01-centred",
+        "layout-02-signup-hero",
+        "layout-03-split-hero",
+        "layout-04-full-bleed",
+        "layout-06-three-column",
+        "layout-12-two-up-offer",
+        "source"
+      ]
+    },
+    "https://big.dk/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://big.dk/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-23-architecture"
+      ]
+    },
+    "https://brittanychiang.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://brittanychiang.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-12-portfolio"
+      ]
+    },
+    "https://brutalistwebsites.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://brutalistwebsites.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-brutalism"
+      ]
+    },
+    "https://cal.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://cal.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-29-booking"
+      ]
+    },
+    "https://calendly.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://calendly.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-29-booking"
+      ]
+    },
+    "https://candidtools.com/blog/web-design-styles": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://candidtools.com/blog/web-design-styles",
+      "contentType": "application/xml",
+      "usedBy": [
+        "source"
+      ]
+    },
+    "https://carbondesignsystem.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.carbondesignsystem.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-flat-material"
+      ]
+    },
+    "https://carrd.co/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://carrd.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-36-creator-commerce"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/Bento_Grid.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/Bento_Grid.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-bento"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/Cyberpunk.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/Cyberpunk.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-cyberpunk"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/Ethereal.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/Ethereal.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-ethereal"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/Hand_Drawn.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/Hand_Drawn.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-sketch"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/International_Typographic_Style.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/International_Typographic_Style.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-swiss"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/Maximalism.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/Maximalism.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-maximalism"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/Minimalism.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/Minimalism.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-minimalism"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/Scrapbook.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/Scrapbook.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-scrapbook"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/Surrealism.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/Surrealism.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-surrealism"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/Synthwave.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/Synthwave.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-synthwave"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/Victorian.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/Victorian.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-victorian"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/Wabi-Sabi.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/Wabi-Sabi.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-wabi-sabi"
+      ]
+    },
+    "https://chrislemke.github.io/website_designs/examples/Y2K_Futurism.html": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://chrislemke.github.io/website_designs/examples/Y2K_Futurism.html",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-y2k"
+      ]
+    },
+    "https://config.figma.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://config.figma.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-24-events"
+      ]
+    },
+    "https://craigmod.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://craigmod.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-26-blog"
+      ]
+    },
+    "https://deepmind.google/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://deepmind.google/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-07-research-lab"
+      ]
+    },
+    "https://design-system.service.gov.uk/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://design-system.service.gov.uk/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-flat-material",
+        "purpose-09-docs",
+        "purpose-18-government"
+      ]
+    },
+    "https://designsystem.digital.gov/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://designsystem.digital.gov/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-18-government"
+      ]
+    },
+    "https://developer.mozilla.org/en-US/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://developer.mozilla.org/en-US/",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-10-sidebar-content",
+        "layout-11-dense-index",
+        "purpose-09-docs"
+      ]
+    },
+    "https://digital.gov/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://digital.gov/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-18-government"
+      ]
+    },
+    "https://docs.stripe.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://docs.stripe.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-08-devtools",
+        "purpose-09-docs"
+      ]
+    },
+    "https://docs.stripe.com/payments": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://docs.stripe.com/payments",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-10-sidebar-content"
+      ]
+    },
+    "https://dribbble.com/": {
+      "status": 202,
+      "state": "ok",
+      "finalUrl": "https://dribbble.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://ecal.ch/en/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://ecal.ch/en/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-swiss"
+      ]
+    },
+    "https://ethereum.org/en/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://ethereum.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-35-web3"
+      ]
+    },
+    "https://ethereum.org/en/developers/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://ethereum.org/developers/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-35-web3"
+      ]
+    },
+    "https://excalidraw.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://excalidraw.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-sketch"
+      ]
+    },
+    "https://fieldnotesbrand.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://fieldnotesbrand.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-print"
+      ]
+    },
+    "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-swiss",
+        "style-editorial",
+        "style-neobrutalism",
+        "style-glassmorphism",
+        "style-neumorphism",
+        "style-claymorphism",
+        "style-bento",
+        "style-luxury",
+        "style-scrapbook",
+        "style-surrealism",
+        "style-y2k",
+        "style-cybercore",
+        "style-synthwave",
+        "style-cyberpunk",
+        "style-pixel",
+        "style-sketch",
+        "style-wabi-sabi",
+        "style-bohemian",
+        "style-ethereal",
+        "style-victorian",
+        "style-bauhaus",
+        "source"
+      ]
+    },
+    "https://ghost.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://ghost.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-28-membership"
+      ]
+    },
+    "https://ghostty.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://ghostty.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-terminal"
+      ]
+    },
+    "https://github.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://github.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-terminal",
+        "purpose-08-devtools"
+      ]
+    },
+    "https://github.com/arwes/arwes": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://github.com/arwes/arwes",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-cyberpunk"
+      ]
+    },
+    "https://godly.website/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://recent.design/?ref=godly",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://godrichstory.com/en/posts/claymorphism-landing/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://godrichstory.com/en/posts/claymorphism-landing/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-claymorphism"
+      ]
+    },
+    "https://godrichstory.com/en/posts/y2k-chrome-holographic-landing/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://godrichstory.com/en/posts/y2k-chrome-holographic-landing/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-y2k"
+      ]
+    },
+    "https://gumroad.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://gumroad.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-neobrutalism",
+        "style-playful-chaos",
+        "purpose-36-creator-commerce"
+      ]
+    },
+    "https://hendricksgin.com/": {
+      "status": 429,
+      "state": "bot-walled",
+      "finalUrl": "https://hendricksgin.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-victorian"
+      ]
+    },
+    "https://herotrap.neocities.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://herotrap.neocities.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-cybercore"
+      ]
+    },
+    "https://httpster.net/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://httpster.net/",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://hype4.academy/tools/glassmorphism-generator": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://hype4.academy/tools/glassmorphism-generator",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-glassmorphism"
+      ]
+    },
+    "https://ko-fi.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://ko-fi.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-36-creator-commerce"
+      ]
+    },
+    "https://land-book.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://land-book.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://letterformarchive.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://letterformarchive.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-print"
+      ]
+    },
+    "https://linear.app/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://linear.app/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-bento",
+        "style-dark-tech",
+        "layout-05-hero-above-product",
+        "purpose-04-saas",
+        "purpose-37-workspace"
+      ]
+    },
+    "https://linear.app/customers": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://linear.app/customers",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-11-dense-index"
+      ]
+    },
+    "https://m3.material.io/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://m3.material.io/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-flat-material"
+      ]
+    },
+    "https://maggieappleton.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://maggieappleton.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-26-blog"
+      ]
+    },
+    "https://mercury.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://mercury.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-04-full-bleed",
+        "purpose-05-fintech"
+      ]
+    },
+    "https://minick.studio/styles": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://minick.studio/styles",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-claymorphism",
+        "source"
+      ]
+    },
+    "https://minimal.gallery/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://minimal.gallery/",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://mistral.ai/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://mistral.ai/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-dark-tech",
+        "purpose-06-ai-product"
+      ]
+    },
+    "https://mobbin.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://mobbin.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://mubi.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://mubi.com/en/ng",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-32-entertainment"
+      ]
+    },
+    "https://museum.lingscars.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://museum.lingscars.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-maximalism"
+      ]
+    },
+    "https://neobrutalism.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://neobrutalism.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-neobrutalism"
+      ]
+    },
+    "https://neocities.org/browse?tag=cybercore": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://neocities.org/browse?tag=cybercore",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-cybercore"
+      ]
+    },
+    "https://neumorphism.io/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://neumorphism.io/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-neumorphism"
+      ]
+    },
+    "https://news.ycombinator.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://news.ycombinator.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-27-community"
+      ]
+    },
+    "https://noma.dk/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://noma.dk/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-21-restaurant"
+      ]
+    },
+    "https://nostalgic-css.github.io/NES.css/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://nostalgic-css.github.io/NES.css/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-pixel"
+      ]
+    },
+    "https://observablehq.com/": {
+      "status": 429,
+      "state": "bot-walled",
+      "finalUrl": "https://observablehq.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-10-dashboard",
+        "purpose-11-data-journalism"
+      ]
+    },
+    "https://onepagelove.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://onepagelove.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://onepagelove.com/style/glassmorphism": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://onepagelove.com/style/glassmorphism",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-glassmorphism"
+      ]
+    },
+    "https://ourworldindata.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://ourworldindata.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-11-data-journalism"
+      ]
+    },
+    "https://palettedesk.com/en/styles/y2k": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://palettedesk.com/en/styles/y2k",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-y2k"
+      ]
+    },
+    "https://pbskids.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://pbskids.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-17-kids"
+      ]
+    },
+    "https://plank-scrapbook.webflow.io/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://plank-scrapbook.webflow.io/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-scrapbook"
+      ]
+    },
+    "https://play.grafana.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://play.grafana.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-10-dashboard"
+      ]
+    },
+    "https://ploy.ai/blog/linear-landing-page-breakdown": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://ploy.ai/blog/linear-landing-page-breakdown",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-05-hero-above-product"
+      ]
+    },
+    "https://ploy.ai/blog/website-layout-examples": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://ploy.ai/blog/website-layout-examples",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-01-centred",
+        "layout-02-signup-hero",
+        "layout-03-split-hero",
+        "layout-04-full-bleed",
+        "layout-05-hero-above-product",
+        "layout-06-three-column",
+        "layout-07-mixed-card-grid",
+        "layout-08-tabbed-panel",
+        "layout-09-directory-filters",
+        "layout-10-sidebar-content",
+        "layout-11-dense-index",
+        "layout-12-two-up-offer",
+        "source"
+      ]
+    },
+    "https://poolsuite.net/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://poolsuite.net/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-synthwave",
+        "purpose-31-music"
+      ]
+    },
+    "https://pudding.cool/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://pudding.cool/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-11-data-journalism"
+      ]
+    },
+    "https://recent.design/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://recent.design/",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://remember.style/neumorphism": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://remember.style/neumorphism",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-neumorphism"
+      ]
+    },
+    "https://retool.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://retool.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-10-dashboard"
+      ]
+    },
+    "https://saheer.online/insights/types-of-website-design": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.saheer.online/insights/types-of-website-design",
+      "contentType": "text/html",
+      "usedBy": [
+        "source"
+      ]
+    },
+    "https://scratch.mit.edu/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://scratch.mit.edu/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-17-kids"
+      ]
+    },
+    "https://slack.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://slack.com/intl/en-gb/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-04-saas",
+        "purpose-37-workspace"
+      ]
+    },
+    "https://soundcloud.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://soundcloud.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-31-music"
+      ]
+    },
+    "https://stripe.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://stripe.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-04-saas",
+        "purpose-05-fintech"
+      ]
+    },
+    "https://substack.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://substack.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-28-membership"
+      ]
+    },
+    "https://supabase.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://supabase.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-06-three-column",
+        "purpose-08-devtools"
+      ]
+    },
+    "https://thegentlewoman.co.uk/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://thegentlewoman.co.uk/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-editorial",
+        "layout-13-magazine"
+      ]
+    },
+    "https://themodernhouse.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://themodernhouse.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-22-realestate"
+      ]
+    },
+    "https://unicodeangel.neocities.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://unicodeangel.neocities.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-cybercore"
+      ]
+    },
+    "https://uniswap.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://app.uniswap.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-35-web3"
+      ]
+    },
+    "https://unsplash.com/": {
+      "status": 401,
+      "state": "bot-walled",
+      "finalUrl": "https://unsplash.com/.within.website?redir=%2F",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-30-marketplace"
+      ]
+    },
+    "https://vercel.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://vercel.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-dark-tech",
+        "purpose-08-devtools"
+      ]
+    },
+    "https://webflow.com/made-in-webflow": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://webflow.com/made-in-webflow",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://webflow.com/made-in-webflow/website/retro-racer": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://webflow.com/made-in-webflow/website/retro-racer",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-synthwave"
+      ]
+    },
+    "https://websummit.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://websummit.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-24-events"
+      ]
+    },
+    "https://www.aesop.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.aesop.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-minimalism"
+      ]
+    },
+    "https://www.airbnb.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.airbnb.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-20-travel"
+      ]
+    },
+    "https://www.aman.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.aman.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-luxury",
+        "purpose-20-travel"
+      ]
+    },
+    "https://www.anthropic.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.anthropic.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-06-ai-product",
+        "purpose-07-research-lab"
+      ]
+    },
+    "https://www.apple.com/mac-mini/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.apple.com/mac-mini/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-bento",
+        "layout-07-mixed-card-grid"
+      ]
+    },
+    "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-glassmorphism"
+      ]
+    },
+    "https://www.archdaily.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.archdaily.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-23-architecture"
+      ]
+    },
+    "https://www.are.na/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.are.na/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-27-community",
+        "purpose-30-marketplace"
+      ]
+    },
+    "https://www.awwwards.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.awwwards.com/",
+      "contentType": "text/plain",
+      "usedBy": [
+        "layout-09-directory-filters",
+        "purpose-12-portfolio",
+        "purpose-30-marketplace",
+        "gallery"
+      ]
+    },
+    "https://www.awwwards.com/websites/sites_of_the_day/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.awwwards.com/websites/sites_of_the_day/",
+      "contentType": "text/plain",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://www.axel-vervoordt.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.axel-vervoordt.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-wabi-sabi"
+      ]
+    },
+    "https://www.bauhaus.de/en/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.bauhaus.de/en/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-bauhaus"
+      ]
+    },
+    "https://www.bbc.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.bbc.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-25-news"
+      ]
+    },
+    "https://www.beautiful-imperfections.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.beautiful-imperfections.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-wabi-sabi"
+      ]
+    },
+    "https://www.behance.net/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.behance.net/",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://www.belmond.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.belmond.com/en",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-20-travel"
+      ]
+    },
+    "https://www.berkshirehathaway.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.berkshirehathaway.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-brutalism"
+      ]
+    },
+    "https://www.bluehillfarm.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://bluehillfarm.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-21-restaurant"
+      ]
+    },
+    "https://www.brex.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.brex.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-03-split-hero",
+        "purpose-05-fintech"
+      ]
+    },
+    "https://www.cameronsworld.net/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.cameronsworld.net/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-maximalism"
+      ]
+    },
+    "https://www.charitywater.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.charitywater.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-15-nonprofit"
+      ]
+    },
+    "https://www.coursera.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.coursera.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-16-education"
+      ]
+    },
+    "https://www.craigslist.org/about/sites": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.craigslist.org/about/sites",
+      "contentType": "",
+      "usedBy": [
+        "style-brutalism"
+      ]
+    },
+    "https://www.criterion.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.criterion.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-32-entertainment"
+      ]
+    },
+    "https://www.cyberpunk.net/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.cyberpunk.net/ng/en/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-cyberpunk"
+      ]
+    },
+    "https://www.dior.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.dior.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-luxury",
+        "purpose-02-fashion-beauty",
+        "purpose-03-flagship"
+      ]
+    },
+    "https://www.discourse.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.discourse.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-27-community"
+      ]
+    },
+    "https://www.dixonbaxi.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.dixonbaxi.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-13-agency"
+      ]
+    },
+    "https://www.donorschoose.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.donorschoose.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-15-nonprofit"
+      ]
+    },
+    "https://www.duolingo.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.duolingo.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-16-education",
+        "purpose-17-kids"
+      ]
+    },
+    "https://www.ecosia.org/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.ecosia.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-34-sustainability"
+      ]
+    },
+    "https://www.edx.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.edx.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-16-education"
+      ]
+    },
+    "https://www.elevenmadisonpark.com/": {
+      "status": 0,
+      "state": "error",
+      "finalUrl": "https://www.elevenmadisonpark.com/",
+      "error": "UND_ERR_CONNECT_TIMEOUT",
+      "usedBy": [
+        "purpose-21-restaurant"
+      ],
+      "note": "Returned HTTP 200 on the first pass; timed out on the recheck."
+    },
+    "https://www.etsy.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.etsy.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-30-marketplace"
+      ]
+    },
+    "https://www.fosterandpartners.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.fosterandpartners.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-23-architecture"
+      ]
+    },
+    "https://www.freepeople.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.freepeople.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-bohemian",
+        "purpose-02-fashion-beauty"
+      ]
+    },
+    "https://www.glossier.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.glossier.com/en-ng",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-01-ecommerce",
+        "purpose-02-fashion-beauty"
+      ]
+    },
+    "https://www.gov.uk/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.gov.uk/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-18-government"
+      ]
+    },
+    "https://www.greenpeace.org/international/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.greenpeace.org/international/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-34-sustainability"
+      ]
+    },
+    "https://www.habbo.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.habbo.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-pixel"
+      ]
+    },
+    "https://www.hay.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.hay.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-minimalism",
+        "purpose-01-ecommerce"
+      ]
+    },
+    "https://www.headspace.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.headspace.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-12-two-up-offer",
+        "purpose-19-healthcare"
+      ]
+    },
+    "https://www.hims.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.hims.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-19-healthcare"
+      ]
+    },
+    "https://www.ibm.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.ibm.com/us-en",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-14-corporate"
+      ]
+    },
+    "https://www.itsnicethat.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.itsnicethat.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-editorial",
+        "layout-13-magazine"
+      ]
+    },
+    "https://www.khanacademy.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.khanacademy.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-16-education"
+      ]
+    },
+    "https://www.kinfolk.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.kinfolk.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-editorial",
+        "style-print",
+        "layout-13-magazine"
+      ]
+    },
+    "https://www.lapa.ninja/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.lapa.ninja/",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://www.lemonsqueezy.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.lemonsqueezy.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-36-creator-commerce"
+      ]
+    },
+    "https://www.lengo.ai/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.lengo.ai/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-06-ai-product"
+      ]
+    },
+    "https://www.lingscars.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.lingscars.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-playful-chaos"
+      ]
+    },
+    "https://www.media.mit.edu/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.media.mit.edu/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-07-research-lab"
+      ]
+    },
+    "https://www.memberful.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://memberful.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-28-membership"
+      ]
+    },
+    "https://www.metabase.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.metabase.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-10-dashboard"
+      ]
+    },
+    "https://www.microsoft.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.microsoft.com/en-ng",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-14-corporate"
+      ]
+    },
+    "https://www.minted.com/product/wedding-websites/MIN-5QX-DWW/ethereal-display": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.minted.com/product/wedding-websites/MIN-5QX-DWW/ethereal-display",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-ethereal"
+      ]
+    },
+    "https://www.moooi.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.moooi.com/en",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-surrealism",
+        "purpose-03-flagship"
+      ]
+    },
+    "https://www.muji.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.muji.com/jp/ja/special-feature/store-top/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-minimalism",
+        "purpose-01-ecommerce"
+      ]
+    },
+    "https://www.mysteriouspackage.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://mysteriouspackage.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-victorian"
+      ]
+    },
+    "https://www.neobrutalism.dev/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.neobrutalism.dev/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-neobrutalism"
+      ]
+    },
+    "https://www.nhs.uk/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.nhs.uk/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-19-healthcare"
+      ]
+    },
+    "https://www.nike.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.nike.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-33-sports"
+      ]
+    },
+    "https://www.notion.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.notion.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-04-saas",
+        "purpose-37-workspace"
+      ]
+    },
+    "https://www.notion.com/templates": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.notion.com/templates",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-07-mixed-card-grid"
+      ]
+    },
+    "https://www.oatly.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.oatly.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-maximalism",
+        "style-playful-chaos"
+      ]
+    },
+    "https://www.oma.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.oma.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-23-architecture"
+      ]
+    },
+    "https://www.onemedical.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.onemedical.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-19-healthcare"
+      ]
+    },
+    "https://www.opentable.com/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.opentable.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-29-booking"
+      ]
+    },
+    "https://www.optimism.io/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://optimism.io/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-35-web3"
+      ]
+    },
+    "https://www.osteriafrancescana.it/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://osteriafrancescana.it/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-21-restaurant"
+      ]
+    },
+    "https://www.patagonia.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.patagonia.com/home/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-34-sustainability"
+      ]
+    },
+    "https://www.pentagram.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.pentagram.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-12-portfolio",
+        "purpose-13-agency"
+      ]
+    },
+    "https://www.premierleague.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.premierleague.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-33-sports"
+      ]
+    },
+    "https://www.presentandcorrect.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.presentandcorrect.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-print"
+      ]
+    },
+    "https://www.raycast.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.raycast.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-dark-tech",
+        "layout-01-centred"
+      ]
+    },
+    "https://www.reddit.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.reddit.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-27-community"
+      ]
+    },
+    "https://www.reuters.com/": {
+      "status": 401,
+      "state": "bot-walled",
+      "finalUrl": "https://www.reuters.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-25-news"
+      ]
+    },
+    "https://www.rightmove.co.uk/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.rightmove.co.uk/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-22-realestate"
+      ]
+    },
+    "https://www.robinsloan.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.robinsloan.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-26-blog"
+      ]
+    },
+    "https://www.sessions.edu/notes-on-design/top-web-design-trends/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.sessions.edu/notes-on-design/top-web-design-trends/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-scrapbook",
+        "source"
+      ]
+    },
+    "https://www.siemens.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.siemens.com/en-gb/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-14-corporate"
+      ]
+    },
+    "https://www.siteinspire.com/": {
+      "status": 429,
+      "state": "bot-walled",
+      "finalUrl": "https://www.siteinspire.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://www.smashingconf.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://smashingconf.com/online-workshops",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-24-events"
+      ]
+    },
+    "https://www.spacejam.com/1996/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.spacejam.com/1996/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-brutalism"
+      ]
+    },
+    "https://www.spell.co/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.spell.co/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-bohemian"
+      ]
+    },
+    "https://www.spotify.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://open.spotify.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-31-music"
+      ]
+    },
+    "https://www.strava.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.strava.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-33-sports"
+      ]
+    },
+    "https://www.swissted.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.swissted.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-swiss"
+      ]
+    },
+    "https://www.terminal.shop/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.terminal.shop/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-terminal"
+      ]
+    },
+    "https://www.theguardian.com/international": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.theguardian.com/international",
+      "contentType": "text/plain",
+      "usedBy": [
+        "purpose-25-news"
+      ]
+    },
+    "https://www.therow.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.therow.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-luxury"
+      ]
+    },
+    "https://www.theverge.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.theverge.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-25-news"
+      ]
+    },
+    "https://www.toiletpapermagazine.org/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.toiletpapermagazine.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-surrealism"
+      ]
+    },
+    "https://www.typewolf.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.typewolf.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "gallery"
+      ]
+    },
+    "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-08-tabbed-panel"
+      ]
+    },
+    "https://www.warp.dev/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.warp.dev/",
+      "contentType": "text/html",
+      "usedBy": [
+        "style-terminal"
+      ]
+    },
+    "https://www.wix.com/blog/types-of-websites": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.wix.com/blog/types-of-websites",
+      "contentType": "text/html",
+      "usedBy": [
+        "source"
+      ]
+    },
+    "https://www.worldwildlife.org/": {
+      "status": 403,
+      "state": "bot-walled",
+      "finalUrl": "https://www.worldwildlife.org/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-15-nonprofit"
+      ]
+    },
+    "https://www.zillow.com/": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://www.zillow.com/",
+      "contentType": "text/html",
+      "usedBy": [
+        "purpose-22-realestate"
+      ]
+    },
+    "https://zapier.com/apps": {
+      "status": 200,
+      "state": "ok",
+      "finalUrl": "https://zapier.com/apps",
+      "contentType": "text/html",
+      "usedBy": [
+        "layout-09-directory-filters"
+      ]
+    }
+  }
+}

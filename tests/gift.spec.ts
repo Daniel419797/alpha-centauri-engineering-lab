@@ -210,6 +210,95 @@ test("component chips drive the inspector and the 3D view controls", async ({ pa
   expect(errors).toEqual([]);
 });
 
+test("Full build mounts the board in the showcase tower, focuses parts and resets the view", async ({
+  page,
+}) => {
+  const errors = trackErrors(page);
+  await page.goto("/");
+  await page.locator("#machine .workbench-stage").scrollIntoViewIfNeeded();
+  await expect(page.locator("#machine .reveal").last()).toHaveClass(/is-visible/);
+  await expectSceneReady(page);
+
+  const assembled = page.getByRole("button", { name: "Assembled" });
+  const exploded = page.getByRole("button", { name: "Exploded" });
+  const fullBuild = page.getByRole("button", { name: "Full build" });
+  await expect(page.getByRole("group", { name: "Machine view" })).toBeVisible();
+  await expect(assembled).toHaveAttribute("aria-pressed", "true");
+  await expect(fullBuild).toHaveAttribute("aria-pressed", "false");
+
+  // Start from a focused part so switching views also proves the focus reset.
+  await page.getByRole("button", { name: /System memory/i }).click();
+  await expect(page.locator("#inspector-name")).toHaveText("System memory");
+  await fullBuild.click();
+  await expect(fullBuild).toHaveAttribute("aria-pressed", "true");
+  await expect(assembled).toHaveAttribute("aria-pressed", "false");
+  await expect(exploded).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".plate-caption")).toContainText("AC-01 showcase build");
+  await expect(page.locator(".plate-caption")).toContainText("Full build");
+  await expect(page.locator(".plate-caption")).toContainText("Illustrative simulation");
+  await expect(page.locator(".stage-status")).toContainText("Ready");
+  await page.waitForTimeout(1800);
+  await shot(page, "desktop-13-full-build", page.locator(".workbench-stage"));
+
+  // Selecting a component while the tower is shown moves the inspector and camera.
+  await page.getByRole("button", { name: /NVMe storage/i }).click();
+  await expect(page.locator("#inspector-name")).toHaveText("NVMe storage");
+  await expect(page.getByRole("button", { name: /NVMe storage/i })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.waitForTimeout(1400);
+  await shot(page, "desktop-14-full-build-storage-focus", page.locator(".workbench-stage"));
+
+  // Reset view returns to the tower overview and stays in Full build.
+  await page.getByRole("button", { name: "Reset view" }).click();
+  await page.waitForTimeout(2000);
+  await expect(fullBuild).toHaveAttribute("aria-pressed", "true");
+  await shot(page, "desktop-15-full-build-reset", page.locator(".workbench-stage"));
+
+  // The PSU shroud is a live 3D target inside the tower: clicking it selects power delivery.
+  const canvasBox = await page.locator(".stage-canvas canvas").boundingBox();
+  expect(canvasBox).not.toBeNull();
+  await page.mouse.click(
+    canvasBox!.x + canvasBox!.width * 0.38,
+    canvasBox!.y + canvasBox!.height * 0.875,
+  );
+  await expect(page.locator("#inspector-name")).toHaveText("Power delivery");
+  await expect(page.getByRole("button", { name: /Power delivery/i })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.waitForTimeout(1500);
+  await shot(page, "desktop-16-full-build-power-focus", page.locator(".workbench-stage"));
+  await page.getByRole("button", { name: "Reset view" }).click();
+  await page.waitForTimeout(1600);
+
+  // The simulated workload drives the tower fans and lights without errors.
+  await page.getByRole("button", { name: /Run workload/i }).click();
+  await expect(page.locator(".stage-status")).toContainText("Simulated workload");
+  await expect(page.getByRole("button", { name: "Running…" })).toBeDisabled();
+  await page.waitForTimeout(900);
+  // Keep the sticky header clear of the stage when capturing the running tower.
+  await page.locator("#machine .workbench-stage").evaluate((node) => {
+    node.scrollIntoView({ block: "start" });
+    window.scrollBy(0, -96);
+  });
+  await page.waitForTimeout(250);
+  await shot(page, "desktop-17-full-build-workload", page.locator(".workbench-stage"));
+  await expect(page.getByRole("button", { name: /Run workload/i })).toBeEnabled({ timeout: 7000 });
+  await expect(page.locator(".stage-status")).toContainText("Ready");
+
+  // Returning to Assembled restores the concept-board caption and still renders.
+  await assembled.click();
+  await expect(assembled).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".plate-caption")).toContainText("AC-01 concept board");
+  await page.waitForTimeout(1500);
+  await expect(page.locator("#inspector-name")).toHaveText("Power delivery");
+  await shot(page, "desktop-18-assembled-after-full-build", page.locator(".workbench-stage"));
+
+  expect(errors).toEqual([]);
+});
+
 test("the simulated workload runs, announces status and resets to idle", async ({ page }) => {
   await page.goto("/");
   await page.locator("#machine .workbench-lower").scrollIntoViewIfNeeded();
@@ -225,7 +314,7 @@ test("the simulated workload runs, announces status and resets to idle", async (
   await expect(memoryMeter).toHaveAttribute("aria-valuenow", "48");
   await expect(state).toContainText("Nothing running.");
   await expect(page.locator(".fineprint")).toHaveText(
-    "Simulated values only — an illustration, not hardware telemetry.",
+    "Simulated values only. An illustration, not hardware telemetry.",
   );
 
   await holdWorkloadReset(page);
@@ -302,7 +391,7 @@ test("console answers typed commands, chips and unknown input, and clears", asyn
   await input.press("Enter");
   await expect(output).toContainText("Merry Christmas, Jeffrey.");
   await expect(output).toContainText("Keep building things worth understanding.");
-  await expect(output).toContainText("— Daniel");
+  await expect(output).toContainText("- Daniel");
 
   // `note` breaks the seal from inside the terminal.
   await input.fill("note");
@@ -344,7 +433,7 @@ test("Daniel's note opens from the hero and the envelope, traps focus and closes
   await expect(dialog).toContainText("CHRISTMAS · 25 DECEMBER 2026");
   await expect(dialog).toContainText("Merry Christmas, bro.");
   await expect(dialog).toContainText(
-    "I wanted to make you something you could actually get lost in — not a card you read once, but a little workshop full of the things you love: a machine to take apart, a console to poke at, some pages to wander through, and a certificate with your name on it.",
+    "I wanted to make you something you could actually get lost in, not a card you read once, but a little workshop full of the things you love: a machine to take apart, a console to poke at, some pages to wander through, and a certificate with your name on it.",
   );
   await expect(dialog).toContainText(
     "You have this way of looking at things. You notice how they fit together, you ask the question after the obvious one, and you care enough to see what's really going on underneath.",
@@ -443,6 +532,25 @@ test.describe("mobile layout", () => {
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
     await shot(page, "mobile-02-machine", page.locator(".workbench-stage"));
 
+    // Full build fits the 390px stage and can return to the board.
+    const mobileFullBuild = page.getByRole("button", { name: "Full build" });
+    const mobileAssembled = page.getByRole("button", { name: "Assembled" });
+    await mobileFullBuild.scrollIntoViewIfNeeded();
+    await mobileFullBuild.click();
+    await expect(mobileFullBuild).toHaveAttribute("aria-pressed", "true");
+    await expect(mobileAssembled).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator(".plate-caption")).toContainText("Full build");
+    await page.waitForTimeout(1600);
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+    const mobileStage = await page.locator(".workbench-stage").boundingBox();
+    expect(mobileStage).not.toBeNull();
+    expect(mobileStage!.x).toBeGreaterThanOrEqual(0);
+    expect(mobileStage!.x + mobileStage!.width).toBeLessThanOrEqual(390.5);
+    await shot(page, "mobile-08-full-build", page.locator(".workbench-stage"));
+    await mobileAssembled.click();
+    await expect(mobileAssembled).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(800);
+
     // Workload panel
     const runButton = page.getByRole("button", { name: /Run workload/i });
     await runButton.scrollIntoViewIfNeeded();
@@ -532,6 +640,16 @@ test.describe("reduced motion", () => {
 
     await page.locator("#machine .workbench-stage").scrollIntoViewIfNeeded();
     await expect(page.locator(".part-chip").first()).toBeVisible();
+    const reducedFullBuild = page.getByRole("button", { name: "Full build" });
+    await reducedFullBuild.click();
+    await expect(reducedFullBuild).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".plate-caption")).toContainText("Full build");
+    await expect(page.locator(".stage-canvas canvas")).toBeVisible({ timeout: 30_000 });
+    await page.getByRole("button", { name: "Assembled" }).click();
+    await expect(page.getByRole("button", { name: "Assembled" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await page.getByRole("button", { name: /System memory/i }).click();
     await expect(page.locator("#inspector-name")).toHaveText("System memory");
     await page.getByRole("button", { name: /Run workload/i }).click();
@@ -575,6 +693,19 @@ test("WebGL failure falls back to an accessible, fully working 2D schematic", as
   await expect(page.locator(".stage-status")).toContainText("Schematic view");
   await expect(page.getByRole("button", { name: "Reset view" })).toBeDisabled();
   await expect(fallback.locator(".fallback-hotspot")).toHaveCount(6);
+
+  // The Full build toggle is harmless in the schematic fallback: no canvas, no crash.
+  const fallbackFullBuild = page.getByRole("button", { name: "Full build" });
+  await fallbackFullBuild.click();
+  await expect(fallbackFullBuild).toHaveAttribute("aria-pressed", "true");
+  await expect(fallback).toBeVisible();
+  await expect(page.locator(".stage-status")).toContainText("Schematic view");
+  await expect(page.locator(".stage-canvas canvas")).toHaveCount(0);
+  await page.getByRole("button", { name: "Assembled" }).click();
+  await expect(page.getByRole("button", { name: "Assembled" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
 
   // Schematic hotspots still select components and update the inspector.
   await page.getByRole("button", { name: /02 System memory/ }).click();

@@ -243,7 +243,7 @@ export function SignalRoom() {
             One thought, <em>end to end.</em>
           </h1>
           <p className="signal-lede">
-            Follow one simulated keypress across the board — in from the rear edge, through the
+            Follow one simulated keypress across the board, in from the rear edge, through the
             processor, memory and storage, and back out again. Five short chapters, 22 seconds,
             and nothing measured: just a slow-motion look at a very fast thought.
           </p>
@@ -378,7 +378,7 @@ export function SignalRoom() {
                     value={Math.min(SIGNAL_TOTAL_MS, ms)}
                     onChange={(event) => seek(Number(event.target.value))}
                     aria-label="Signal timeline"
-                    aria-valuetext={`${formatSignalMs(ms)} — chapter ${chapter.index}, ${chapter.title}`}
+                    aria-valuetext={`${formatSignalMs(ms)}, chapter ${chapter.index}, ${chapter.title}`}
                   />
                 </div>
                 <div className="signal-track-labels" aria-hidden="true">

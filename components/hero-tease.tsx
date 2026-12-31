@@ -78,7 +78,7 @@ export function HeroTease() {
             </span>
             <p className="hero-tease-fallback-title">AC-01 concept board</p>
             <p className="hero-tease-fallback-note">
-              No 3D in this browser — no trouble. The flat schematic workbench below still works.
+              No 3D in this browser? No trouble. The flat schematic workbench below still works.
             </p>
           </div>
         ) : (

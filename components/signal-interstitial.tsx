@@ -31,7 +31,7 @@ export function SignalInterstitial() {
           <p className="interlude-lede">
             Five short chapters trace one simulated keypress from the edge of the board, through
             memory and storage, and back out again. Think of it as a slow-motion replay of a very
-            fast thought — an illustration, not a measurement.
+            fast thought: an illustration, not a measurement.
           </p>
           <div className="interlude-actions">
             <Link className="btn btn-light" href="/signal">

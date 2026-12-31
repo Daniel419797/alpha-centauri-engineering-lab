@@ -10,6 +10,7 @@ import {
   LoaderCircle,
   MonitorOff,
   MousePointer2,
+  PcCase,
   Play,
   RotateCcw,
   X,
@@ -102,7 +103,7 @@ function FallbackSchematic({
             className={`fallback-hotspot ${active === part.id ? "is-active" : ""}`}
             style={{ left: `${part.hotspot.x}%`, top: `${part.hotspot.y}%` }}
             aria-pressed={active === part.id}
-            aria-label={`${part.index} ${part.name} — ${part.role}`}
+            aria-label={`${part.index} ${part.name}: ${part.role}`}
             onClick={() => onSelect(part.id)}
           >
             <span className="fallback-hotspot-index">{part.index}</span>
@@ -295,6 +296,12 @@ export function MachineSection() {
     setFocusNonce((nonce) => nonce + 1);
   }, []);
 
+  const changeView = useCallback((next: MachineView) => {
+    setView(next);
+    setFocusId(null);
+    setFocusNonce((nonce) => nonce + 1);
+  }, []);
+
   const handleContextLost = useCallback(() => setSceneFailed(true), []);
   const handleBoundaryFail = useCallback(() => setSceneFailed(true), []);
 
@@ -359,9 +366,9 @@ export function MachineSection() {
               </h2>
             </div>
             <p className="section-lede">
-              A concept motherboard, drawn in code and lit in your browser — made for you to turn
-              over, pull apart and explore. Read up on any of its six parts, or run the simulated
-              workload and watch the signals travel.
+              A concept motherboard, drawn in code and lit in your browser, made for you to turn
+              over, pull apart and explore. Read up on any of its six parts, drop the whole board
+              into the showcase tower, or run the simulated workload and watch the signals travel.
             </p>
           </div>
         </Reveal>
@@ -384,11 +391,11 @@ export function MachineSection() {
                   </span>
                 </div>
                 <div className="stage-tools">
-                  <div className="segmented" role="group" aria-label="Board view">
+                  <div className="segmented" role="group" aria-label="Machine view">
                     <button
                       type="button"
                       aria-pressed={view === "assembled"}
-                      onClick={() => setView("assembled")}
+                      onClick={() => changeView("assembled")}
                     >
                       <Box size={13} aria-hidden="true" />
                       Assembled
@@ -396,10 +403,18 @@ export function MachineSection() {
                     <button
                       type="button"
                       aria-pressed={view === "exploded"}
-                      onClick={() => setView("exploded")}
+                      onClick={() => changeView("exploded")}
                     >
                       <Layers size={13} aria-hidden="true" />
                       Exploded
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={view === "tower"}
+                      onClick={() => changeView("tower")}
+                    >
+                      <PcCase size={13} aria-hidden="true" />
+                      Full build
                     </button>
                   </div>
                   <button
@@ -417,7 +432,7 @@ export function MachineSection() {
               <div
                 className={`stage-canvas ${sceneFailed ? "is-fallback" : ""}`}
                 role="group"
-                aria-label="Interactive model of the concept motherboard"
+                aria-label="Interactive 3D model of the concept motherboard and showcase tower"
               >
                 {sceneFailed ? (
                   <FallbackSchematic active={active} running={running} onSelect={selectPart} />
@@ -436,10 +451,10 @@ export function MachineSection() {
                   </SceneBoundary>
                 )}
                 <div className="plate-caption" aria-hidden="true">
-                  <strong>AC-01 concept board</strong>
+                  <strong>{view === "tower" ? "AC-01 showcase build" : "AC-01 concept board"}</strong>
                   <span>
-                    {view === "exploded" ? "Exploded view" : "Assembled"} ·{" "}
-                    {tourActive ? "Guided tour" : "Illustrative simulation"}
+                    {view === "tower" ? "Full build" : view === "exploded" ? "Exploded view" : "Assembled"}{" "}
+                    · {tourActive ? "Guided tour" : "Illustrative simulation"}
                   </span>
                 </div>
               </div>
@@ -459,7 +474,7 @@ export function MachineSection() {
                     {HARDWARE.length}
                   </p>
                   <h3 className="tour-title">
-                    {part.name} <span>— {part.role.toLowerCase()}</span>
+                    {part.name} <span>: {part.role.toLowerCase()}</span>
                   </h3>
                   <p className="tour-text">{part.tour}</p>
                 </div>
@@ -623,14 +638,14 @@ export function MachineSection() {
                     value={load}
                     tone="cobalt"
                     active={running}
-                    caption="Simulated · 0–100"
+                    caption="Simulated · 0-100"
                   />
                   <Gauge
                     label="Memory in use"
                     value={memory}
                     tone="yellow"
                     active={running}
-                    caption="Simulated · 0–100"
+                    caption="Simulated · 0-100"
                   />
                 </div>
 
@@ -661,7 +676,7 @@ export function MachineSection() {
                     : "Nothing running. Press Run workload to start the demo."}
                 </p>
                 <p id="workload-fine" className="fineprint">
-                  Simulated values only — an illustration, not hardware telemetry.
+                  Simulated values only. An illustration, not hardware telemetry.
                 </p>
               </aside>
             </div>

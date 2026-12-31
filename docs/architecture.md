@@ -296,3 +296,63 @@ and the console.
   by the build's asset serving), reasonable for an image-free site with many static pages
   and self-hosted fonts; if it grows past ~150 KB, split page-specific sections into CSS
   modules. Reassess after the visual review if any helper rules remain unused.
+
+## Hardware realism, Full build view and release guards (task `hardware-realism-full-build`)
+
+### Reference pipeline and scene structure
+
+- **Research inputs:** `docs/research/hardware-realism.md` credits twelve Wikimedia Commons
+  reference plates stored in `docs/research/hardware-realism/` (960 px thumbnails, study
+  only; never imported by the app or emitted into `out/`). Each observation maps to a
+  procedural detail in the scene.
+- **Shared primitives (`components/scene/atoms.tsx`):** `Selectable` centralises pointer
+  hover/selection and stops clicks from falling through; `useLift`/`useGlow` drive exploded
+  offsets and active/hover emphasis under reduced motion; `Instances` renders repeated
+  `InstanceTransform` lists through one `InstancedMesh`; `Capacitor` is the common
+  polymer-capacitor part.
+- **Textures (`components/scene/pcb-textures.ts`):** canvas-drawn artwork for multi-layer
+  solder mask, silkscreen, traces/vias, plus decals (`createIhsTexture`,
+  `createRamBadgeTexture`, `createSsdLabelTexture`, `createChipBadgeTexture`,
+  `createFanHubTexture`, `createQCodeTexture`, `createGpuBadgeTexture`,
+  `createCoolerBadgeTexture`, `createPsuLabelTexture`, `createGlassTexture`,
+  `createShadowTexture`, `createGpuStripTexture`, `createBraidedTexture`). All generated at
+  runtime, no runtime fetches.
+- **Board and parts:** `components/scene/board.tsx` (PCB, mounting holes/screws, LGA socket
+  and retention, DIMM/PCIe slots and latches, M.2 sockets/standoffs, 24-pin/EPS/SATA/fan
+  headers, chipset heatsink, VRM hardware, audio section, rear I/O cluster, silkscreen) and
+  `components/scene/part-models.tsx` (six selectable models) are rebuilt on the primitives
+  above.
+
+### Full build view (`MachineView = "assembled" | "exploded" | "tower"`)
+
+| Layer | Responsibility |
+|---|---|
+| `components/machine-section.tsx` | Segmented "Machine view" control (Assembled / Exploded / Full build); resets `focusId`/`focusNonce` on view change; caption adapts (`AC-01 showcase build` / `Full build`); stage aria-label and fallback chip labels updated; same inspector, tour, workload, reduced-motion and fallback contracts |
+| `components/machine-scene.tsx` | `computeView` tower overview (`TOWER_VIEW_TARGET`/`TOWER_VIEW_OFFSET` with aspect fit) and `TOWER_FOCUS_VIEWS`; tower orbit bounds, fog, floor, shadow camera and `WorkloadLight` values; mounts rotated `BoardAssembly` at `TOWER_BOARD_ORIGIN` with `TOWER_BOARD_ROTATION` and hides `RoutePulse`; renders `TowerBuild` only in tower mode |
+| `components/scene/tower-build.tsx` | Tower world geometry and selectable mapping: case frame, tray, glass, vertical GPU (selects nothing directly; riser from slot), tower cooler fins/fan (selects `cpu`), side/top/rear fans, PSU shroud and 24-pin/EPS/GPU braided cables (select `power`), point lights |
+| `components/scene/case-fan.tsx` | Shared spinning fan: merged rotor/frame geometry cached by radius/depth, hub decal, optional LED torus; speed from reduced motion / running |
+
+- **Coordinates:** board-local `(x, y, z)` maps to tower world `(X + x, Y − z, Z + y)` with
+  `TOWER_BOARD_ORIGIN = [-1.0, 17.6, -1.85]`. Component focus targets and cable endpoints
+  in `tower-build.tsx` are derived from that mapping.
+- **Failure/reduced-motion:** the 2D schematic fallback ignores tower geometry and keeps
+  all six hotspots; Full build toggling is harmless there. With reduced motion camera
+  flights jump, fan rotation is zero and pulse/dimming transitions snap.
+- **Performance:** `TowerBuild` is only mounted in tower mode; repeated geometry uses
+  instancing or merged geometry; two extra point lights exist only inside `TowerBuild`;
+  three.js stays in the dynamically imported `MachineScene` chunk.
+
+### Guards and delivery
+
+- `scripts/check-copy.mjs` (`npm run check:copy`) fails if U+2013/U+2014 appears in `app/`,
+  `components/` or `lib/`.
+- `scripts/check-docs.mjs` (`npm run check:docs`) fails on unfilled `docs/operations.md`
+  template lines, unresolved TODO/TBD/FIXME there, handoff text that says "not deployed"
+  or omits locally-verified/public-mirror state, or any `.edid/repairs/*.json` /
+  `.edid/state.json` repair packet still marked open.
+- `package.json` wires `check:copy` and `check:docs` into `verify`; the task contract runs
+  both audits alongside lint, typecheck, production build, Pages export and browser
+  journeys.
+- **Deployment:** unchanged topology (GitHub Pages `gh-pages` legacy source while Actions
+  is billing-locked, plus the Vercel project); `docs/operations.md` records the concrete
+  steps and rollback.

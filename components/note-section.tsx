@@ -240,7 +240,7 @@ export function NoteSection() {
             Some things are <em>better on paper.</em>
           </h2>
           <p className="note-lede">
-            I wrote you a proper letter — the kind that&rsquo;s nicer to hold onto. It&rsquo;s sealed
+            I wrote you a proper letter, the kind that&rsquo;s nicer to hold onto. It&rsquo;s sealed
             in wax, so open it whenever you&rsquo;re ready.
           </p>
         </div>
@@ -295,7 +295,7 @@ export function NoteSection() {
             <div id="note-body" className="letter-body">
               <p>Merry Christmas, bro.</p>
               <p>
-                I wanted to make you something you could actually get lost in — not a card you
+                I wanted to make you something you could actually get lost in, not a card you
                 read once, but a little workshop full of the things you love: a machine to take
                 apart, a console to poke at, some pages to wander through, and a certificate with
                 your name on it.
@@ -305,7 +305,7 @@ export function NoteSection() {
                 the question after the obvious one, and you care enough to see what&apos;s really
                 going on underneath. That&apos;s one of my favourite things about you, and honestly
                 the world is better for it. So I built Alpha Centauri for you. Take your time with
-                it — there&apos;s no right order. Pull the machine apart, try the console, come back
+                it. There&apos;s no right order. Pull the machine apart, try the console, come back
                 to this letter whenever you like. It&apos;s yours.
               </p>
               <p>

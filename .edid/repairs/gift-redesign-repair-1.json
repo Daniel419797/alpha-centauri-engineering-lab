@@ -1,28 +1,28 @@
 {
-    "id":  "gift-redesign-repair-1",
-    "task_id":  "gift-redesign",
-    "evaluation_run_id":  "20261227T025642136Z-gift-redesign",
-    "attempt":  1,
-    "status":  "open",
-    "failures":  [
-                     {
-                         "check_id":  "production-build",
-                         "type":  "command",
-                         "required":  true,
-                         "evidence_kind":  "build",
-                         "result":  "fail",
-                         "summary":  "Exit code 1; expected 0",
-                         "artifact_path":  ".edid/evidence/20261227T025642136Z-gift-redesign/production-build.log"
-                     },
-                     {
-                         "check_id":  "browser-journeys",
-                         "type":  "adapter",
-                         "required":  true,
-                         "evidence_kind":  "browser",
-                         "result":  "fail",
-                         "summary":  "Exit code 1; expected 0",
-                         "artifact_path":  ".edid/evidence/20261227T025642136Z-gift-redesign/browser-journeys.log"
-                     }
-                 ],
-    "created_at":  "2026-12-27T02:57:34.3155131Z"
+    "id": "gift-redesign-repair-1",
+    "task_id": "gift-redesign",
+    "evaluation_run_id": "20261227T025642136Z-gift-redesign",
+    "attempt": 1,
+    "status": "resolved",
+    "failures": [
+        {
+            "check_id": "production-build",
+            "type": "command",
+            "required": true,
+            "evidence_kind": "build",
+            "result": "fail",
+            "summary": "Exit code 1; expected 0",
+            "artifact_path": ".edid/evidence/20261227T025642136Z-gift-redesign/production-build.log"
+        },
+        {
+            "check_id": "browser-journeys",
+            "type": "adapter",
+            "required": true,
+            "evidence_kind": "browser",
+            "result": "fail",
+            "summary": "Exit code 1; expected 0",
+            "artifact_path": ".edid/evidence/20261227T025642136Z-gift-redesign/browser-journeys.log"
+        }
+    ],
+    "created_at": "2026-12-27T02:57:34.3155131Z"
 }

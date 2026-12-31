@@ -36,7 +36,7 @@ letter, and one hidden star.
 | Section | What you can do |
 |---|---|
 | **Hero** | The gift copy ("For the mind that takes things apart."), a live 3D tease of the concept board, and shortcuts to the workbench and to Daniel's note. "Open the workbench" plays a brief handoff into the machine. |
-| **The Machine (3D workbench)** | A procedurally modelled motherboard rendered with Three.js / React Three Fiber: **CPU**, **system memory**, **NVMe storage**, **system interconnect** (chipset), **rear I/O**, and **power delivery** (VRM). Drag to orbit, pinch or Ctrl + wheel to zoom (a plain wheel still scrolls the page). Pick a component from the 3D model, the chips, or the keyboard. **Walk me through it** runs a guided six-stop tour that dims the other parts. Switch between **Assembled** and **Exploded**, **Reset view**, and **Run workload** to drive pulses, the chipset fan, status and simulated meters for a few seconds before it settles back to idle. |
+| **The Machine (3D workbench)** | A detailed, reference-informed procedural motherboard rendered with Three.js / React Three Fiber: **CPU**, **system memory**, **NVMe storage**, **system interconnect** (chipset), **rear I/O**, and **power delivery** (VRM), with a detailed LGA socket, latched DIMM/PCIe slots, M.2 sockets, headers, VRM hardware, rear I/O ports and silkscreen. Drag to orbit, pinch or Ctrl + wheel to zoom (a plain wheel still scrolls the page). Pick a component from the 3D model, the chips, or the keyboard. **Walk me through it** runs a guided six-stop tour that dims the other parts. Switch between **Assembled**, **Exploded** and **Full build** (the same selectable board mounted inside a showcase mid-tower with tempered glass, vertical triple-fan GPU, tower CPU cooler, six case fans, PSU shroud and braided cables), **Reset view**, and **Run workload** to drive pulses, fans, status and simulated meters for a few seconds before it settles back to idle. |
 | **Signal interlude** | A solid cobalt band between the workbench and the console carrying the pull quote and six plain links into the Atlas plates, plus a hand-off to the Signal Room. |
 | **The Console** | A local terminal with commands: `help`, `whoami`, `system.scan`, `hardware.inspect [part]`, `schema.status`, `christmas.message`, `note`, `ls`, `clear`, `cat note.txt`, plus route commands `signal`, `atlas`, `overlord`, `logbook` and `proxima`. Hardware cards link to Atlas plates. Tab completes and cycles commands, `↑` recalls history, and after calibration the badge reads `Calibrated · AC-2026-1225` and `overlord` prints the certificate summary. Nothing is sent anywhere. |
 | **The Note** | A wax-sealed envelope with a full ceremony: the seal cracks, the flap opens, the paper unfolds into Daniel's original letter, and **Seal it again** restores the envelope. Close with the button, Escape, or the backdrop; focus is trapped inside and returned when it closes. A quiet Calibration pointer follows the note. |
@@ -58,7 +58,11 @@ polite live regions. Print styles isolate the Atlas plate and the Calibration ce
   and dry-humoured; identity strings and Daniel's note stay verbatim.
 - **Real 3D, no downloaded assets:** all geometry, canvas textures, labels and the studio
   lighting environment are generated in code. There are no GLB models, HDRIs, image CDNs or
-  runtime font requests. Fonts live in `app/fonts` and load via `next/font/local`.
+  runtime font requests. Fonts live in `app/fonts` and load via `next/font/local`. Twelve
+  openly licensed hardware reference photos and a credited dossier live under
+  `docs/research/` as internal study material only; they are never imported or served by the
+  app. Repeated scene detail (pins, fins, capacitors, connectors) uses instancing, and the
+  Full build tower geometry only mounts while that view is active.
 - **Performance and code splitting:** the 3D scenes (homepage hero tease, workbench, Signal
   Room) are dynamically imported on the client with `ssr: false`; subpages are their own
   statically rendered routes with small first-load JS (roughly 109–126 kB in the verified
@@ -111,17 +115,20 @@ Open http://localhost:3000.
 ```bash
 npm run lint        # ESLint
 npm run typecheck   # tsc --noEmit
+npm run check:copy  # fails if U+2013/U+2014 appears in app/, components/ or lib/
+npm run check:docs  # checks operations/handoff records and repair packets
 npm run build       # production build
 npm run test:e2e    # Playwright journeys against `next start`
-npm run verify      # lint + typecheck + build + E2E
+npm run verify      # lint + typecheck + copy/docs audits + build + E2E
 ```
 
 `test:e2e` starts the production server on port 3100 if one is not already running and
 drives the installed Google Chrome (`channel: "chrome"`). Three specs cover the site:
 
-- `tests/gift.spec.ts` (9 journeys) — hero, WebGL canvas and camera/selection flow,
-  simulated workload lifecycle, console, note dialog keyboard behaviour, mouse-wheel
-  scrolling over the stage, 390px mobile pass, reduced motion and WebGL fallback.
+- `tests/gift.spec.ts` (10 journeys) — hero, WebGL canvas and camera/selection flow,
+  Full build tower toggle/focus/reset/shroud click/workload, simulated workload lifecycle,
+  console, note dialog keyboard behaviour, mouse-wheel scrolling over the stage, 390px mobile
+  pass (including Full build), reduced motion (including Full build) and WebGL fallback.
 - `tests/observatory.spec.ts` (10 journeys) — Signal Room play/scrub/step/completion/restore
   and WebGL fallback; Atlas deep links, arrow keys, print media and 404; the full Calibration
   ritual, press-and-hold seal, certificate print/persistence/reset; Logbook, hidden Proxima
@@ -164,12 +171,14 @@ Until then, publishing a site update is a build plus a branch publish:
 
 ```powershell
 npm run build:pages
-# Publish out/ as a fresh commit on the orphan gh-pages branch, e.g. from a temporary worktree:
-#   git worktree add --detach <temp> HEAD
-#   pushd <temp>; git checkout --orphan gh-pages; git rm -rf . --quiet
-#   copy out\* and out\.nojekyll into <temp>
+# Publish out/ as a fresh orphan commit on the generated gh-pages branch, e.g. from a temporary worktree:
+#   $tmp = Join-Path $env:TEMP "ac-lab-gh-pages"
+#   git worktree add --detach $tmp HEAD; Push-Location $tmp
+#   git checkout --orphan gh-pages-publish; git rm -rf . --quiet
+#   Copy-Item <repo>\out\* . -Recurse -Force; Copy-Item <repo>\out\.nojekyll . -Force
 #   git add -A -f; git commit -m "deploy: publish static GitHub Pages mirror"
-#   git push origin gh-pages; popd; git worktree remove --force <temp>
+#   git push --force origin HEAD:refs/heads/gh-pages
+#   Pop-Location; git worktree remove --force $tmp
 ```
 
 `gh-pages` is generated output — do not edit it by hand.
@@ -191,9 +200,10 @@ app/
 components/
   hero.tsx, hero-tease.tsx, hero-tease-scene.tsx   gift copy + live 3D tease
   machine-section.tsx    workbench UI, tour, inspector, workload, 2D fallback
-  machine-scene.tsx      client-only R3F Canvas, camera rig, lighting, route pulses
+  machine-scene.tsx      client-only R3F Canvas, tower/board camera rigs, lighting, route pulses
   scene/                 procedural models (board, CPU, RAM, SSD, chipset, I/O, VRM),
-                         canvas textures and interaction helpers
+                         tower-build.tsx (showcase case, GPU, cooler, shroud, cables),
+                         case-fan.tsx (merged spinning fan), canvas textures and shared helpers
   signal-room.tsx, signal-scene.tsx, signal-interstitial.tsx   Signal journey + home interlude
   atlas-view.tsx, atlas-art.tsx      plates, keyboard navigation, procedural SVG art
   calibration-view.tsx, calibration-pointer.tsx   ritual, certificate, post-note pointer
@@ -210,10 +220,13 @@ lib/
   signal-data.ts, atlas-data.ts, calibration.ts, logbook-data.ts   typed content
 scripts/
   build-pages.mjs        static export into out/ + .nojekyll
+  check-copy.mjs         live-copy punctuation guard (no em/en dashes)
+  check-docs.mjs         release-record and repair-packet audit
 .github/workflows/
   deploy-pages.yml       GitHub Pages build/deploy workflow
 docs/                    EDID brief, requirements, architecture, plan, decisions, verification,
-                         concepts/ (local research boards)
+                         operations, handoff, concepts/ (local research boards),
+                         research/ (design research + credited hardware reference dossier)
 tests/
   gift.spec.ts           original Playwright journeys
   observatory.spec.ts    expansion Playwright journeys

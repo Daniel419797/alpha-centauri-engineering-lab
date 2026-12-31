@@ -3,7 +3,7 @@ import { ProximaView } from "@/components/proxima-view";
 import { SubpageShell } from "@/components/subpage-shell";
 
 export const metadata: Metadata = {
-  title: "Proxima — Alpha Centauri",
+  title: "Proxima · Alpha Centauri",
   description: "A hidden epilogue: Proxima Centauri, the nearest star to Alpha Centauri.",
   robots: { index: false, follow: false },
 };

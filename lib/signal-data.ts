@@ -85,7 +85,7 @@ export const SIGNAL_CHAPTERS: SignalChapter[] = [
     focus: "storage",
     curve: [0.62, 0.8],
     caption:
-      "The result is written to NVMe storage — committed to flash so it survives the lights going out.",
+      "The result is written to NVMe storage, committed to flash so it survives the lights going out.",
     path: "Host → NVMe controller → NAND flash",
     marker: "NVMe storage",
   },
@@ -100,7 +100,7 @@ export const SIGNAL_CHAPTERS: SignalChapter[] = [
     focus: "fabric",
     curve: [0.8, 1],
     caption:
-      "The answer leaves through the chipset and the edge of the board. One thought, end to end — and the machine is changed.",
+      "The answer leaves through the chipset and the edge of the board. One thought, end to end, and the machine is changed.",
     path: "Chipset fabric → PCIe lanes → the outside world",
     marker: "Chipset fabric",
   },

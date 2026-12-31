@@ -26,7 +26,7 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     titleLead: "Central",
     titleEm: "Processor",
     subtitle: "The part that decides what happens next.",
-    body: "A processor fetches instructions, works out what they mean and carries them out. Cores, registers, caches and control logic turn a clock into decisions — billions of them a second, none of them impatient.",
+    body: "A processor fetches instructions, works out what they mean and carries them out. Cores, registers, caches and control logic turn a clock into decisions: billions of them a second, none of them impatient.",
     meta: [
       { label: "Role", value: "Instruction execution" },
       { label: "Socket", value: "LGA-style · FC-LGA / 01" },
@@ -52,7 +52,7 @@ export const ATLAS_PLATES: AtlasPlate[] = [
       { label: "Connects to", value: "Processor memory controller" },
     ],
     quote:
-      "Fast, forgetful and always close at hand. More like a good desk than a filing cabinet — whatever you're working on right now stays within reach.",
+      "Fast, forgetful and always close at hand. More like a good desk than a filing cabinet. Whatever you're working on right now stays within reach.",
     quoteAttribution: "Daniel · note 02",
     shortLabel: "Memory",
   },

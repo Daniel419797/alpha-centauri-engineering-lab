@@ -292,7 +292,7 @@ test("the Overlord's Calibration unlocks a persistent printable certificate", as
   await expect(sealButton).toBeDisabled();
   await expect(sealButton).toHaveAttribute(
     "aria-label",
-    "Seal the schema — tune both instruments first",
+    "Seal the schema: tune both instruments first",
   );
 
   // A value outside the target band does not align the clock.
@@ -456,7 +456,7 @@ test("logbook, hidden Proxima and footer links connect the observatory", async (
   await page.goto("/");
   const footer = page.locator(".site-footer");
   await footer.scrollIntoViewIfNeeded();
-  const proximaStar = page.getByRole("link", { name: /Proxima — a nearer star/ });
+  const proximaStar = page.getByRole("link", { name: /Proxima · a nearer star/ });
   await expect(proximaStar).toBeVisible();
   await expect(proximaStar).toHaveAttribute("href", "/proxima");
   await expect(footer).toContainText("AC-2026-1225");
@@ -685,7 +685,7 @@ test("console supports new commands, rich cards, tab completion, history and the
   // Incomplete calibration: points at /overlord with progress.
   await input.fill("overlord");
   await input.press("Enter");
-  await expect(output).toContainText("Calibration incomplete — the certificate is still sealed.");
+  await expect(output).toContainText("Calibration incomplete: the certificate is still sealed.");
   await expect(output).toContainText("Aligned so far: 0 / 3.");
   const openCalibration = output.locator(".terminal-action").last();
   await expect(openCalibration).toHaveText("Open the Calibration");
@@ -712,8 +712,8 @@ test("console supports new commands, rich cards, tab completion, history and the
   const input2 = page.getByLabel("Enter a console command");
   await input2.fill("overlord");
   await input2.press("Enter");
-  await expect(output).toContainText("Calibration complete — all three instruments aligned.");
-  await expect(output).toContainText("Recipient:  Jeffrey Agadia — Schema Overlord");
+  await expect(output).toContainText("Calibration complete: all three instruments aligned.");
+  await expect(output).toContainText("Recipient:  Jeffrey Agadia, Schema Overlord");
   await expect(output).toContainText("Serial:     AC-2026-1225");
   await expect(output.locator(".terminal-action").last()).toHaveAttribute("href", "/overlord");
   await expect(output.locator(".terminal-action").last()).toHaveText(

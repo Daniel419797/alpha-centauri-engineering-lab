@@ -56,7 +56,7 @@ function FooterStarMap() {
       <Link
         className="proxima-star"
         href="/proxima"
-        aria-label="Proxima — a nearer star (hidden page)"
+        aria-label="Proxima · a nearer star (hidden page)"
         title="Proxima"
       >
         <span className="proxima-star-dot" aria-hidden="true" />
@@ -71,7 +71,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-main">
-          <Link className="wordmark" href="/" aria-label="Alpha Centauri — home">
+          <Link className="wordmark" href="/" aria-label="Alpha Centauri · home">
             <span className="wordmark-alpha" aria-hidden="true">
               α
             </span>
@@ -137,7 +137,7 @@ export function SiteFooter() {
         <div className="footer-base">
           <p className="footer-fine">
             A personal gift, not a product. The 3D machine is a conceptual model and everything it
-            does — workload, signal and calibration — is an illustrative simulation; no hardware is
+            does, from workload to signal to calibration, is an illustrative simulation; no hardware is
             measured or monitored, and nothing leaves your browser.
           </p>
           <p className="footer-serial">

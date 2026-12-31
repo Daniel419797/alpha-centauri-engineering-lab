@@ -1,0 +1,157 @@
+{
+  "version": 2,
+  "task_id": "hardware-realism-full-build",
+  "title": "Overhaul 3D hardware realism, add a full PC build view, clean live copy punctuation and refresh release docs",
+  "contract_revision": "1",
+  "requirements": [
+    {
+      "id": "FR-1",
+      "text": "Collect open-licensed photographic references for the motherboard, CPU socket, DDR5 DIMMs, M.2 NVMe drive, rear I/O, GPU, CPU cooler and tower interior, store a credited dossier with local reference plates under docs/research/hardware-realism/, and record which details each informed."
+    },
+    {
+      "id": "FR-2",
+      "text": "Rebuild the motherboard/PCB artwork and geometry with visibly richer realistic detail: multi-layer solder mask and silkscreen, copper traces and vias, mounting screws, LGA socket with retention hardware, DIMM and PCIe slots with latches, armored slots, M.2 sockets and standoffs, 24-pin and 8-pin power connectors, SATA and fan headers, chipset heatsink, VRM hardware, audio section and detailed rear I/O connectors, all procedural with no runtime external assets."
+    },
+    {
+      "id": "FR-3",
+      "text": "Rebuild the six selectable component models (processor, memory, NVMe storage, chipset/fabric, rear I/O, power delivery) with reference-informed detail: realistic materials, IHS markings, substrate SMDs, DIMM heat spreaders, DRAM/PMIC packages, M.2 controller/NAND layout, chipset fan and fins, VRM chokes and capacitors, and labeled rear I/O ports."
+    },
+    {
+      "id": "FR-4",
+      "text": "Add a third workbench view, Full build, that places the same selectable motherboard inside a detailed mid-tower showcase PC (case frame, tempered glass, vertical GPU with fans, tower CPU cooler, front/top/rear fans, PSU shroud, braided cables, lighting) while preserving Assembled/Exploded behavior, orbit/zoom, reset, component focus, guided tour, workload simulation, reduced motion, WebGL fallback and mobile layout."
+    },
+    {
+      "id": "FR-5",
+      "text": "Remove em dashes and en dashes from live user-facing copy in app/, components/ and lib/ (metadata, labels, captions, console lines, letters and data modules) without changing the warm gift voice, identity strings, simulated-data disclosures or meaning; update affected tests.",
+      "verification_note": "Automated by scripts/check-copy.mjs scanning app/, components/ and lib/ for U+2013 and U+2014."
+    },
+    {
+      "id": "FR-6",
+      "text": "Refresh release records so they match reality: fill docs/operations.md, update docs/handoff.md to the current locally verified plus public mirror state, resolve stale open repair JSON records, and update requirements, architecture, implementation plan, decisions and verification."
+    },
+    {
+      "id": "FR-7",
+      "text": "Extend browser journeys to cover the Full build view, camera reset, component selection from the full build, mobile overflow, reduced motion and the schematic fallback, and capture new desktop/mobile visual evidence for the detailed board, exploded and full build views."
+    },
+    {
+      "id": "FR-8",
+      "text": "Keep lint, strict typecheck, production build and static Pages export green; republish the regenerated out/ tree to the gh-pages branch and verify the public mirror loads the updated build."
+    },
+    {
+      "id": "NFR-1",
+      "text": "Performance and code splitting: three.js/R3F stays dynamically imported, repeated detail uses instancing/low segment counts and canvas textures, render cost stays reasonable under software WebGL, and no runtime CDN or external image requests are introduced."
+    },
+    {
+      "id": "NFR-2",
+      "text": "Accessibility and responsiveness: keyboard controls, pressed states, focus handling, reduced-motion behavior, 2D fallback and 390px mobile layout without horizontal overflow continue to work for both board and full build views."
+    },
+    {
+      "id": "NFR-3",
+      "text": "Security and privacy: no backend, telemetry, secrets, untrusted HTML or unguarded storage; all new visuals are procedural or local; simulated-data disclosures remain."
+    },
+    {
+      "id": "NFR-4",
+      "text": "Maintainability: strict TypeScript and ESLint clean; scene helpers and materials are shared modules with consistent naming and small, readable components."
+    }
+  ],
+  "checks": [
+    {
+      "id": "lint",
+      "type": "command",
+      "required": true,
+      "evidence_kind": "tests",
+      "requirement_ids": ["NFR-3", "NFR-4"],
+      "executable": "npm.cmd",
+      "arguments": ["run", "lint"],
+      "working_directory": ".",
+      "expected_exit_code": 0
+    },
+    {
+      "id": "typecheck",
+      "type": "command",
+      "required": true,
+      "evidence_kind": "tests",
+      "requirement_ids": ["FR-2", "FR-3", "FR-4", "NFR-4"],
+      "executable": "npx.cmd",
+      "arguments": ["tsc", "--noEmit"],
+      "working_directory": ".",
+      "expected_exit_code": 0
+    },
+    {
+      "id": "copy-punctuation-audit",
+      "type": "command",
+      "required": true,
+      "evidence_kind": "tests",
+      "requirement_ids": ["FR-5"],
+      "executable": "npm.cmd",
+      "arguments": ["run", "check:copy"],
+      "working_directory": ".",
+      "expected_exit_code": 0
+    },
+    {
+      "id": "docs-records-audit",
+      "type": "command",
+      "required": true,
+      "evidence_kind": "tests",
+      "requirement_ids": ["FR-6"],
+      "executable": "npm.cmd",
+      "arguments": ["run", "check:docs"],
+      "working_directory": ".",
+      "expected_exit_code": 0
+    },
+    {
+      "id": "hardware-reference-dossier",
+      "type": "file",
+      "required": true,
+      "evidence_kind": "tests",
+      "requirement_ids": ["FR-1"],
+      "path": "docs/research/hardware-realism.md"
+    },
+    {
+      "id": "production-build",
+      "type": "command",
+      "required": true,
+      "evidence_kind": "build",
+      "requirement_ids": ["FR-8", "NFR-1"],
+      "executable": "npm.cmd",
+      "arguments": ["run", "build"],
+      "working_directory": ".",
+      "expected_exit_code": 0
+    },
+    {
+      "id": "pages-static-export",
+      "type": "command",
+      "required": true,
+      "evidence_kind": "build",
+      "requirement_ids": ["FR-8", "NFR-1"],
+      "executable": "npm.cmd",
+      "arguments": ["run", "build:pages"],
+      "working_directory": ".",
+      "expected_exit_code": 0
+    },
+    {
+      "id": "browser-journeys",
+      "type": "adapter",
+      "adapter": "browser",
+      "required": true,
+      "evidence_kind": "browser",
+      "requirement_ids": ["FR-2", "FR-3", "FR-4", "FR-7", "NFR-1", "NFR-2", "NFR-3"]
+    }
+  ],
+  "quality_gates": {
+    "security": "required",
+    "correctness": "required",
+    "reliability": "required",
+    "performance": "required",
+    "accessibility": "required",
+    "operability": "required"
+  },
+  "quality_gate_checks": {
+    "security": ["lint", "typecheck", "production-build"],
+    "correctness": ["typecheck", "copy-punctuation-audit", "production-build", "browser-journeys"],
+    "reliability": ["production-build", "pages-static-export", "browser-journeys"],
+    "performance": ["production-build", "browser-journeys"],
+    "accessibility": ["browser-journeys"],
+    "operability": ["pages-static-export", "docs-records-audit"]
+  }
+}

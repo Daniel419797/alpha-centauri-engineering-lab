@@ -32,7 +32,7 @@ export function ProximaView() {
         </h1>
         <p className="proxima-lede">
           Proxima Centauri is the nearest star to Alpha Centauri: small, faint and easy to miss. It
-          isn&apos;t in the menu — you found it anyway. I&apos;m glad you did.
+          isn&apos;t in the menu. You found it anyway. I&apos;m glad you did.
         </p>
         {visitedBefore && (
           <p className="proxima-return">
@@ -159,9 +159,9 @@ export function ProximaView() {
               <blockquote>
                 &ldquo;There&apos;s always a quieter star just past the ones everyone knows about.
                 I&apos;m glad you&apos;re the kind of person who looks for it. Merry Christmas,
-                Jeffrey — keep looking up.&rdquo;
+                Jeffrey, keep looking up.&rdquo;
               </blockquote>
-              <span className="proxima-sign">— Daniel</span>
+              <span className="proxima-sign">- Daniel</span>
             </div>
 
             <div className="proxima-actions">
@@ -176,7 +176,7 @@ export function ProximaView() {
               </button>
               <span className="proxima-ping-note" role="status" aria-live="polite">
                 {pinged
-                  ? "Imaginary photons only. Nothing leaves this page — they would travel 4.25 years to a star that never knew they were sent."
+                  ? "Imaginary photons only. Nothing leaves this page. They would travel 4.25 years to a star that never knew they were sent."
                   : "A small wish sent toward the nearest star. No network, nothing leaves this page."}
               </span>
             </div>

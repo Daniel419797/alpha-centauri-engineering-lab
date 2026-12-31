@@ -1,0 +1,719 @@
+{
+  "about": "Manifest for every image in docs/research/website-design-types/. Live entries are captured by capture-references.mjs; demo and example entries are curated downloads from the source guides. All screenshots are for internal design research; designs belong to their creators.",
+  "captured": "2026-12-31",
+  "viewport": "1440x900 (DPR 1)",
+  "live": [
+    {
+      "id": "style-minimalism",
+      "name": "Minimalism",
+      "kind": "Style",
+      "image": "style-minimalism.jpg",
+      "credit": "Live capture: hay.com (31 Dec 2026).",
+      "url": "https://hay.dk/"
+    },
+    {
+      "id": "style-swiss",
+      "name": "Swiss / International Typographic Style",
+      "kind": "Style",
+      "image": "style-swiss.jpg",
+      "credit": "Live capture: ecal.ch (31 Dec 2026).",
+      "url": "https://ecal.ch/en/"
+    },
+    {
+      "id": "style-editorial",
+      "name": "Editorial Design",
+      "kind": "Style",
+      "image": "style-editorial.jpg",
+      "credit": "Live capture: thegentlewoman.co.uk (31 Dec 2026).",
+      "url": "https://thegentlewoman.co.uk/"
+    },
+    {
+      "id": "style-print",
+      "name": "Print-inspired / Paper-and-ink",
+      "kind": "Style",
+      "image": "style-print.jpg",
+      "credit": "Live capture: fieldnotesbrand.com (31 Dec 2026).",
+      "url": "https://fieldnotesbrand.com/"
+    },
+    {
+      "id": "style-brutalism",
+      "name": "Brutalism / Raw Web",
+      "kind": "Style",
+      "image": "style-brutalism.jpg",
+      "credit": "Live capture: berkshirehathaway.com (31 Dec 2026).",
+      "url": "https://www.berkshirehathaway.com/"
+    },
+    {
+      "id": "style-glassmorphism",
+      "name": "Glassmorphism / Liquid Glass",
+      "kind": "Style",
+      "image": "style-glassmorphism.jpg",
+      "credit": "Live capture: Apple Newsroom, Liquid Glass announcement (31 Dec 2026).",
+      "url": "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/"
+    },
+    {
+      "id": "style-neumorphism",
+      "name": "Neumorphism",
+      "kind": "Style",
+      "image": "style-neumorphism.jpg",
+      "credit": "Live capture: neumorphism.io (31 Dec 2026).",
+      "url": "https://neumorphism.io/"
+    },
+    {
+      "id": "style-flat-material",
+      "name": "Flat Design / Material Design",
+      "kind": "Style",
+      "image": "style-flat-material.jpg",
+      "credit": "Live capture: m3.material.io (31 Dec 2026).",
+      "url": "https://m3.material.io/"
+    },
+    {
+      "id": "style-dark-tech",
+      "name": "Dark Tech / Aurora Gradients",
+      "kind": "Style",
+      "image": "style-dark-tech.jpg",
+      "credit": "Live capture: linear.app (31 Dec 2026).",
+      "url": "https://linear.app/"
+    },
+    {
+      "id": "style-luxury",
+      "name": "Luxury & Quiet Luxury",
+      "kind": "Style",
+      "image": "style-luxury.jpg",
+      "credit": "Live capture: aman.com (31 Dec 2026).",
+      "url": "https://www.aman.com/"
+    },
+    {
+      "id": "style-terminal",
+      "name": "Terminal / CLI",
+      "kind": "Style",
+      "image": "style-terminal.jpg",
+      "credit": "Live capture: terminal.shop (31 Dec 2026).",
+      "url": "https://www.terminal.shop/"
+    },
+    {
+      "id": "style-sketch",
+      "name": "Hand-drawn / Conceptual Sketch",
+      "kind": "Style",
+      "image": "style-sketch.jpg",
+      "credit": "Live capture: balsamiq.com (31 Dec 2026).",
+      "url": "https://balsamiq.com/"
+    },
+    {
+      "id": "style-wabi-sabi",
+      "name": "Wabi-sabi",
+      "kind": "Style",
+      "image": "style-wabi-sabi.jpg",
+      "credit": "Live capture: axel-vervoordt.com (31 Dec 2026).",
+      "url": "https://www.axel-vervoordt.com/"
+    },
+    {
+      "id": "style-bohemian",
+      "name": "Bohemian",
+      "kind": "Style",
+      "image": "style-bohemian.jpg",
+      "credit": "Live capture: spell.co (31 Dec 2026).",
+      "url": "https://www.spell.co/"
+    },
+    {
+      "id": "style-bauhaus",
+      "name": "Bauhaus / Geometric Modernism",
+      "kind": "Style",
+      "image": "style-bauhaus.jpg",
+      "credit": "Live capture: bauhaus-dessau.de (31 Dec 2026).",
+      "url": "https://www.bauhaus-dessau.de/en/"
+    },
+    {
+      "id": "style-playful-chaos",
+      "name": "Playful Anti-design / Brand Chaos",
+      "kind": "Style",
+      "image": "style-playful-chaos.jpg",
+      "credit": "Live capture: oatly.com (31 Dec 2026).",
+      "url": "https://www.oatly.com/"
+    },
+    {
+      "id": "layout-13-magazine",
+      "name": "Magazine / Issue-led Layout",
+      "kind": "Layout",
+      "image": "layout-13-magazine.jpg",
+      "credit": "Live capture: kinfolk.com, Issue 62 page (31 Dec 2026).",
+      "url": "https://www.kinfolk.com/"
+    },
+    {
+      "id": "purpose-01-ecommerce",
+      "name": "E-commerce & Retail",
+      "kind": "Purpose",
+      "image": "purpose-01-ecommerce.jpg",
+      "credit": "Live capture: muji.com store page (31 Dec 2026).",
+      "url": "https://www.muji.com/"
+    },
+    {
+      "id": "purpose-02-fashion-beauty",
+      "name": "Fashion & Beauty",
+      "kind": "Purpose",
+      "image": "purpose-02-fashion-beauty.jpg",
+      "credit": "Live capture: glossier.com (31 Dec 2026).",
+      "url": "https://www.glossier.com/"
+    },
+    {
+      "id": "purpose-03-flagship",
+      "name": "Brand Flagship / Campaign",
+      "kind": "Purpose",
+      "image": "purpose-03-flagship.jpg",
+      "credit": "Live capture: dior.com fashion homepage (31 Dec 2026).",
+      "url": "https://www.dior.com/en_us/fashion"
+    },
+    {
+      "id": "purpose-04-saas",
+      "name": "SaaS / B2B Software",
+      "kind": "Purpose",
+      "image": "purpose-04-saas.jpg",
+      "credit": "Live capture: slack.com (31 Dec 2026).",
+      "url": "https://slack.com/"
+    },
+    {
+      "id": "purpose-05-fintech",
+      "name": "Fintech & Banking",
+      "kind": "Purpose",
+      "image": "purpose-05-fintech.jpg",
+      "credit": "Live capture: mercury.com (31 Dec 2026).",
+      "url": "https://mercury.com/"
+    },
+    {
+      "id": "purpose-06-ai-product",
+      "name": "AI Product / Copilot",
+      "kind": "Purpose",
+      "image": "purpose-06-ai-product.jpg",
+      "credit": "Live capture: lengo.ai (31 Dec 2026).",
+      "url": "https://www.lengo.ai/"
+    },
+    {
+      "id": "purpose-07-research-lab",
+      "name": "Research Lab / Institute",
+      "kind": "Purpose",
+      "image": "purpose-07-research-lab.jpg",
+      "credit": "Live capture: anthropic.com (31 Dec 2026).",
+      "url": "https://www.anthropic.com/"
+    },
+    {
+      "id": "purpose-08-devtools",
+      "name": "Developer Tools",
+      "kind": "Purpose",
+      "image": "purpose-08-devtools.jpg",
+      "credit": "Live capture: github.com (31 Dec 2026).",
+      "url": "https://github.com/"
+    },
+    {
+      "id": "purpose-09-docs",
+      "name": "Documentation / Knowledge Base",
+      "kind": "Purpose",
+      "image": "purpose-09-docs.jpg",
+      "credit": "Live capture: developer.mozilla.org (31 Dec 2026).",
+      "url": "https://developer.mozilla.org/en-US/"
+    },
+    {
+      "id": "purpose-10-dashboard",
+      "name": "Dashboard / Web App",
+      "kind": "Purpose",
+      "image": "purpose-10-dashboard.jpg",
+      "credit": "Live capture: metabase.com (showing a product analytics UI, 31 Dec 2026).",
+      "url": "https://www.metabase.com/"
+    },
+    {
+      "id": "purpose-11-data-journalism",
+      "name": "Data Journalism / Data-first",
+      "kind": "Purpose",
+      "image": "purpose-11-data-journalism.jpg",
+      "credit": "Live capture: pudding.cool (31 Dec 2026).",
+      "url": "https://pudding.cool/"
+    },
+    {
+      "id": "purpose-12-portfolio",
+      "name": "Portfolio",
+      "kind": "Purpose",
+      "image": "purpose-12-portfolio.jpg",
+      "credit": "Live capture: brittanychiang.com (31 Dec 2026).",
+      "url": "https://brittanychiang.com/"
+    },
+    {
+      "id": "purpose-13-agency",
+      "name": "Agency / Studio",
+      "kind": "Purpose",
+      "image": "purpose-13-agency.jpg",
+      "credit": "Live capture: pentagram.com (31 Dec 2026).",
+      "url": "https://www.pentagram.com/"
+    },
+    {
+      "id": "purpose-14-corporate",
+      "name": "Corporate / Enterprise",
+      "kind": "Purpose",
+      "image": "purpose-14-corporate.jpg",
+      "credit": "Live capture: ibm.com (31 Dec 2026).",
+      "url": "https://www.ibm.com/"
+    },
+    {
+      "id": "purpose-15-nonprofit",
+      "name": "Nonprofit / Cause",
+      "kind": "Purpose",
+      "image": "purpose-15-nonprofit.jpg",
+      "credit": "Live capture: charitywater.org (31 Dec 2026).",
+      "url": "https://www.charitywater.org/"
+    },
+    {
+      "id": "purpose-16-education",
+      "name": "Education / E-learning",
+      "kind": "Purpose",
+      "image": "purpose-16-education.jpg",
+      "credit": "Live capture: khanacademy.org (31 Dec 2026).",
+      "url": "https://www.khanacademy.org/"
+    },
+    {
+      "id": "purpose-17-kids",
+      "name": "Kids / Playful Learning",
+      "kind": "Purpose",
+      "image": "purpose-17-kids.jpg",
+      "credit": "Live capture: scratch.mit.edu (31 Dec 2026).",
+      "url": "https://scratch.mit.edu/"
+    },
+    {
+      "id": "purpose-18-government",
+      "name": "Government / Civic Services",
+      "kind": "Purpose",
+      "image": "purpose-18-government.jpg",
+      "credit": "Live capture: gov.uk (31 Dec 2026).",
+      "url": "https://www.gov.uk/"
+    },
+    {
+      "id": "purpose-19-healthcare",
+      "name": "Healthcare",
+      "kind": "Purpose",
+      "image": "purpose-19-healthcare.jpg",
+      "credit": "Live capture: onemedical.com (31 Dec 2026).",
+      "url": "https://www.onemedical.com/"
+    },
+    {
+      "id": "purpose-20-travel",
+      "name": "Travel & Hospitality",
+      "kind": "Purpose",
+      "image": "purpose-20-travel.jpg",
+      "credit": "Live capture: airbnb.com (31 Dec 2026).",
+      "url": "https://www.airbnb.com/"
+    },
+    {
+      "id": "purpose-21-restaurant",
+      "name": "Restaurant / Food & Drink",
+      "kind": "Purpose",
+      "image": "purpose-21-restaurant.jpg",
+      "credit": "Live capture: elevenmadisonpark.com (New Year's Eve notice visible, 31 Dec 2026).",
+      "url": "https://www.elevenmadisonpark.com/"
+    },
+    {
+      "id": "purpose-22-realestate",
+      "name": "Real Estate / Property",
+      "kind": "Purpose",
+      "image": "purpose-22-realestate.jpg",
+      "credit": "Live capture: themodernhouse.com (31 Dec 2026).",
+      "url": "https://www.themodernhouse.com/"
+    },
+    {
+      "id": "purpose-23-architecture",
+      "name": "Architecture & Design Practice",
+      "kind": "Purpose",
+      "image": "purpose-23-architecture.jpg",
+      "credit": "Live capture: big.dk (31 Dec 2026).",
+      "url": "https://big.dk/"
+    },
+    {
+      "id": "purpose-24-events",
+      "name": "Events & Conferences",
+      "kind": "Purpose",
+      "image": "purpose-24-events.jpg",
+      "credit": "Live capture: config.figma.com (31 Dec 2026).",
+      "url": "https://config.figma.com/"
+    },
+    {
+      "id": "purpose-25-news",
+      "name": "News & Media",
+      "kind": "Purpose",
+      "image": "purpose-25-news.jpg",
+      "credit": "Live capture: theverge.com (31 Dec 2026).",
+      "url": "https://www.theverge.com/"
+    },
+    {
+      "id": "purpose-26-blog",
+      "name": "Blog / Personal Site",
+      "kind": "Purpose",
+      "image": "purpose-26-blog.jpg",
+      "credit": "Live capture: craigmod.com (31 Dec 2026).",
+      "url": "https://craigmod.com/"
+    },
+    {
+      "id": "purpose-27-community",
+      "name": "Community & Forum",
+      "kind": "Purpose",
+      "image": "purpose-27-community.jpg",
+      "credit": "Live capture: are.na (31 Dec 2026).",
+      "url": "https://www.are.na/"
+    },
+    {
+      "id": "purpose-28-membership",
+      "name": "Membership & Subscription",
+      "kind": "Purpose",
+      "image": "purpose-28-membership.jpg",
+      "credit": "Live capture: substack.com (31 Dec 2026).",
+      "url": "https://substack.com/"
+    },
+    {
+      "id": "purpose-29-booking",
+      "name": "Booking & Scheduling",
+      "kind": "Purpose",
+      "image": "purpose-29-booking.jpg",
+      "credit": "Live capture: cal.com (31 Dec 2026).",
+      "url": "https://cal.com/"
+    },
+    {
+      "id": "purpose-30-marketplace",
+      "name": "Marketplace / Search-driven Library",
+      "kind": "Purpose",
+      "image": "purpose-30-marketplace.jpg",
+      "credit": "Live capture: unsplash.com (31 Dec 2026).",
+      "url": "https://unsplash.com/"
+    },
+    {
+      "id": "purpose-31-music",
+      "name": "Music & Audio",
+      "kind": "Purpose",
+      "image": "purpose-31-music.jpg",
+      "credit": "Live capture: bandcamp.com (31 Dec 2026).",
+      "url": "https://bandcamp.com/"
+    },
+    {
+      "id": "purpose-32-entertainment",
+      "name": "Film & Entertainment",
+      "kind": "Purpose",
+      "image": "purpose-32-entertainment.jpg",
+      "credit": "Live capture: a24films.com (31 Dec 2026).",
+      "url": "https://a24films.com/"
+    },
+    {
+      "id": "purpose-33-sports",
+      "name": "Sports & Fitness",
+      "kind": "Purpose",
+      "image": "purpose-33-sports.jpg",
+      "credit": "Live capture: strava.com (31 Dec 2026).",
+      "url": "https://www.strava.com/"
+    },
+    {
+      "id": "purpose-34-sustainability",
+      "name": "Sustainability & Outdoors",
+      "kind": "Purpose",
+      "image": "purpose-34-sustainability.jpg",
+      "credit": "Live capture: patagonia.com (31 Dec 2026).",
+      "url": "https://www.patagonia.com/home/"
+    },
+    {
+      "id": "purpose-35-web3",
+      "name": "Web3 / Crypto",
+      "kind": "Purpose",
+      "image": "purpose-35-web3.jpg",
+      "credit": "Live capture: ethereum.org (31 Dec 2026).",
+      "url": "https://ethereum.org/en/"
+    },
+    {
+      "id": "purpose-36-creator-commerce",
+      "name": "Creator Commerce",
+      "kind": "Purpose",
+      "image": "purpose-36-creator-commerce.jpg",
+      "credit": "Live capture: gumroad.com (31 Dec 2026).",
+      "url": "https://gumroad.com/"
+    },
+    {
+      "id": "purpose-37-workspace",
+      "name": "Workspace & Productivity",
+      "kind": "Purpose",
+      "image": "purpose-37-workspace.jpg",
+      "credit": "Live capture: notion.com (31 Dec 2026).",
+      "url": "https://www.notion.com/"
+    }
+  ],
+  "demo": [
+    {
+      "id": "style-neobrutalism",
+      "name": "Neo-brutalism",
+      "kind": "Style",
+      "image": "style-neobrutalism.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (screenshot of Neobrutalism.dev).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/neobrutalism.jpg"
+    },
+    {
+      "id": "style-claymorphism",
+      "name": "Claymorphism",
+      "kind": "Style",
+      "image": "style-claymorphism.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (Wagner's clay reference).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/claymorphism.jpg"
+    },
+    {
+      "id": "style-bento",
+      "name": "Bento Grid",
+      "kind": "Style",
+      "image": "style-bento.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (Chris Lemke's bento reference).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/bento.jpg"
+    },
+    {
+      "id": "style-maximalism",
+      "name": "Maximalism",
+      "kind": "Style",
+      "image": "style-maximalism.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (Chris Lemke's maximalism reference).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/maximalism.jpg"
+    },
+    {
+      "id": "style-scrapbook",
+      "name": "Scrapbook / Collage",
+      "kind": "Style",
+      "image": "style-scrapbook.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (Scrapbook component showcase).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/scrapbook.jpg"
+    },
+    {
+      "id": "style-surrealism",
+      "name": "Surrealism",
+      "kind": "Style",
+      "image": "style-surrealism.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (Chris Lemke's surrealism reference).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/surrealism.jpg"
+    },
+    {
+      "id": "style-y2k",
+      "name": "Y2K Aesthetic",
+      "kind": "Style",
+      "image": "style-y2k.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (Chris Lemke's Y2K futurism reference).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/y2k.jpg"
+    },
+    {
+      "id": "style-cybercore",
+      "name": "Cybercore",
+      "kind": "Style",
+      "image": "style-cybercore.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (Unicode Angel, a Neocities personal site).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/cybercore.jpg"
+    },
+    {
+      "id": "style-synthwave",
+      "name": "Synthwave / Vaporwave",
+      "kind": "Style",
+      "image": "style-synthwave.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (Chris Lemke's synthwave reference).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/synthwave.jpg"
+    },
+    {
+      "id": "style-cyberpunk",
+      "name": "Cyberpunk",
+      "kind": "Style",
+      "image": "style-cyberpunk.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (Chris Lemke's cyberpunk reference).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/cyberpunk.jpg"
+    },
+    {
+      "id": "style-pixel",
+      "name": "Pixel Art / 8-bit",
+      "kind": "Style",
+      "image": "style-pixel.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (NES.css component showcase).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/pixel.jpg"
+    },
+    {
+      "id": "style-ethereal",
+      "name": "Ethereal / Dreamcore",
+      "kind": "Style",
+      "image": "style-ethereal.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (Chris Lemke's ethereal reference).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/ethereal.jpg"
+    },
+    {
+      "id": "style-victorian",
+      "name": "Victorian / Heritage",
+      "kind": "Style",
+      "image": "style-victorian.jpg",
+      "credit": "Style demo via filtercoffee.dev's field guide (Chris Lemke's Victorian reference).",
+      "source": "https://filtercoffee.dev/blog/a-field-guide-to-web-design-styles",
+      "sourceName": "filtercoffee.dev — field guide to web design styles",
+      "imageUrl": "https://filtercoffee.dev/writing/web-design-styles/victorian.jpg"
+    }
+  ],
+  "example": [
+    {
+      "id": "layout-01-centred",
+      "name": "Centred Single Column",
+      "kind": "Layout",
+      "image": "layout-01-centred.jpg",
+      "credit": "Example screenshot: Raycast homepage, from Ploy's layout guide (29 Sep 2026).",
+      "source": "https://ploy.ai/blog/website-layout-examples",
+      "sourceName": "Ploy — 12 proven website layouts",
+      "imageUrl": "https://storage.googleapis.com/ployai/d21bf4ad-2458-43ee-9561-54c28ab0e85f/user/f76d0b72-website-layout-examples-01.webp"
+    },
+    {
+      "id": "layout-02-signup-hero",
+      "name": "Centred Signup-in-Hero",
+      "kind": "Layout",
+      "image": "layout-02-signup-hero.jpg",
+      "credit": "Example screenshot: Asana product page, from Ploy's layout guide (29 Sep 2026).",
+      "source": "https://ploy.ai/blog/website-layout-examples",
+      "sourceName": "Ploy — 12 proven website layouts",
+      "imageUrl": "https://storage.googleapis.com/ployai/d21bf4ad-2458-43ee-9561-54c28ab0e85f/user/284b2a24-website-layout-examples-02.webp"
+    },
+    {
+      "id": "layout-03-split-hero",
+      "name": "Split Hero",
+      "kind": "Layout",
+      "image": "layout-03-split-hero.jpg",
+      "credit": "Example screenshot: Brex homepage, from Ploy's layout guide (29 Sep 2026).",
+      "source": "https://ploy.ai/blog/website-layout-examples",
+      "sourceName": "Ploy — 12 proven website layouts",
+      "imageUrl": "https://storage.googleapis.com/ployai/d21bf4ad-2458-43ee-9561-54c28ab0e85f/user/21d0f237-website-layout-examples-03.webp"
+    },
+    {
+      "id": "layout-04-full-bleed",
+      "name": "Full-bleed Media Hero",
+      "kind": "Layout",
+      "image": "layout-04-full-bleed.jpg",
+      "credit": "Example screenshot: Mercury homepage, from Ploy's layout guide (29 Sep 2026).",
+      "source": "https://ploy.ai/blog/website-layout-examples",
+      "sourceName": "Ploy — 12 proven website layouts",
+      "imageUrl": "https://storage.googleapis.com/ployai/d21bf4ad-2458-43ee-9561-54c28ab0e85f/user/f01bbd19-website-layout-examples-04.webp"
+    },
+    {
+      "id": "layout-05-hero-above-product",
+      "name": "Hero Above Product",
+      "kind": "Layout",
+      "image": "layout-05-hero-above-product.jpg",
+      "credit": "Example screenshot: Linear homepage, from Ploy's layout guide (29 Sep 2026).",
+      "source": "https://ploy.ai/blog/website-layout-examples",
+      "sourceName": "Ploy — 12 proven website layouts",
+      "imageUrl": "https://storage.googleapis.com/ployai/d21bf4ad-2458-43ee-9561-54c28ab0e85f/user/caa2e7ee-website-layout-examples-05.webp"
+    },
+    {
+      "id": "layout-06-three-column",
+      "name": "Three-column Row",
+      "kind": "Layout",
+      "image": "layout-06-three-column.jpg",
+      "credit": "Example screenshot: Supabase homepage, from Ploy's layout guide (29 Sep 2026).",
+      "source": "https://ploy.ai/blog/website-layout-examples",
+      "sourceName": "Ploy — 12 proven website layouts",
+      "imageUrl": "https://storage.googleapis.com/ployai/d21bf4ad-2458-43ee-9561-54c28ab0e85f/user/d762faa8-website-layout-examples-06.webp"
+    },
+    {
+      "id": "layout-07-mixed-card-grid",
+      "name": "Mixed-size Card Grid",
+      "kind": "Layout",
+      "image": "layout-07-mixed-card-grid.jpg",
+      "credit": "Example screenshot: Notion Templates, from Ploy's layout guide (29 Sep 2026).",
+      "source": "https://ploy.ai/blog/website-layout-examples",
+      "sourceName": "Ploy — 12 proven website layouts",
+      "imageUrl": "https://storage.googleapis.com/ployai/d21bf4ad-2458-43ee-9561-54c28ab0e85f/user/45f54655-website-layout-examples-07.webp"
+    },
+    {
+      "id": "layout-08-tabbed-panel",
+      "name": "Tabbed Panel",
+      "kind": "Layout",
+      "image": "layout-08-tabbed-panel.jpg",
+      "credit": "Example screenshot: Amplitude homepage, from Ploy's layout guide (29 Sep 2026).",
+      "source": "https://ploy.ai/blog/website-layout-examples",
+      "sourceName": "Ploy — 12 proven website layouts",
+      "imageUrl": "https://storage.googleapis.com/ployai/d21bf4ad-2458-43ee-9561-54c28ab0e85f/user/a9cd7e00-website-layout-examples-08.webp"
+    },
+    {
+      "id": "layout-09-directory-filters",
+      "name": "Directory with Filters",
+      "kind": "Layout",
+      "image": "layout-09-directory-filters.jpg",
+      "credit": "Example screenshot: Zapier Apps directory, from Ploy's layout guide (29 Sep 2026).",
+      "source": "https://ploy.ai/blog/website-layout-examples",
+      "sourceName": "Ploy — 12 proven website layouts",
+      "imageUrl": "https://storage.googleapis.com/ployai/d21bf4ad-2458-43ee-9561-54c28ab0e85f/user/9d54a4e1-website-layout-examples-09.webp"
+    },
+    {
+      "id": "layout-10-sidebar-content",
+      "name": "Sidebar + Content",
+      "kind": "Layout",
+      "image": "layout-10-sidebar-content.jpg",
+      "credit": "Example screenshot: Stripe Payments docs, from Ploy's layout guide (29 Sep 2026).",
+      "source": "https://ploy.ai/blog/website-layout-examples",
+      "sourceName": "Ploy — 12 proven website layouts",
+      "imageUrl": "https://storage.googleapis.com/ployai/d21bf4ad-2458-43ee-9561-54c28ab0e85f/user/fe84b8fc-website-layout-examples-10.webp"
+    },
+    {
+      "id": "layout-11-dense-index",
+      "name": "Dense Index / Listing",
+      "kind": "Layout",
+      "image": "layout-11-dense-index.jpg",
+      "credit": "Example screenshot: Linear Customers, from Ploy's layout guide (29 Sep 2026).",
+      "source": "https://ploy.ai/blog/website-layout-examples",
+      "sourceName": "Ploy — 12 proven website layouts",
+      "imageUrl": "https://storage.googleapis.com/ployai/d21bf4ad-2458-43ee-9561-54c28ab0e85f/user/278f2ed9-website-layout-examples-11.webp"
+    },
+    {
+      "id": "layout-12-two-up-offer",
+      "name": "Two-up Split Offer",
+      "kind": "Layout",
+      "image": "layout-12-two-up-offer.jpg",
+      "credit": "Example screenshot: Headspace homepage, from Ploy's layout guide (29 Sep 2026).",
+      "source": "https://ploy.ai/blog/website-layout-examples",
+      "sourceName": "Ploy — 12 proven website layouts",
+      "imageUrl": "https://storage.googleapis.com/ployai/d21bf4ad-2458-43ee-9561-54c28ab0e85f/user/4b003a25-website-layout-examples-12.webp"
+    }
+  ],
+  "unused": [
+    {
+      "url": "https://www.aesop.com/",
+      "note": "Cloudflare challenge page; excluded."
+    },
+    {
+      "url": "https://www.patreon.com/",
+      "note": "Navigation timeout during capture; excluded."
+    },
+    {
+      "url": "https://www.duolingo.com/",
+      "note": "Screenshot timeout after heavy animation; excluded."
+    },
+    {
+      "url": "https://www.awwwards.com/",
+      "note": "Screenshot timeout; excluded."
+    },
+    {
+      "url": "https://museum.lingscars.com/",
+      "note": "Yellow consent modal covered the page; replaced by the maximalism style demo."
+    },
+    {
+      "url": "https://www.cyberpunk.net/",
+      "note": "Live capture was heavy/blank-prone; replaced by the cyberpunk style demo."
+    }
+  ]
+}

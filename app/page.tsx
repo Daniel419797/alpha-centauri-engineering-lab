@@ -38,7 +38,7 @@ export default function Home() {
                 </h2>
                 <p className="console-lede">
                   A little terminal that lives right here in the page. It knows a handful of
-                  commands about your machine and your gift — type one below, or press Tab to
+                  commands about your machine and your gift. Type one below, or press Tab to
                   finish a word and the up arrow to bring back what you typed before.
                 </p>
                 <ul className="console-tips">

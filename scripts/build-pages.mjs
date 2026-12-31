@@ -4,30 +4,31 @@ import path from "node:path";
 
 // Builds the static GitHub Pages mirror into ./out, under the repository subpath.
 // Kept as a script instead of inline env vars so it works in PowerShell, cmd and CI.
-// Next only emits ./out reliably with the default .next build directory, so the
-// existing .next (e.g. a production server build) is set aside and restored around
-// the export build. That keeps `npm run build:pages` safe to run between
-// `npm run build` and `next start` or Playwright.
+// Next empties its dist directory for the export build, so any existing build (the
+// default .next, or a NEXT_DIST_DIR such as .next-verify) is renamed aside and
+// restored around the export. That keeps `npm run build` -> `npm run build:pages`
+// safe for a later `next start`, Playwright run or a running `next dev` server.
 const cwd = process.cwd();
 const nextBin = path.join(cwd, "node_modules", "next", "dist", "bin", "next");
-const nextDir = path.join(cwd, ".next");
-const backupDir = path.join(cwd, ".next.server-backup");
+const distDirName = process.env.NEXT_DIST_DIR?.trim() || ".next";
+const distDir = path.join(cwd, distDirName);
+const backupDir = path.join(cwd, `${distDirName}.server-backup`);
 const env = {
   ...process.env,
   GITHUB_PAGES: "true",
 };
 
 let movedExisting = false;
-if (existsSync(nextDir) && !process.env.NEXT_DIST_DIR) {
+if (existsSync(distDir)) {
   rmSync(backupDir, { recursive: true, force: true });
-  renameSync(nextDir, backupDir);
+  renameSync(distDir, backupDir);
   movedExisting = true;
 }
 
 const restoreExisting = () => {
   if (!movedExisting) return;
-  rmSync(nextDir, { recursive: true, force: true });
-  renameSync(backupDir, nextDir);
+  rmSync(distDir, { recursive: true, force: true });
+  renameSync(backupDir, distDir);
   movedExisting = false;
 };
 

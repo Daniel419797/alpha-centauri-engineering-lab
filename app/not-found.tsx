@@ -13,7 +13,7 @@ export default function NotFound() {
           There&rsquo;s no page <em>here.</em>
         </h1>
         <p>
-          The address might be wrong, or the page may have moved. No harm done — the board is
+          The address might be wrong, or the page may have moved. No harm done. The board is
           still where you left it.
         </p>
         <div className="notfound-actions">

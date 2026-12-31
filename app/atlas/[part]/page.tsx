@@ -14,10 +14,10 @@ export async function generateMetadata({
   params: Promise<{ part: string }>;
 }): Promise<Metadata> {
   const { part } = await params;
-  if (!isAtlasId(part)) return { title: "Plate not found — Alpha Centauri" };
+  if (!isAtlasId(part)) return { title: "Plate not found · Alpha Centauri" };
   const plate = ATLAS_BY_ID[part];
   return {
-    title: `${plate.titleLead} ${plate.titleEm} — Specimen Atlas — Alpha Centauri`,
+    title: `${plate.titleLead} ${plate.titleEm} · Specimen Atlas · Alpha Centauri`,
     description: `${plate.subtitle} ${plate.body}`,
   };
 }

@@ -1,6 +1,6 @@
 /**
  * The Logbook: an honest making-of scrapbook.
- * Every card describes what was actually built for this gift — no invented
+ * Every card describes what was actually built for this gift, with no invented
  * biography, no fake telemetry, no imaginary screenshots.
  */
 
@@ -76,7 +76,7 @@ export const LOGBOOK_ENTRIES: LogbookEntry[] = [
     kicker: "The Overlord's Calibration",
     body: [
       "After the note comes a small ritual. Set the clock to 72 MHz, centre the fabric at 50, then hold the wax seal until it sets.",
-      "When all three line up, the page issues a Certificate of Schematic Excellence for Jeffrey Agadia, Schema Overlord — signed by Daniel and ready to print.",
+      "When all three line up, the page issues a Certificate of Schematic Excellence for Jeffrey Agadia, Schema Overlord, signed by Daniel and ready to print.",
     ],
     tags: ["ritual", "certificate", "AC-2026-1225"],
     artifact: "calibration",

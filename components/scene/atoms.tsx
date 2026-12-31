@@ -117,35 +117,134 @@ export function useGlow(
   return material;
 }
 
+export type InstanceTransform = {
+  position: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: [number, number, number];
+};
+
+/**
+ * Batches many small identical boxes (socket pins, SMD parts, fins, contact pads)
+ * into one instanced draw call so added detail stays cheap on software WebGL.
+ */
+export function Instances({
+  transforms,
+  size,
+  color,
+  metalness = 0.8,
+  roughness = 0.35,
+  emissive,
+  emissiveIntensity = 0,
+  castShadow = false,
+  receiveShadow = false,
+}: {
+  transforms: InstanceTransform[];
+  size: [number, number, number];
+  color: string;
+  metalness?: number;
+  roughness?: number;
+  emissive?: string;
+  emissiveIntensity?: number;
+  castShadow?: boolean;
+  receiveShadow?: boolean;
+}) {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const [sx, sy, sz] = size;
+  const geometry = useMemo(() => new THREE.BoxGeometry(sx, sy, sz), [sx, sy, sz]);
+  const material = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color,
+        metalness,
+        roughness,
+        emissive: emissive ?? "#000000",
+        emissiveIntensity,
+      }),
+    [color, metalness, roughness, emissive, emissiveIntensity],
+  );
+
+  useEffect(
+    () => () => {
+      geometry.dispose();
+      material.dispose();
+    },
+    [geometry, material],
+  );
+
+  useEffect(() => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const dummy = new THREE.Object3D();
+    transforms.forEach((item, index) => {
+      dummy.position.set(item.position[0], item.position[1], item.position[2]);
+      if (item.rotation) dummy.rotation.set(item.rotation[0], item.rotation[1], item.rotation[2]);
+      else dummy.rotation.set(0, 0, 0);
+      if (item.scale) dummy.scale.set(item.scale[0], item.scale[1], item.scale[2]);
+      else dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(index, dummy.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
+  }, [transforms]);
+
+  if (transforms.length === 0) return null;
+
+  return (
+    <instancedMesh
+      ref={ref}
+      args={[geometry, material, transforms.length]}
+      castShadow={castShadow}
+      receiveShadow={receiveShadow}
+      frustumCulled={false}
+    />
+  );
+}
+
+/** Solid polymer capacitor with sleeve stripe, scored aluminium top and polarity mark. */
 export function Capacitor({
   position,
   radius = 0.12,
   height = 0.4,
+  stripe = "#5c8dff",
 }: {
   position: [number, number, number];
   radius?: number;
   height?: number;
+  stripe?: string;
 }) {
   return (
     <group position={position}>
       <mesh castShadow position={[0, height / 2, 0]}>
         <cylinderGeometry args={[radius, radius, height, 20]} />
-        <meshStandardMaterial color="#1b1e26" metalness={0.55} roughness={0.34} />
+        <meshStandardMaterial color="#1a1d25" metalness={0.5} roughness={0.36} />
       </mesh>
-      <mesh position={[0, height + 0.008, 0]}>
-        <cylinderGeometry args={[radius * 0.9, radius * 0.9, 0.024, 20]} />
+      {/* polarity stripe on the sleeve */}
+      <mesh position={[radius * 0.92, height / 2, 0]}>
+        <boxGeometry args={[radius * 0.2, height * 0.86, radius * 0.62]} />
+        <meshStandardMaterial color={stripe} roughness={0.45} metalness={0.2} />
+      </mesh>
+      <mesh position={[0, height + 0.006, 0]}>
+        <cylinderGeometry args={[radius * 0.92, radius * 0.92, 0.02, 20]} />
         <meshStandardMaterial color="#d5d0c2" metalness={1} roughness={0.3} />
       </mesh>
-      <mesh position={[0, height + 0.024, 0]}>
-        <cylinderGeometry args={[radius * 0.42, radius * 0.42, 0.012, 16]} />
-        <meshStandardMaterial color="#262a33" metalness={0.6} roughness={0.42} />
+      <mesh position={[0, height + 0.02, 0]}>
+        <cylinderGeometry args={[radius * 0.74, radius * 0.74, 0.012, 20]} />
+        <meshStandardMaterial color="#b8b3a4" metalness={0.95} roughness={0.36} />
       </mesh>
-      {radius >= 0.14 && (
-        <mesh position={[radius * 0.58, height + 0.021, 0]}>
-          <boxGeometry args={[radius * 0.36, 0.008, radius * 0.52]} />
-          <meshStandardMaterial color="#f2c94c" roughness={0.5} />
-        </mesh>
-      )}
+      {/* vent score lines */}
+      <mesh position={[0, height + 0.028, 0]}>
+        <boxGeometry args={[radius * 1.12, 0.006, radius * 0.1]} />
+        <meshStandardMaterial color="#6d6a60" metalness={0.5} roughness={0.6} />
+      </mesh>
+      <mesh position={[0, height + 0.028, 0]} rotation={[0, Math.PI / 2, 0]}>
+        <boxGeometry args={[radius * 1.12, 0.006, radius * 0.1]} />
+        <meshStandardMaterial color="#6d6a60" metalness={0.5} roughness={0.6} />
+      </mesh>
+      <mesh position={[-radius * 0.52, height + 0.03, radius * 0.48]}>
+        <boxGeometry args={[radius * 0.28, 0.008, radius * 0.28]} />
+        <meshStandardMaterial color="#2a2d35" roughness={0.6} />
+      </mesh>
     </group>
   );
 }

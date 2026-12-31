@@ -29,16 +29,16 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Alpha Centauri — A Christmas gift for Jeffrey",
+  title: "Alpha Centauri · A Christmas gift for Jeffrey",
   description:
     "A Christmas gift from Daniel to Jeffrey Agadia: a concept motherboard you can turn and take apart, a small console, a signal to follow, six specimen plates and a sealed note.",
   applicationName: "Alpha Centauri · Engineering Division",
   authors: [{ name: "Daniel" }],
   keywords: ["Alpha Centauri", "engineering", "3D", "motherboard", "Christmas gift"],
   openGraph: {
-    title: "Alpha Centauri — A Christmas gift for Jeffrey",
+    title: "Alpha Centauri · A Christmas gift for Jeffrey",
     description:
-      "A small workshop on the internet, built for Jeffrey Agadia — Schema Overlord. Christmas 2026.",
+      "A small workshop on the internet, built for Jeffrey Agadia, Schema Overlord. Christmas 2026.",
     type: "website",
   },
 };

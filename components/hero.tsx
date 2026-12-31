@@ -43,7 +43,7 @@ export function Hero() {
           </h1>
           <p className="hero-lede hero-anim hero-anim-3">
             Merry Christmas, Jeffrey. I made this one just for you: a machine to take apart, a few
-            things to tinker with, and a letter from me. Take your time and look around — there&apos;s
+            things to tinker with, and a letter from me. Take your time and look around. There&apos;s
             no wrong place to start.
           </p>
           <div className="hero-actions hero-anim hero-anim-4">
@@ -57,7 +57,7 @@ export function Hero() {
             </button>
           </div>
           <p className="hero-fine hero-anim hero-anim-4">
-            A concept motherboard in real 3D — made for you to turn over and explore. Everything it
+            A concept motherboard in real 3D, made for you to turn over and explore, now with a full showcase build. Everything it
             does here is a simulation.
           </p>
         </div>

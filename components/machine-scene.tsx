@@ -8,8 +8,14 @@ import type { HardwareId } from "@/components/hardware-data";
 import { Board } from "./scene/board";
 import { ChipsetModel, CpuModel, IoModel, RamModel, SsdModel, VrmModel } from "./scene/part-models";
 import { createShadowTexture } from "./scene/pcb-textures";
+import {
+  TOWER_BOARD_ORIGIN,
+  TOWER_BOARD_ROTATION,
+  TOWER_FOCUS_VIEWS,
+  TowerBuild,
+} from "./scene/tower-build";
 
-export type MachineView = "assembled" | "exploded";
+export type MachineView = "assembled" | "exploded" | "tower";
 
 export type MachineSceneProps = {
   active: HardwareId;
@@ -27,6 +33,9 @@ type OrbitControlsRef = ComponentRef<typeof OrbitControls>;
 
 const VIEW_TARGET: [number, number, number] = [0.1, 0.15, -0.1];
 const VIEW_OFFSET: [number, number, number] = [8.4, 10.0, 11.9];
+
+const TOWER_VIEW_TARGET: [number, number, number] = [0.3, 15.1, 0.9];
+const TOWER_VIEW_OFFSET: [number, number, number] = [5.6, 7.4, 54.0];
 
 export const MACHINE_FOCUS_VIEWS: Record<
   HardwareId,
@@ -109,9 +118,23 @@ function easeInOutCubic(t: number) {
 
 function computeView(focusId: HardwareId | null, view: MachineView, aspect: number) {
   const fit = Math.max(1, 1.45 / Math.max(0.4, aspect));
+  const tower = view === "tower";
   const exploded = view === "exploded";
   const target = new THREE.Vector3();
   const offset = new THREE.Vector3();
+
+  if (tower) {
+    const towerFit = Math.max(1, 0.82 / Math.max(0.45, aspect));
+    if (!focusId) {
+      target.set(...TOWER_VIEW_TARGET);
+      offset.set(...TOWER_VIEW_OFFSET).multiplyScalar(towerFit);
+    } else {
+      const preset = TOWER_FOCUS_VIEWS[focusId];
+      target.set(...preset.target);
+      offset.set(...preset.offset).multiplyScalar(Math.max(1, 0.95 / Math.max(0.45, aspect)));
+    }
+    return { position: target.clone().add(offset), target };
+  }
 
   if (!focusId) {
     target.set(...VIEW_TARGET);
@@ -152,6 +175,7 @@ function CameraRig({
     t: number;
   } | null>(null);
   const hasMounted = useRef(false);
+  const tower = view === "tower";
 
   useEffect(() => {
     const goal = computeView(focusId, view, aspectRef.current);
@@ -204,10 +228,10 @@ function CameraRig({
       dampingFactor={0.08}
       rotateSpeed={0.72}
       zoomSpeed={0.85}
-      minDistance={3.2}
-      maxDistance={34}
-      minPolarAngle={0.12}
-      maxPolarAngle={Math.PI * 0.47}
+      minDistance={tower ? 8 : 3.2}
+      maxDistance={tower ? 125 : 80}
+      minPolarAngle={tower ? Math.PI * 0.2 : 0.12}
+      maxPolarAngle={tower ? Math.PI * 0.62 : Math.PI * 0.47}
       onStart={cancelFlight}
     />
   );
@@ -323,27 +347,37 @@ function RoutePulse({
   );
 }
 
-function WorkloadLight({ running, reducedMotion }: { running: boolean; reducedMotion: boolean }) {
+function WorkloadLight({
+  running,
+  reducedMotion,
+  tower,
+}: {
+  running: boolean;
+  reducedMotion: boolean;
+  tower: boolean;
+}) {
   const lightRef = useRef<THREE.PointLight>(null);
   useFrame((_, delta) => {
     const light = lightRef.current;
     if (!light) return;
-    const goal = running ? 70 : 16;
+    const idle = tower ? 34 : 16;
+    const active = tower ? 150 : 70;
+    const goal = running ? active : idle;
     light.intensity = reducedMotion ? goal : THREE.MathUtils.damp(light.intensity, goal, 4, delta);
   });
   return (
     <pointLight
       ref={lightRef}
-      position={[-0.6, 4.2, 0.6]}
-      intensity={16}
-      distance={18}
+      position={tower ? [0.3, 16, 8.5] : [-0.6, 4.2, 0.6]}
+      intensity={tower ? 34 : 16}
+      distance={tower ? 36 : 18}
       decay={2}
       color="#5c8dff"
     />
   );
 }
 
-function Dust({ reducedMotion }: { reducedMotion: boolean }) {
+function Dust({ reducedMotion, lift = 0 }: { reducedMotion: boolean; lift?: number }) {
   const pointsRef = useRef<THREE.Points>(null);
   const positions = useMemo(() => {
     const array = new Float32Array(110 * 3);
@@ -369,20 +403,22 @@ function Dust({ reducedMotion }: { reducedMotion: boolean }) {
   });
 
   return (
-    <points ref={pointsRef}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-      </bufferGeometry>
-      <pointsMaterial
-        color="#f4efe2"
-        size={0.035}
-        sizeAttenuation
-        transparent
-        opacity={0.42}
-        depthWrite={false}
-        blending={THREE.AdditiveBlending}
-      />
-    </points>
+    <group position={[0, lift, 0]}>
+      <points ref={pointsRef}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        </bufferGeometry>
+        <pointsMaterial
+          color="#f4efe2"
+          size={0.035}
+          sizeAttenuation
+          transparent
+          opacity={0.42}
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+        />
+      </points>
+    </group>
   );
 }
 
@@ -437,26 +473,30 @@ function DimGroup({
   return <group ref={groupRef}>{children}</group>;
 }
 
-function SceneContents({
+type BoardAssemblyProps = {
+  active: HardwareId;
+  hovered: HardwareId | null;
+  running: boolean;
+  exploded: boolean;
+  dimNonActive: boolean;
+  reducedMotion: boolean;
+  showRoutes: boolean;
+  onSelect: (id: HardwareId) => void;
+  onHover: (id: HardwareId | null) => void;
+};
+
+/** The AC-01 motherboard and its six selectable component models, in board space. */
+function BoardAssembly({
   active,
-  focusId,
-  focusNonce,
-  view,
+  hovered,
   running,
+  exploded,
   dimNonActive,
   reducedMotion,
-  hovered,
+  showRoutes,
   onSelect,
   onHover,
-}: MachineSceneProps & {
-  reducedMotion: boolean;
-  hovered: HardwareId | null;
-  onHover: (id: HardwareId | null) => void;
-}) {
-  const exploded = view === "exploded";
-  const shadowTexture = useMemo(() => createShadowTexture(), []);
-  useEffect(() => () => shadowTexture.dispose(), [shadowTexture]);
-
+}: BoardAssemblyProps) {
   const partProps = (id: HardwareId) => ({
     active: active === id,
     hovered: hovered === id,
@@ -469,6 +509,63 @@ function SceneContents({
 
   const isRouteEmphasized = (id: HardwareId) =>
     running || active === id || (active === "cpu" && id !== "power");
+
+  return (
+    <>
+      <Board />
+      <DimGroup dimmed={dimNonActive && active !== "cpu"} reducedMotion={reducedMotion}>
+        <CpuModel {...partProps("cpu")} />
+      </DimGroup>
+      <DimGroup dimmed={dimNonActive && active !== "memory"} reducedMotion={reducedMotion}>
+        <RamModel {...partProps("memory")} />
+      </DimGroup>
+      <DimGroup dimmed={dimNonActive && active !== "storage"} reducedMotion={reducedMotion}>
+        <SsdModel {...partProps("storage")} />
+      </DimGroup>
+      <DimGroup dimmed={dimNonActive && active !== "fabric"} reducedMotion={reducedMotion}>
+        <ChipsetModel {...partProps("fabric")} />
+      </DimGroup>
+      <DimGroup dimmed={dimNonActive && active !== "io"} reducedMotion={reducedMotion}>
+        <IoModel {...partProps("io")} />
+      </DimGroup>
+      <DimGroup dimmed={dimNonActive && active !== "power"} reducedMotion={reducedMotion}>
+        <VrmModel {...partProps("power")} />
+      </DimGroup>
+
+      {showRoutes &&
+        ROUTES.map((route) => (
+          <RoutePulse
+            key={route.id}
+            route={route}
+            emphasized={isRouteEmphasized(route.id)}
+            running={running}
+            reducedMotion={reducedMotion}
+          />
+        ))}
+    </>
+  );
+}
+
+function SceneContents({
+  active,
+  focusId,
+  focusNonce,
+  view,
+  running,
+  dimNonActive = false,
+  reducedMotion,
+  hovered,
+  onSelect,
+  onHover,
+}: MachineSceneProps & {
+  reducedMotion: boolean;
+  hovered: HardwareId | null;
+  onHover: (id: HardwareId | null) => void;
+}) {
+  const tower = view === "tower";
+  const exploded = view === "exploded";
+  const shadowTexture = useMemo(() => createShadowTexture(), []);
+  useEffect(() => () => shadowTexture.dispose(), [shadowTexture]);
 
   return (
     <>
@@ -502,70 +599,89 @@ function SceneContents({
         </group>
       </Environment>
 
-      <ambientLight intensity={0.34} color="#d8d2c4" />
+      <ambientLight intensity={tower ? 0.42 : 0.34} color="#d8d2c4" />
       <directionalLight
         castShadow
-        position={[-7, 12, 8]}
-        intensity={2.3}
+        position={tower ? [-9, 30, 26] : [-7, 12, 8]}
+        intensity={tower ? 2.5 : 2.3}
         color="#f4efe2"
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
-        shadow-camera-left={-9}
-        shadow-camera-right={9}
-        shadow-camera-top={9}
-        shadow-camera-bottom={-9}
+        shadow-camera-left={tower ? -19 : -9}
+        shadow-camera-right={tower ? 19 : 9}
+        shadow-camera-top={tower ? 19 : 9}
+        shadow-camera-bottom={tower ? -19 : -9}
         shadow-camera-near={1}
-        shadow-camera-far={34}
+        shadow-camera-far={tower ? 90 : 34}
         shadow-bias={-0.0004}
-        shadow-normalBias={0.02}
+        shadow-normalBias={tower ? 0.04 : 0.02}
       />
-      <directionalLight position={[9, 6, -7]} intensity={0.85} color="#5c8dff" />
-      <WorkloadLight running={running} reducedMotion={reducedMotion} />
+      <directionalLight
+        position={tower ? [12, 22, 14] : [9, 6, -7]}
+        intensity={tower ? 0.55 : 0.85}
+        color={tower ? "#8fb4ff" : "#5c8dff"}
+      />
+      <WorkloadLight running={running} reducedMotion={reducedMotion} tower={tower} />
 
       {/* Fade the far edge of the workbench floor into the night backdrop. */}
-      <fog attach="fog" args={["#141310", 26, 47]} />
+      <fog attach="fog" args={tower ? ["#141310", 40, 108] : ["#141310", 26, 47]} />
 
       {/* workbench floor + contact shadow */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.26, 0]} receiveShadow>
-        <planeGeometry args={[46, 46]} />
-        <meshStandardMaterial color="#141310" roughness={0.94} metalness={0.08} />
+        <planeGeometry args={[tower ? 110 : 46, tower ? 110 : 46]} />
+        <meshStandardMaterial
+          color={tower ? "#0c0b09" : "#141310"}
+          roughness={0.96}
+          metalness={0.04}
+        />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.252, 0]}>
-        <planeGeometry args={[19.5, 15.5]} />
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={tower ? [0.3, -0.252, 1.2] : [0, -0.252, 0]}
+      >
+        <planeGeometry args={tower ? [32, 24] : [19.5, 15.5]} />
         <meshBasicMaterial map={shadowTexture} transparent depthWrite={false} />
       </mesh>
 
-      <Board />
-      <DimGroup dimmed={dimNonActive === true && active !== "cpu"} reducedMotion={reducedMotion}>
-        <CpuModel {...partProps("cpu")} />
-      </DimGroup>
-      <DimGroup dimmed={dimNonActive === true && active !== "memory"} reducedMotion={reducedMotion}>
-        <RamModel {...partProps("memory")} />
-      </DimGroup>
-      <DimGroup dimmed={dimNonActive === true && active !== "storage"} reducedMotion={reducedMotion}>
-        <SsdModel {...partProps("storage")} />
-      </DimGroup>
-      <DimGroup dimmed={dimNonActive === true && active !== "fabric"} reducedMotion={reducedMotion}>
-        <ChipsetModel {...partProps("fabric")} />
-      </DimGroup>
-      <DimGroup dimmed={dimNonActive === true && active !== "io"} reducedMotion={reducedMotion}>
-        <IoModel {...partProps("io")} />
-      </DimGroup>
-      <DimGroup dimmed={dimNonActive === true && active !== "power"} reducedMotion={reducedMotion}>
-        <VrmModel {...partProps("power")} />
-      </DimGroup>
-
-      {ROUTES.map((route) => (
-        <RoutePulse
-          key={route.id}
-          route={route}
-          emphasized={isRouteEmphasized(route.id)}
+      {tower ? (
+        <>
+          <group position={TOWER_BOARD_ORIGIN} rotation={TOWER_BOARD_ROTATION}>
+            <BoardAssembly
+              active={active}
+              hovered={hovered}
+              running={running}
+              exploded={false}
+              dimNonActive={dimNonActive}
+              reducedMotion={reducedMotion}
+              showRoutes={false}
+              onSelect={onSelect}
+              onHover={onHover}
+            />
+          </group>
+          <TowerBuild
+            active={active}
+            hovered={hovered}
+            running={running}
+            reducedMotion={reducedMotion}
+            onSelect={onSelect}
+            onHover={onHover}
+          />
+        </>
+      ) : (
+        <BoardAssembly
+          active={active}
+          hovered={hovered}
           running={running}
+          exploded={exploded}
+          dimNonActive={dimNonActive}
           reducedMotion={reducedMotion}
+          showRoutes
+          onSelect={onSelect}
+          onHover={onHover}
         />
-      ))}
+      )}
 
-      <Dust reducedMotion={reducedMotion} />
+      <Dust reducedMotion={reducedMotion} lift={tower ? 11 : 0} />
       <CameraRig focusId={focusId} focusNonce={focusNonce} view={view} reducedMotion={reducedMotion} />
     </>
   );
@@ -599,7 +715,7 @@ export default function MachineScene(props: MachineSceneProps) {
       <Canvas
         shadows
         dpr={[1, 1.75]}
-        camera={{ fov: 33, near: 0.1, far: 140, position: [8.5, 10.15, 11.8] }}
+        camera={{ fov: 33, near: 0.1, far: 190, position: [8.5, 10.15, 11.8] }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
           gl.toneMappingExposure = 1.06;
@@ -611,6 +727,7 @@ export default function MachineScene(props: MachineSceneProps) {
       >
         <SceneContents
           {...props}
+          dimNonActive={props.dimNonActive ?? false}
           reducedMotion={reducedMotion}
           hovered={hovered}
           onHover={setHovered}

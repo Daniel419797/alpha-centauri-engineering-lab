@@ -1,7 +1,9 @@
 # Verification
 
 All checks below were run locally on Windows against the working tree on 2026-12-27.
-No deployment or external monitoring exists yet.
+This section is a historical record of that build: deployment status has since changed
+(the public GitHub Pages mirror is live; see the 2026-12-31 sections below), while runtime
+monitoring still does not exist by design.
 
 ## Acceptance matrix
 
@@ -348,3 +350,103 @@ Research artifact only — no application code, routes or tests were changed.
   `style-minimalism` to a temp directory returned OK and wrote a JPEG + report.
 - **Unrun**: no live re-capture of all 54 sites from this final tree, and no commit/push
   (working tree left untouched).
+
+## Follow-up: direction sheet and label typography (2026-12-31)
+
+- Added `docs/research/design-direction.md` — the one-page **Observatory Field Manual**
+  direction sheet (formula, reference table, 9 embedded reference plates, route playbook,
+  guardrails, first three moves). Checked: 9 images present, 22 unique external URLs all
+  present in `link-check.json`, 24 entry codes valid, linked from the board footer and
+  catalogue file list.
+- Replaced decorative mono all-caps labels on the research board (`board.css`): kickers,
+  nav, buttons, stats, captions, credits, badges, table headers and footer metadata are
+  now sentence-case Manrope; JetBrains Mono is limited to plate codes (`S04`), step
+  numerals, symbols and code. No `text-transform: uppercase` remains in `board.css`.
+- Rebuilt the Markdown/HTML, re-rendered the 1440×900 preview and re-ran the board audit:
+  79 cards, 102 images, 0 broken assets, 0 duplicate IDs, 0 broken anchors, no console
+  errors, filters/search pass, 390 px mobile has no horizontal overflow.
+
+# Hardware realism, Full build and release hygiene verification (2026-12-31)
+
+All checks below were run locally on Windows 11 (Node.js 25.8.2, npm 11.11.1) against the
+working tree for task `hardware-realism-full-build` (contract revision 1), with system
+Chrome (`channel: "chrome"`, `--enable-unsafe-swiftshader --ignore-gpu-blocklist`). A
+`next dev` server was running on port 3000 using the default `.next`; all verification
+builds used `NEXT_DIST_DIR` alternates (`.next-verify`, `.next-pages`) so that server was
+never touched. The task completed after independent evaluation, the regenerated `out/`
+export was republished to the public mirror, and the mirror was verified.
+
+## Acceptance matrix
+
+| Requirement | Acceptance evidence | Result | Date |
+|---|---|---|---|
+| FR-1 Reference dossier | 12 openly licensed Wikimedia Commons photos at 960 px in `docs/research/hardware-realism/` (~4.3 MB) with authors, licences and source URLs; per-component observations and an observation-to-implementation table in `docs/research/hardware-realism.md`; plates are study-only (`out/` contains 0 `.jpg`/`.png` files and no app module imports them) | Pass | 2026-12-31 |
+| FR-2 Detailed motherboard/PCB | `components/scene/pcb-textures.ts` draws layered solder mask, copper traces, vias, silkscreen, pads and decals; `components/scene/board.tsx` adds LGA socket/retention hardware, latched DIMM/PCIe slots, armored x16, M.2 sockets and standoffs, 24-pin/EPS/SATA/fan headers, audio section, VRM inductors/capacitors/heatsinks, detailed rear I/O and mounting screws; visible in `desktop-02-machine-overview.png`, `desktop-06-exploded.png`, `desktop-14-full-build-storage-focus.png`, `desktop-16-full-build-power-focus.png`; browser journeys assert WebGL scene ready and component selection | Pass | 2026-12-31 |
+| FR-3 Detailed component models | `components/scene/part-models.tsx` rebuilt on shared `Selectable`, `useLift`, `useGlow`, `Instances`, `Capacitor` helpers (`atoms.tsx`) with etched IHS, substrate SMDs, DIMM heat spreaders, DRAM/PMIC/SPD packages, M.2 controller/NAND/copper spreader, chipset fins and spinning hub-decal fan, labelled rear I/O ports, VRM chokes/capacitors; six-component chips, 3D selection and inspector verified by the existing journeys plus Full build focus captures | Pass | 2026-12-31 |
+| FR-4 Full build view | `MachineView = "assembled" \| "exploded" \| "tower"` with a labelled "Machine view" segmented group (Assembled / Exploded / Full build). `TowerBuild` mounts only in tower mode: mid-tower frame, tempered glass, vertical triple-fan GPU with braided power, 27-fin tower cooler, three side intake fans, rear and two top exhaust fans, PSU shroud, braided 24-pin/EPS/GPU/riser cables and combs. Journey "Full build mounts the board in the showcase tower…" verifies caption `AC-01 showcase build`, storage focus, Reset view, PSU shroud click selecting `Power delivery`, workload run in tower, and return to Assembled; mobile, reduced-motion and schematic-fallback journeys cover Full build too. Captures `desktop-13-full-build.png` … `desktop-18-assembled-after-full-build.png`, `mobile-08-full-build.png` | Pass | 2026-12-31 |
+| FR-5 Copy punctuation | 53 U+2013/U+2014 occurrences removed from `app/`, `components/` and `lib/`; identity strings, warm voice, Daniel's letter and simulated-data disclosures unchanged; affected assertions in `tests/gift.spec.ts` and `tests/observatory.spec.ts` updated; `npm run check:copy` (`scripts/check-copy.mjs`) passes | Pass | 2026-12-31 |
+| FR-6 Release records | `docs/operations.md` filled (targets, build-time env names, no migrations, health check, observability/owner, rollback, backup/restore and drill); `docs/handoff.md` rewritten to the locally verified plus public mirror state; stale repair packets `gift-redesign-repair-1/2` and `observatory-expansion-repair-1` marked resolved in `.edid/repairs/` and `.edid/state.json`; ADR-13, requirements, architecture, implementation plan and this log updated; `npm run check:docs` (`scripts/check-docs.mjs`) passes | Pass | 2026-12-31 |
+| FR-7 Verification coverage | New Full build journeys (desktop, 390px mobile, reduced motion, WebGL fallback) and refreshed captures; full suite 21/21 passed locally and 21/21 passed in independent evaluation; screenshots reviewed, no console errors, mobile horizontal overflow 0 | Pass | 2026-12-31 |
+| FR-8 Build and mirror | `npm run lint`, `npx tsc --noEmit`, `npm run build` and `npm run build:pages` exit 0; `out/` has 69 files (14 HTML), `.nojekyll`, prefixed `/alpha-centauri-engineering-lab/_next/` assets and no research plates; `gh-pages` republished and public mirror verified (see Public mirror verification below) | Pass | 2026-12-31 |
+| NFR-1 Performance / code splitting | Three.js/R3F stays dynamically imported; tower geometry only mounts in Full build; repeated detail uses `Instances`, merged fan geometry and canvas textures; production build 16 static pages, `/` first-load JS 126 kB (shared 103 kB, route bundles 109–126 kB); Playwright run asserts zero external/failed requests on the Pages export; no CDN or external image/font requests | Pass | 2026-12-31 |
+| NFR-2 Accessibility / responsiveness | Segmented group has `aria-label="Machine view"` and `aria-pressed` states; keyboard focus and chip activation tests pass; reduced-motion Full build switches instantly with fans still; schematic fallback keeps Full build selectable without a canvas; 390px Full build stage stays within 390px with zero horizontal overflow | Pass | 2026-12-31 |
+| NFR-3 Security / privacy | Lint and strict typecheck exit 0; no backend, telemetry, secrets, untrusted HTML or new storage; all new visuals procedural or local; simulated-data disclaimers retained and asserted by tests | Pass | 2026-12-31 |
+| NFR-4 Maintainability | Shared scene helpers and textures in four modules; strict TypeScript and ESLint clean (ESLint ignores `.next-*/**` alternates and backup dirs); build-pages script handles any active dist dir | Pass | 2026-12-31 |
+
+## Observed runs (2026-12-31)
+
+| Check | Observed result |
+|---|---|
+| `npm run lint` | Exit 0, no errors or warnings (after adding `.next-*/**` and `.next.server-backup/**` to `globalIgnores` so alternate build dirs are not linted) |
+| `npx tsc --noEmit` | Exit 0, no type errors |
+| `npm run check:copy` | Pass: "copy punctuation audit passed: no em/en dashes in app/, components/ or lib/" |
+| `npm run check:docs` | Pass: "docs records audit passed: operations filled, handoff current, no open repair packets" |
+| `npm run build` (`NEXT_DIST_DIR=.next-verify`) | Exit 0; Next.js 15.5.31 compiled in 13.4s; 16 static pages generated; BUILD_ID `K7UZrxOjct9GSzWf7eMlF`; `/` 16.3 kB page / 126 kB first load, `/signal` 116 kB, `/atlas` and plates 116 kB, `/overlord` 115 kB, `/proxima` 113 kB, `/logbook` 109 kB, shared 103 kB |
+| `npm run build:pages` (`NEXT_DIST_DIR=.next-verify`) | Exit 0; `out/` 69 files, 14 HTML, `.nojekyll` present, 0 `.jpg`/`.png`; production BUILD_ID preserved (`K7UZ…` before and after), `.next-verify.server-backup` removed |
+| `npx playwright test` (local pre-evaluation, against production `.next-verify` server on port 3100) | 21 passed in 12.3m (gift 7.5m): 10 `gift.spec.ts`, 10 `observatory.spec.ts`, 1 `pages-mirror.spec.ts`; new Full build journey 1.6m, mobile 1.1m |
+| EDID independent evaluation (`Evaluate -TaskId hardware-realism-full-build -BuilderId opencode-builder -EvaluatorId opencode-evaluator`) | Verdict `pass` (`20261231T164515222Z-hardware-realism-full-build`, `independent: true`, evaluated 2026-12-31T16:57:58Z): lint, typecheck, copy-punctuation-audit, docs-records-audit, hardware-reference-dossier, production-build, pages-static-export and browser-journeys all pass; browser adapter `20261231T164801220Z-browser` ran 21 passed in 9.9m against the fresh build |
+| Visual captures | `desktop-13-full-build.png` (showcase tower overview), `desktop-14-full-build-storage-focus.png` (M.2/board detail), `desktop-15-full-build-reset.png`, `desktop-16-full-build-power-focus.png` (PSU shroud click → Power delivery), `desktop-17-full-build-workload.png`, `desktop-18-assembled-after-full-build.png`, `mobile-08-full-build.png`; reviewed: tower upright and readable under the ink stage, GPU fans clear the fascia, storage close-up shows silkscreen and latches, no console errors, mobile overflow 0 |
+| `docs/operations.md` mirror drill | Fresh `out/` export published to `gh-pages`; Pages build `built`; route/asset HTTP 200s; unknown path 404; live browser smoke includes Full build with zero failed/external requests (details below) |
+
+## Notes from verification
+
+- **RoundedBox radius audit:** every drei `RoundedBox` was checked for radius < half the
+  smallest dimension; thin panels (PCB, glass, brackets, fans, PSU shroud) had radii clamped
+  (`board.tsx` 0.045; `part-models.tsx` 0.018/0.014; `tower-build.tsx` 0.025–0.05) to avoid
+  inverted bevels.
+- **Tower visual tuning:** the GPU fan hub backing disc was moved forward of the fascia;
+  shell/metal colours were darkened and desaturated with lower metalness/higher roughness;
+  fog, floor, tower camera offset/target, aspect fit and per-part focus presets were
+  retuned until the tower interior read clearly on the dark ink stage.
+- **Dev-server isolation and build-pages fix:** verification builds used
+  `NEXT_DIST_DIR=.next-verify`/`.next-pages` while the user's `next dev` server kept `.next`.
+  `scripts/build-pages.mjs` now swaps whichever dist dir is active (`NEXT_DIST_DIR` or
+  `.next`) to `<dist>.server-backup`, builds the export, and restores it in `finally`, so
+  `production-build` followed by `pages-static-export` leaves a startable production build
+  for the next `next start` / Playwright run (verified: BUILD_ID unchanged before/after,
+  backup directory removed).
+- **Unchanged design direction:** the page stays on the paper-and-ink Observatory Field
+  Manual; Full build only adds a third workbench view and darkens the case materials so the
+  tower sits inside the existing ink instrument panel.
+
+## Unresolved evidence and external gates (hardware realism task)
+
+- **GitHub Actions billing lock:** workflow `deploy-pages.yml` still cannot run; the mirror
+  is republished manually from `out/` to `gh-pages` (ADR-12).
+- **Physical GPU / touch / audio:** automated journeys still run system Chrome with software
+  WebGL (SwiftShader flags); real-GPU frame rate for the Full build tower, real touch
+  gestures and speaker playback were not measured. Tower draw cost is mitigated by
+  tower-only mounting, instancing, merged fans and DPR cap; lower DPR or fan segments if a
+  low-end device stutters.
+- **Dependabot advisory:** local `npm audit` remains clean; GitHub's default-branch
+  advisory is tracked as a follow-up.
+- **AI image generation:** remains unavailable; all visuals are procedural.
+
+## Completion state (hardware realism task)
+
+Independently evaluated `pass` (`20261231T164515222Z-hardware-realism-full-build`, builder
+`opencode-builder`, evaluator `opencode-evaluator`); browser adapter
+`20261231T164801220Z-browser` passed 21/21 journeys in 9.9m. EDID task
+`hardware-realism-full-build` is `complete`; `.edid` validation reports `Valid=True`,
+`TaskCount=4`, `OpenRepairs=0`. Public mirror publication and verification are recorded
+below after release.

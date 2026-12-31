@@ -284,3 +284,58 @@ site updates require running `npm run build:pages` and republishing `out/` to `g
 `gh-pages` branch is generated output and must not be edited by hand. The temporary hosts
 workaround was removed after mirror verification (hosts file identical to the pre-change
 backup).
+
+## ADR-13 - Reference-informed procedural realism, Full build tower view and copy punctuation guard
+
+**Status.** Accepted
+
+**Context.** Review feedback on the editorial rebuild said the 3D models still read as
+recognisable procedural approximations rather than convincing hardware, the workbench
+offered only a loose board (no complete PC), and the live copy still carried em dashes
+despite the plain-voice rewrite. The owner asked for an exceptional, visibly detailed 3D
+experience informed by real hardware, plus a detailed "Full build" view of the board
+inside a mid-tower showcase PC, while keeping the paper-and-ink direction (ADR-8/ADR-10),
+zero runtime external assets, performance and every existing interaction.
+
+**Decision.**
+
+- **Reference dossier:** twelve openly licensed Wikimedia Commons photographs (motherboard,
+  rear I/O plate, LGA socket, DDR5 UDIMM, Vengeance RGB DIMM, M.2 2280 drive, M.2
+  connector, RTX 4090, tower cooler, two tower interiors and an ATX case interior) are
+  stored at 960 px under `docs/research/hardware-realism/` with credits in
+  `docs/research/hardware-realism.md`. They are internal study material only, not bundled
+  or served; observations in the dossier drive procedural geometry and canvas textures.
+- **Scene rebuild:** shared helpers (`Selectable`, `useLift`, `useGlow`, `Instances`,
+  `Capacitor`) and expanded `pcb-textures.ts` (solder mask, silkscreen, decals for IHS,
+  RAM badges, SSD labels, chip badges, fan hubs, POST code, GPU strip, cooler badge, PSU
+  label, glass, shadow, braided sleeving) support rebuilt `board.tsx` and `part-models.tsx`.
+  Repeated details (pins, fins, vias, capacitors, inductors, arms) use instancing to keep
+  draw calls and memory down.
+- **Full build view:** `MachineView` becomes `"assembled" | "exploded" | "tower"`; the
+  segmented "Machine view" control in `machine-section.tsx` gains **Full build**. In tower
+  mode `machine-scene.tsx` mounts the same selectable `BoardAssembly` upright inside the
+  new `components/scene/tower-build.tsx` (mid-tower frame, motherboard tray, tempered glass,
+  vertical GPU with fans facing the glass, 27-fin tower CPU cooler, six case fans via
+  `case-fan.tsx`, PSU shroud, braided 24-pin/EPS/GPU cables, lighting) and hides flat route
+  pulses. Camera presets, aspect-fit overview, orbit limits, fog and shadow bounds are
+  tower-specific; selecting a component or Reset view works in both spaces, and changing
+  views clears focus so the overview shows.
+- **Copy punctuation:** em/en dashes are removed from `app/`, `components/` and `lib/`
+  (titles use `·` or colons, clauses use commas/periods, numeric ranges use a plain
+  hyphen, signature lines use a leading hyphen) without changing voice, identity strings,
+  simulated-data disclosures or meaning. `scripts/check-copy.mjs` (`npm run check:copy`)
+  guards the rule in `npm run verify`.
+- **Release records:** `scripts/check-docs.mjs` (`npm run check:docs`) fails on unfilled
+  `docs/operations.md` template items, stale "not deployed" handoff wording or open repair
+  packets; stale `gift-redesign-repair-1/2` and `observatory-expansion-repair-1` records
+  are marked resolved.
+
+**Consequences.** The 3D scene grows in code size but stays inside the existing dynamic
+`MachineScene` chunk; tower geometry renders only in Full build, instancing absorbs most
+repeated detail, and no image or external request is added. Reference plates remain
+internal documentation and are not redistributed with the app. Em/en dash cleanup is
+enforced by an automated audit; any future copy edit that reintroduces them fails
+`npm run verify`. This entry is intentionally appended after implementation so earlier
+ADRs remain untouched; if physical-device testing shows the tower overloads low-end GPUs,
+the simplest lever is reducing `dpr` or dropping case-fan segment counts in
+`case-fan.tsx` without changing the component contract.

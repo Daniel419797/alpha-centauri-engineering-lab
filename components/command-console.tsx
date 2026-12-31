@@ -79,7 +79,7 @@ const OUTPUT: Record<string, string[]> = {
     "Merry Christmas, Jeffrey.",
     "I'm really glad we're friends.",
     "Keep building things worth understanding.",
-    "— Daniel",
+    "- Daniel",
   ],
   ls: [
     "machine/   console/   note.txt   README.md",
@@ -234,7 +234,7 @@ export function CommandConsole() {
           entries.push(
             ...textEntries("output", [
               `No such component: ${command.slice("hardware.inspect".length).trim()}`,
-              "Try one of: cpu, memory, storage, fabric, io, power — or run hardware.inspect for all six.",
+              "Try one of: cpu, memory, storage, fabric, io, power, or run hardware.inspect for all six.",
             ]),
           );
         } else {
@@ -244,7 +244,7 @@ export function CommandConsole() {
               id: nextId(),
               kind: "hardware",
               partId: part.id,
-              line: `${part.short.toUpperCase().padEnd(7)} — ${part.role.toLowerCase()}`,
+              line: `${part.short.toUpperCase().padEnd(7)} - ${part.role.toLowerCase()}`,
             });
           });
         }
@@ -254,9 +254,9 @@ export function CommandConsole() {
         if (calibration.completed) {
           entries.push(
             ...textEntries("output", [
-              "Calibration complete — all three instruments aligned.",
+              "Calibration complete: all three instruments aligned.",
               "Certificate of Schematic Excellence",
-              "  Recipient:  Jeffrey Agadia — Schema Overlord",
+              "  Recipient:  Jeffrey Agadia, Schema Overlord",
               "  Issued:     Christmas Day, 2026",
               `  Serial:     ${CERTIFICATE_ID}`,
               "  Signed:     Daniel",
@@ -273,7 +273,7 @@ export function CommandConsole() {
           const aligned = [calibration.clock, calibration.fabric, calibration.schema].filter(Boolean).length;
           entries.push(
             ...textEntries("output", [
-              "Calibration incomplete — the certificate is still sealed.",
+              "Calibration incomplete: the certificate is still sealed.",
               "Three things to set: the clock, the fabric and the wax.",
               `Aligned so far: ${aligned} / 3.`,
             ]),
@@ -296,7 +296,7 @@ export function CommandConsole() {
         entries.push(...textEntries("output", ["Opening the Logbook…"]));
         navigate("/logbook");
       } else if (normalized === "proxima") {
-        entries.push(...textEntries("output", ["Proxima — the nearest star. You knew where to look."]));
+        entries.push(...textEntries("output", ["Proxima, the nearest star. You knew where to look."]));
         navigate("/proxima");
       } else if (normalized === "sudo" || normalized.startsWith("sudo ")) {
         entries.push(
@@ -402,7 +402,7 @@ export function CommandConsole() {
           <i />
           <i />
         </span>
-        <span className="terminal-title">alpha-centauri — operator console</span>
+        <span className="terminal-title">alpha-centauri · operator console</span>
         <span className={`terminal-badge ${calibrated ? "is-calibrated" : ""}`}>
           {calibrated ? `Calibrated · ${CERTIFICATE_ID}` : "Local · simulated"}
         </span>
@@ -440,7 +440,7 @@ export function CommandConsole() {
               return (
                 <div key={entry.id} className="terminal-cert-card">
                   <p className="terminal-cert-kicker">Certificate of Schematic Excellence</p>
-                  <strong>Schema Overlord — Jeffrey Agadia</strong>
+                  <strong>Schema Overlord · Jeffrey Agadia</strong>
                   {entry.lines.map((line) => (
                     <p key={line} className="terminal-line">
                       {line}

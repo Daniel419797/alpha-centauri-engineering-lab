@@ -42,7 +42,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="scroll-progress" aria-hidden="true" />
-      <Link className="wordmark" href="/" aria-label="Alpha Centauri — home">
+      <Link className="wordmark" href="/" aria-label="Alpha Centauri · home">
         <span className="wordmark-alpha" aria-hidden="true">
           α
         </span>
