@@ -185,8 +185,9 @@ status is not claimed.
 
 All checks below were run locally against the working tree for task
 `editorial-overhaul-pages-mirror` (contract revision 2, which includes the owner's request
-to warm the copy and rewrite Daniel's note). Deployment evidence is appended in the
-completion section once the public mirror is verified.
+to warm the copy and rewrite Daniel's note). The public mirror was deployed and verified
+after commit `e14c36d`; deployment evidence is recorded under **Deployment verification**
+below.
 
 ## Acceptance matrix
 
@@ -200,11 +201,11 @@ completion section once the public mirror is verified.
 | FR-6 Ornament removal | `rg` finds no orbit SVG, star-chart sky, drafting-corner or certificate orbit markup in `app/`, `components/`, `lib/`; interstitial is a solid cobalt typographic band with the six Atlas links; captures confirmed | Pass | 2026-12-31 |
 | FR-7 Accessibility and resilience | Desktop 1440×900, mobile 390×844, reduced-motion, print-media and WebGL-fallback journeys all pass; `overflow=0` on all 17 fresh review captures; print captures show Atlas plate and certificate isolated from site chrome; reduced-motion captures show static content with working controls | Pass | 2026-12-31 |
 | FR-8 Tests, docs and assets | `tests/gift.spec.ts` and `tests/observatory.spec.ts` updated to the new copy/markup; new `tests/pages-mirror.spec.ts`; favicon, metadata, README, requirements, decisions (ADR-8..11), architecture and verification updated; lint, typecheck and both builds pass | Pass | 2026-12-31 |
-| FR-9 Permanent GitHub Pages mirror | `npm run build:pages` exports all 16 routes to `out/` (14 HTML files: `404.html`, `404/index.html` and 12 route pages) with prefixed `_next`/asset URLs and `out/.nojekyll`; `tests/pages-mirror.spec.ts` passes against a GitHub-Pages-like static server; public URL verification recorded in the completion section | Local pass; public check pending | 2026-12-31 |
+| FR-9 Permanent GitHub Pages mirror | `npm run build:pages` exports all 16 routes to `out/` (14 HTML files: `404.html`, `404/index.html` and 12 route pages) with prefixed `_next`/asset URLs and `out/.nojekyll`; `tests/pages-mirror.spec.ts` passes against a GitHub-Pages-like static server; live mirror at `https://daniel419797.github.io/alpha-centauri-engineering-lab/` served from `gh-pages` (Pages build `built`, commit `2d40903`) and verified by HTTP checks plus a real-browser smoke run (22/22 checks) | Pass (public) | 2026-12-31 |
 | NFR-1 Build and performance | Production build and Pages export pass; shared First Load JS 103 kB, route bundles 109–126 kB, three.js scene chunks deferred; `externalRequests` assertions in journeys are empty; pages-mirror browser pass makes no failed or external requests | Pass | 2026-12-31 |
 | NFR-2 Browser verification | Full suite: 20 journeys (9 gift, 10 observatory, 1 pages-mirror). First complete run 19/20 in 15.0m exposed one console-reveal timing flake (fixed, see notes); targeted rerun passed; final independent evaluation run passed 20/20 in 9.2m (browser adapter `20261231T013758092Z-browser`) | Pass | 2026-12-31 |
 | NFR-3 Security and privacy | `npm run lint` and `npm run typecheck` exit 0; no backend, telemetry or secrets; guarded `localStorage`; React text rendering only; `npm audit --audit-level=moderate` reports 0 vulnerabilities locally (GitHub Dependabot still reports 1 moderate advisory on the default branch; see unresolved items) | Pass (local) | 2026-12-31 |
-| NFR-4 Operational continuity | Vercel configuration untouched (`next.config.ts` only branches on `GITHUB_PAGES=true`); `scripts/build-pages.mjs` sets the production `.next` build aside and restores it around the export build (verified BUILD_ID unchanged); workflow deploys `out/` on push to `main`; no build artifacts committed (`out/`, `.next` gitignored) | Pass (local); CI run pending | 2026-12-31 |
+| NFR-4 Operational continuity | Vercel configuration untouched (`next.config.ts` only branches on `GITHUB_PAGES=true`) and the healthy Vercel edge still serves the new build; `scripts/build-pages.mjs` sets the production `.next` build aside and restores it around the export build (verified BUILD_ID unchanged); workflow `deploy-pages.yml` is present on `main` for the GitHub Actions path; because Actions is account billing-locked (external gate, ADR-12), Pages is served from generated `gh-pages` branch, and the hosts workaround was removed to the pre-change state; no build artifacts committed (`out/`, `.next`, `.next.server-backup` gitignored) | Pass (local + public); Actions CI blocked externally | 2026-12-31 |
 
 ## Observed runs (2026-12-31)
 
@@ -219,6 +220,12 @@ completion section once the public mirror is verified.
 | `node test-results/review-capture.mjs` | 17 fresh captures: 8 desktop subpages (Signal, Atlas, `/atlas/memory`, Overlord, issued certificate, Logbook, Proxima, 404), 5 mobile subpages, print-media Atlas plate and certificate, reduced-motion home hero and Signal Room. `overflow=0` on every capture; no console/page errors except the expected 404 resource entry on `/atlas/not-a-part` |
 | `npm audit --audit-level=moderate` | 0 vulnerabilities locally |
 | EDID independent evaluation (`Evaluate -TaskId editorial-overhaul-pages-mirror -BuilderId opencode-builder -EvaluatorId opencode-evaluator`) | Verdict `pass` (`20261231T013337014Z-editorial-overhaul-pages-mirror`, `independent: true`): lint, typecheck, production-build, pages-static-export and browser-journeys (browser adapter `20261231T013758092Z-browser`, 20 passed in 9.2m) all pass | 2026-12-31 |
+| GitHub Actions workflow run `52881480425` (push `e14c36d`) | `build` job failed before any step: annotation "The job was not started because your account is locked due to a billing issue." `deploy` skipped. External account gate, not a workflow defect | 2026-12-31 |
+| GitHub Pages legacy build from `gh-pages` commit `2d40903` | Status `built` at 2026-12-31T01:57:56Z; 69 files served including `.nojekyll`, `404.html`, prefixed `_next/` assets | 2026-12-31 |
+| Public mirror HTTP checks | `/`, `/signal/`, `/atlas/`, `/atlas/memory/`, `/atlas/cpu/`, `/overlord/`, `/logbook/`, `/proxima/`, `/favicon.svg` → 200; unknown path → 404; `_next` CSS/JS assets → 200; HTML has `/alpha-centauri-engineering-lab/_next/` prefix and `For the mind` hero copy | 2026-12-31 |
+| `node test-results/public-mirror-smoke.mjs` (live mirror, system Chrome) | 22/22 checks passed: home 200, hero heading, paper background `rgb(244,239,226)`, 7 font faces loaded (4 self-hosted font files from mirror), 3D canvas attached, note dialog opens with the new letter copy, Escape closes it, all six subpage routes 200 with expected h1 and `overflow=0`, unknown path HTTP 404 with custom copy, zero external requests, zero failed requests, no unexpected console/page errors | 2026-12-31 |
+| Vercel health check (`curl --resolve`) | `alpha-centauri-engineering-lab-rge6.vercel.app` @ `216.198.79.195` → 200 (new warm-copy build, no old observatory strings) and @ `64.29.17.195` → 200; `alpha-centauri-engineering-lab.vercel.app` @ `216.198.79.67` timed out after 25 s. Public resolver answers still include stale `64.29.17.x` records (router-local resolution returns `64.29.17.67`), confirming the mirror is the reliable public address | 2026-12-31 |
+| Hosts workaround removal (elevated script `test-results/remove-vercel-hosts.ps1`) | Marker and both `64.29.17.131` lines removed (`lines_before=38`, `lines_after=35`, `remaining=0`); hosts file identical to pre-workaround backup `hosts.backup-20261230180535`; DNS cache flushed. Mirror resolves to GitHub Pages IPs and returns 200 locally; local Vercel resolution still hit stale `64.29.17.67` and timed out, as expected without the workaround | 2026-12-31 |
 
 ## Notes from verification
 
@@ -247,13 +254,56 @@ completion section once the public mirror is verified.
   sincere personal register; Daniel's letter was rewritten and `tests/gift.spec.ts` updated
   to assert the new passages. Simulation disclaimers and technical labels remain precise.
 
+## Deployment verification (2026-12-31)
+
+- **Commit and push:** `e14c36d` (`feat: editorial overhaul, warmer gift copy and GitHub
+  Pages mirror`) pushed to `origin/main` (`ed9ff51..e14c36d`). Pages was enabled via API
+  with build type `workflow`.
+- **Actions blocked externally:** workflow run `52881480425` (`Deploy GitHub Pages mirror`)
+  failed before any step started with the annotation "The job was not started because your
+  account is locked due to a billing issue." The repository is public and Actions is
+  enabled; the lock is on the account (ADR-12).
+- **Branch-based Pages deploy:** the clean `out/` export (69 files, ~2.96 MB, 14 HTML
+  files, `.nojekyll`) was committed to an orphan `gh-pages` branch (`decd810`), the Pages
+  source was set via API to `legacy` on `gh-pages` `/`, and a trigger commit (`2d40903`)
+  was pushed. The Pages build completed with status `built` at 2026-12-31T01:57:56Z.
+- **Public URL verified:** `https://daniel419797.github.io/alpha-centauri-engineering-lab/`
+  and all six subpage routes, `/atlas/memory/`, `/atlas/cpu/`, `/favicon.svg` and prefixed
+  `_next` CSS/JS assets return 200; an unknown path returns HTTP 404 with the custom 404
+  copy. A system-Chrome smoke script (`test-results/public-mirror-smoke.mjs`, log in
+  `test-results/public-mirror-smoke.log`) passed 22/22 checks: paper background
+  `rgb(244,239,226)`, 7 font faces loaded from mirror-hosted files, 3D canvas attached,
+  note dialog opens with the rewritten letter and closes on Escape, all subpages have
+  expected headings and `overflow=0`, and there are no external, failed or unexpected
+  requests. Captures `test-results/visual/review/public-home.png` and `public-404.png`
+  match the locally reviewed design.
+- **Vercel status:** `alpha-centauri-engineering-lab-rge6.vercel.app` returns 200 on
+  `216.198.79.195` (new warm-copy build confirmed in HTML) and on `64.29.17.195`;
+  `alpha-centauri-engineering-lab.vercel.app` timed out on `216.198.79.67` (25 s), and
+  public DNS answers still include stale `64.29.17.x` addresses. This PC's resolver still
+  returns `64.29.17.67` after cleanup. The mirror is therefore the reliable public
+  address.
+- **Temporary hosts workaround removed:** an elevated script removed the marker and both
+  `64.29.17.131` lines from `C:\Windows\System32\drivers\etc\hosts` and flushed DNS
+  (`lines_before=38`, `lines_after=35`, `remaining=0`). The hosts file is identical to the
+  pre-workaround backup `hosts.backup-20261230180535`; the GitHub Pages host now resolves
+  normally and returns 200 locally.
+- **EDID state:** task `editorial-overhaul-pages-mirror` completed after independent
+  evaluation `20261231T013337014Z-editorial-overhaul-pages-mirror` (`pass`); deployment
+  health evidence recorded. The strongest evidenced completion state is:
+  **implemented, locally verified by independent evaluation (20/20 journeys), and public
+  GitHub Pages mirror deployed and verified in a browser**. It is not claimed
+  production-proven: Actions CI is externally blocked and the `deployed` release gate
+  also expects migration, monitoring and rollback evidence kinds that are not configured
+  for this static personal site.
+
 ## Unresolved evidence and external gates
 
-- **GitHub Pages deployment and public URL verification:** pending commit/push, enabling
-  Pages (GitHub Actions source) and checking the workflow run on GitHub; appended below
-  once observed.
-- **Temporary hosts workaround:** still active on this PC until the public mirror is
-  verified, then removed (restoring the pre-change hosts state).
+- **GitHub Actions billing lock:** workflow `deploy-pages.yml` cannot run until the
+  GitHub account billing issue is resolved. Until then, any push to `main` triggers a run
+  that fails at account level and the live mirror updates only when `out/` is republished
+  to `gh-pages` (steps in `README.md`; ADR-12). When Actions works again, switch the Pages
+  source to GitHub Actions.
 - **Dependabot advisory:** local `npm audit` is clean, but GitHub reports 1 moderate advisory
   on the default branch; not resolved in this task (no failing local range), tracked as a
   follow-up.

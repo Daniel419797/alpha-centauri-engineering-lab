@@ -251,11 +251,18 @@ and the console.
   without breaking the server build. `.github/workflows/deploy-pages.yml` runs on pushes to
   `main` and manual dispatch with `pages: write`/`id-token: write`, building with Node 22
   and deploying via the official Pages actions.
+- **Current Pages source (ADR-12):** the GitHub account has an Actions billing lock, so the
+  first workflow run failed before starting (`52881480425`). The live mirror is therefore
+  served by GitHub Pages from the generated `gh-pages` branch (legacy branch build, commit
+  `2d40903`, status `built`), and `gh-pages` must be republished from `out/` for site
+  updates until the lock is cleared and the Pages source is switched back to GitHub
+  Actions. `main` remains the only source tree; `gh-pages` is generated output.
 - **Why GitHub Pages:** the public Vercel hostname resolved to healthy edge addresses from
   public resolvers, but some networks (including this PC's router) resolved stale addresses
   and timed out. A static mirror on GitHub Pages gives visitors a second, independent URL
   without changing the application architecture or adding cost. The local hosts-file
-  workaround is temporary and is removed once the mirror is verified.
+  workaround was temporary and has been removed; the hosts file matches its pre-change
+  backup.
 
 ### Verification strategy for this task
 
@@ -272,9 +279,13 @@ and the console.
 ### Tradeoffs, risks and reassessment triggers
 
 - **Two hosting targets:** Vercel and GitHub Pages remain live. Both serve the same tree;
-  if Vercel's platform build ever diverges, the Pages workflow is the canonical static
+  if Vercel's platform build ever diverges, the Pages mirror is the canonical static
   output. If maintaining two targets stops being useful, removing the Vercel project needs
   no code change.
+- **Pages publish path risk:** while Actions is billing-locked, the mirror does not update
+  on push; it updates only when `out/` is republished to `gh-pages`. Reassess as soon as
+  Actions is available again (switch Pages source to GitHub Actions and retire manual
+  publishing).
 - **Subpath coupling:** the Pages export depends on `basePath` being applied to every
   internal link and asset. The smoke test guards this; custom domains or a root user-site
   deployment only need `PAGES_BASE_PATH` set to the new path (or `""` for root).

@@ -255,3 +255,32 @@ invariants stand. The change is copy-only and trivially reversible. The rewrite 
 `scripts/build-pages.mjs` sets the existing `.next` production build aside and restores it
 around the static export build, so `npm run build:pages` can run between `npm run build`
 and `next start`/Playwright without breaking the production server.
+
+## ADR-12 - Serve the Pages mirror from `gh-pages` while Actions is billing-locked
+
+**Status.** Accepted
+
+**Context.** After commit `e14c36d` was pushed to `main`, GitHub Pages was enabled with the
+GitHub Actions build type, but the `Deploy GitHub Pages mirror` workflow
+(run `52881480425`) failed before any step ran. The job annotation reported: "The job was
+not started because your account is locked due to a billing issue." The repository is
+public and Actions is enabled; the lock is on the account, not the workflow. GitHub Pages
+can still be served without Actions from a branch.
+
+**Decision.** Publish the static export to an orphan `gh-pages` branch (initial publish
+commit `decd810`, trigger commit `2d40903`, 69 files including `.nojekyll`, `404.html` and
+prefixed `_next/` assets) and set the Pages source to `legacy` on `gh-pages` `/` via the
+API. The Pages build completed with status `built` on 2026-12-31T01:57:56Z and the public
+mirror was verified at `https://daniel419797.github.io/alpha-centauri-engineering-lab/`.
+`.github/workflows/deploy-pages.yml` stays in the repository as the intended automated
+path; when the Actions billing lock is cleared, switch the Pages source back to
+**GitHub Actions** and pushes to `main` will deploy again.
+
+**Consequences.** The public mirror works for all visitors today and is independent of
+Vercel and of the local hosts workaround. Until the Actions lock is cleared, pushes to
+`main` trigger a workflow run that fails at account level and do not update the site;
+site updates require running `npm run build:pages` and republishing `out/` to `gh-pages`
+(steps documented in `README.md`). Only the `main` tree is developed and tested; the
+`gh-pages` branch is generated output and must not be edited by hand. The temporary hosts
+workaround was removed after mirror verification (hosts file identical to the pre-change
+backup).

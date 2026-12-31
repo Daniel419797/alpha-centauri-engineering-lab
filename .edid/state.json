@@ -1,7 +1,7 @@
 {
     "version":  1,
     "project_state":  "locally_verified",
-    "phase":  "evaluate",
+    "phase":  "release",
     "active_task_id":  "editorial-overhaul-pages-mirror",
     "tasks":  [
                   {
@@ -58,7 +58,7 @@
                       "scope":  "product",
                       "risk":  "medium",
                       "mode":  "standard",
-                      "status":  "evaluated",
+                      "status":  "complete",
                       "depends_on":  [
 
                                      ],
@@ -74,7 +74,7 @@
                                            "credentials"
                                        ],
                       "created_at":  "2026-12-30T17:21:19.0208308Z",
-                      "updated_at":  "2026-12-30T17:21:19.0258274Z"
+                      "updated_at":  "2026-12-31T02:06:30.0278992Z"
                   }
               ],
     "evidence":  [
@@ -377,6 +377,16 @@
                          "summary":  "Exit code 0; expected 0",
                          "artifact_path":  ".edid/evidence/20261231T013337014Z-editorial-overhaul-pages-mirror/browser-journeys.log",
                          "recorded_at":  "2026-12-31T01:47:20.0831599Z"
+                     },
+                     {
+                         "id":  "0af0e70d63474fc5b6bcc1d364cce95c",
+                         "task_id":  "editorial-overhaul-pages-mirror",
+                         "kind":  "deployment_health",
+                         "source":  "GitHub Pages public mirror and Vercel edge verification 2026-12-31",
+                         "result":  "pass",
+                         "summary":  "Published out/ to orphan gh-pages (Pages legacy build commit 2d40903, status built); https://daniel419797.github.io/alpha-centauri-engineering-lab/ routes and prefixed assets return 200, unknown path 404, browser smoke 22/22 checks passed; Vercel rge6 served 200 on healthy edge; Actions workflow blocked by external account billing lock; temporary hosts workaround removed to pre-change backup state.",
+                         "artifact_path":  "docs/verification.md",
+                         "recorded_at":  "2026-12-31T02:06:29.0914032Z"
                      }
                  ],
     "evaluation_runs":  [
@@ -796,6 +806,6 @@
                                "created_at":  "2026-12-30T14:10:58.4200067Z"
                            }
                        ],
-    "last_handoff_at":  "2026-12-30T14:24:40.9034714Z",
-    "updated_at":  "2026-12-31T01:47:20.1312607Z"
+    "last_handoff_at":  "2026-12-31T02:06:33.0972935Z",
+    "updated_at":  "2026-12-31T02:06:33.1023274Z"
 }

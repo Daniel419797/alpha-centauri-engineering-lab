@@ -16,7 +16,7 @@ letter, and one hidden star.
 
 | Host | URL | Notes |
 |---|---|---|
-| GitHub Pages (permanent mirror) | `https://daniel419797.github.io/alpha-centauri-engineering-lab/` | Static export built by GitHub Actions on every push to `main`; no Vercel dependency. |
+| GitHub Pages (permanent mirror) | `https://daniel419797.github.io/alpha-centauri-engineering-lab/` | Static export published from the `gh-pages` branch; no Vercel dependency. |
 | Vercel | `https://alpha-centauri-engineering-lab-rge6.vercel.app/` | Kept live as a second address while the platform build remains healthy. |
 
 ## Routes
@@ -152,9 +152,27 @@ npm run build:pages   # static export into out/ with /alpha-centauri-engineering
 `scripts/build-pages.mjs` sets `GITHUB_PAGES=true` and runs `next build`. When
 `GITHUB_PAGES=true`, `next.config.ts` enables `output: "export"`, `trailingSlash: true`,
 `images.unoptimized`, and `basePath` `/alpha-centauri-engineering-lab` (override with
-`PAGES_BASE_PATH`). `.github/workflows/deploy-pages.yml` builds and deploys `out/` on pushes
-to `main` and on manual dispatch using the official GitHub Pages actions. In the repository
-settings, the Pages source must be set to **GitHub Actions**.
+`PAGES_BASE_PATH`).
+
+The live mirror is currently served by GitHub Pages from the generated **`gh-pages`**
+branch (**Deploy from a branch**, `gh-pages` / `/`), because GitHub Actions jobs are
+blocked by an account billing lock (ADR-12). `.github/workflows/deploy-pages.yml` is kept
+as the intended automated path: once Actions is available, set the Pages source to
+**GitHub Actions** and pushes to `main` will deploy `out/` automatically.
+
+Until then, publishing a site update is a build plus a branch publish:
+
+```powershell
+npm run build:pages
+# Publish out/ as a fresh commit on the orphan gh-pages branch, e.g. from a temporary worktree:
+#   git worktree add --detach <temp> HEAD
+#   pushd <temp>; git checkout --orphan gh-pages; git rm -rf . --quiet
+#   copy out\* and out\.nojekyll into <temp>
+#   git add -A -f; git commit -m "deploy: publish static GitHub Pages mirror"
+#   git push origin gh-pages; popd; git worktree remove --force <temp>
+```
+
+`gh-pages` is generated output — do not edit it by hand.
 
 Unknown paths on GitHub Pages render `404.html` with a 404 response from the Pages host (no
 custom server-side status logic).
