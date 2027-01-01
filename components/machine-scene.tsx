@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { type ComponentRef, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { HardwareId } from "@/components/hardware-data";
+import { boardMotion } from "@/lib/board-motion";
 import { Board } from "./scene/board";
 import { ChipsetModel, CpuModel, IoModel, RamModel, SsdModel, VrmModel } from "./scene/part-models";
 import { createShadowTexture } from "./scene/pcb-textures";
@@ -25,6 +26,8 @@ export type MachineSceneProps = {
   running: boolean;
   /** Guided tour: dim every component except the active one. */
   dimNonActive?: boolean;
+  /** Hero preview: exploded lift and an overview focus. */
+  preview?: boolean;
   onSelect: (id: HardwareId) => void;
   onContextLost: () => void;
 };
@@ -58,7 +61,7 @@ type RouteDef = {
 const ROUTES: RouteDef[] = [
   {
     id: "memory",
-    color: "#5c8dff",
+    color: "#7fc0ff",
     points: [
       [-1.0, 0.15, -0.75],
       [-0.5, 0.1, -0.75],
@@ -69,7 +72,7 @@ const ROUTES: RouteDef[] = [
   },
   {
     id: "storage",
-    color: "#5c8dff",
+    color: "#7fc0ff",
     points: [
       [-2.2, 0.15, 0.78],
       [-2.2, 0.1, 1.4],
@@ -79,7 +82,7 @@ const ROUTES: RouteDef[] = [
   },
   {
     id: "fabric",
-    color: "#5c8dff",
+    color: "#7fc0ff",
     points: [
       [-1.05, 0.15, 0.42],
       [-0.6, 0.1, 0.95],
@@ -91,7 +94,7 @@ const ROUTES: RouteDef[] = [
   },
   {
     id: "io",
-    color: "#5c8dff",
+    color: "#7fc0ff",
     points: [
       [-3.36, 0.15, -0.55],
       [-4.05, 0.1, -0.95],
@@ -102,7 +105,7 @@ const ROUTES: RouteDef[] = [
   },
   {
     id: "power",
-    color: "#f2c94c",
+    color: "#ffb35f",
     points: [
       [-3.78, 0.15, -3.22],
       [-3.32, 0.1, -2.68],
@@ -116,10 +119,15 @@ function easeInOutCubic(t: number) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-function computeView(focusId: HardwareId | null, view: MachineView, aspect: number) {
+function computeView(
+  focusId: HardwareId | null,
+  view: MachineView,
+  aspect: number,
+  preview = false,
+) {
   const fit = Math.max(1, 1.45 / Math.max(0.4, aspect));
   const tower = view === "tower";
-  const exploded = view === "exploded";
+  const exploded = view === "exploded" || (preview && !tower);
   const target = new THREE.Vector3();
   const offset = new THREE.Vector3();
 
@@ -152,19 +160,69 @@ function computeView(focusId: HardwareId | null, view: MachineView, aspect: numb
   return { position: target.clone().add(offset), target };
 }
 
+/** Applies the shared clockwise yaw around the board's vertical axis. */
+function BoardYaw({ reducedMotion, children }: { reducedMotion: boolean; children: ReactNode }) {
+  const groupRef = useRef<THREE.Group>(null);
+  const invalidate = useThree((state) => state.invalidate);
+
+  const applyYaw = useCallback(() => {
+    const group = groupRef.current;
+    if (!group) return;
+    group.rotation.y = -THREE.MathUtils.degToRad(boardMotion.getYawDegrees());
+  }, []);
+
+  useEffect(() => {
+    const unsubscribe = boardMotion.subscribe(() => {
+      applyYaw();
+      invalidate();
+    });
+    applyYaw();
+    invalidate();
+    return unsubscribe;
+  }, [applyYaw, invalidate]);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      boardMotion.setReducedMotion(true);
+      boardMotion.skipIntro();
+      applyYaw();
+      invalidate();
+      return;
+    }
+    const raf = window.requestAnimationFrame(() => {
+      boardMotion.startIntro(performance.now());
+      applyYaw();
+      invalidate();
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [reducedMotion, applyYaw, invalidate]);
+
+  useFrame(() => {
+    if (boardMotion.getState().introState === "running") {
+      boardMotion.tickIntro(performance.now());
+      invalidate();
+    }
+    applyYaw();
+  });
+
+  return <group ref={groupRef}>{children}</group>;
+}
+
 function CameraRig({
   focusId,
   focusNonce,
   view,
+  preview,
   reducedMotion,
 }: {
   focusId: HardwareId | null;
   focusNonce: number;
   view: MachineView;
+  preview: boolean;
   reducedMotion: boolean;
 }) {
   const controlsRef = useRef<OrbitControlsRef>(null);
-  const { camera, size } = useThree();
+  const { camera, size, invalidate } = useThree();
   const aspectRef = useRef(size.width / Math.max(1, size.height));
   aspectRef.current = size.width / Math.max(1, size.height);
   const flight = useRef<{
@@ -178,7 +236,7 @@ function CameraRig({
   const tower = view === "tower";
 
   useEffect(() => {
-    const goal = computeView(focusId, view, aspectRef.current);
+    const goal = computeView(focusId, view, aspectRef.current, preview);
     const controls = controlsRef.current;
     const intro = !hasMounted.current;
     hasMounted.current = true;
@@ -190,6 +248,7 @@ function CameraRig({
         controls.update();
       }
       flight.current = null;
+      invalidate();
       return;
     }
 
@@ -198,7 +257,8 @@ function CameraRig({
       : camera.position.clone();
     const fromTarget = intro ? goal.target.clone() : controls.target.clone();
     flight.current = { fromPos, fromTarget, toPos: goal.position, toTarget: goal.target, t: 0 };
-  }, [focusId, focusNonce, view, reducedMotion, camera]);
+    invalidate();
+  }, [focusId, focusNonce, view, preview, reducedMotion, camera, invalidate]);
 
   useFrame((_, delta) => {
     const current = flight.current;
@@ -211,7 +271,16 @@ function CameraRig({
       controls.target.lerpVectors(current.fromTarget, current.toTarget, k);
       controls.update();
     }
-    if (current.t >= 1) flight.current = null;
+    if (current.t >= 1) {
+      camera.position.copy(current.toPos);
+      if (controls) {
+        controls.target.copy(current.toTarget);
+        controls.update();
+      }
+      flight.current = null;
+    } else {
+      invalidate();
+    }
   });
 
   const cancelFlight = useCallback(() => {
@@ -287,6 +356,7 @@ function RoutePulse({
   const packets = useRef<(THREE.Mesh | null)[]>([]);
   const progress = useRef(0);
   const visibility = useRef(0);
+  const invalidate = useThree((state) => state.invalidate);
 
   useEffect(
     () => () => {
@@ -297,11 +367,23 @@ function RoutePulse({
     [tube, lineMaterial, packetMaterials],
   );
 
+  useEffect(() => {
+    invalidate();
+  }, [emphasized, running, reducedMotion, invalidate]);
+
   useFrame((_, delta) => {
     const goal = emphasized ? 1 : 0;
-    visibility.current = reducedMotion
-      ? goal
-      : THREE.MathUtils.damp(visibility.current, goal, 5, delta);
+    if (reducedMotion) {
+      visibility.current = goal;
+    } else {
+      const next = THREE.MathUtils.damp(
+        visibility.current,
+        goal,
+        5,
+        Math.min(delta, 0.1),
+      );
+      visibility.current = Math.abs(next - goal) < 0.002 ? goal : next;
+    }
     const v = visibility.current;
 
     lineMaterial.opacity = v * 0.34;
@@ -309,16 +391,19 @@ function RoutePulse({
       material.opacity = v * (running ? 0.95 : 0.85);
     });
 
+    const animated = running && !reducedMotion && v > 0.02;
     if (v > 0.02) {
-      if (!reducedMotion) {
-        progress.current = (progress.current + delta * (running ? 0.52 : 0.2)) % 1;
+      if (animated) {
+        progress.current = (progress.current + delta * 0.52) % 1;
       }
       packets.current.forEach((mesh, index) => {
         if (!mesh) return;
         mesh.visible = true;
         const t = (progress.current + index / 3) % 1;
         curve.getPointAt(t, mesh.position);
-        const scale = reducedMotion ? 1 : 1 + Math.sin((progress.current * 7 + index) * Math.PI * 2) * 0.2;
+        const scale = reducedMotion
+          ? 1
+          : 1 + Math.sin((progress.current * 7 + index) * Math.PI * 2) * 0.2;
         mesh.scale.setScalar(scale);
       });
     } else {
@@ -326,6 +411,9 @@ function RoutePulse({
         if (mesh) mesh.visible = false;
       });
     }
+
+    const settled = Math.abs(visibility.current - goal) < 0.0001;
+    if (animated || !settled) invalidate();
   });
 
   return (
@@ -357,13 +445,29 @@ function WorkloadLight({
   tower: boolean;
 }) {
   const lightRef = useRef<THREE.PointLight>(null);
+  const invalidate = useThree((state) => state.invalidate);
+
+  useEffect(() => {
+    invalidate();
+  }, [running, reducedMotion, tower, invalidate]);
+
   useFrame((_, delta) => {
     const light = lightRef.current;
     if (!light) return;
     const idle = tower ? 34 : 16;
     const active = tower ? 150 : 70;
     const goal = running ? active : idle;
-    light.intensity = reducedMotion ? goal : THREE.MathUtils.damp(light.intensity, goal, 4, delta);
+    if (reducedMotion) {
+      light.intensity = goal;
+      return;
+    }
+    const next = THREE.MathUtils.damp(light.intensity, goal, 4, Math.min(delta, 0.1));
+    if (Math.abs(next - goal) < 0.01) {
+      light.intensity = goal;
+      return;
+    }
+    light.intensity = next;
+    invalidate();
   });
   return (
     <pointLight
@@ -372,13 +476,12 @@ function WorkloadLight({
       intensity={tower ? 34 : 16}
       distance={tower ? 36 : 18}
       decay={2}
-      color="#5c8dff"
+      color="#7fc0ff"
     />
   );
 }
 
-function Dust({ reducedMotion, lift = 0 }: { reducedMotion: boolean; lift?: number }) {
-  const pointsRef = useRef<THREE.Points>(null);
+function Dust({ lift = 0 }: { lift?: number }) {
   const positions = useMemo(() => {
     const array = new Float32Array(110 * 3);
     let seed = 1337;
@@ -394,26 +497,18 @@ function Dust({ reducedMotion, lift = 0 }: { reducedMotion: boolean; lift?: numb
     return array;
   }, []);
 
-  useFrame(({ clock }) => {
-    const points = pointsRef.current;
-    if (!points || reducedMotion) return;
-    const t = clock.elapsedTime;
-    points.position.x = Math.sin(t * 0.08) * 0.5;
-    points.position.y = Math.sin(t * 0.14) * 0.16;
-  });
-
   return (
     <group position={[0, lift, 0]}>
-      <points ref={pointsRef}>
+      <points>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[positions, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          color="#f4efe2"
+          color="#d7e6ff"
           size={0.035}
           sizeAttenuation
           transparent
-          opacity={0.42}
+          opacity={0.52}
           depthWrite={false}
           blending={THREE.AdditiveBlending}
         />
@@ -435,6 +530,7 @@ function DimGroup({
   const groupRef = useRef<THREE.Group>(null);
   const factor = useRef(1);
   const applied = useRef(1);
+  const invalidate = useThree((state) => state.invalidate);
 
   const apply = (value: number) => {
     const group = groupRef.current;
@@ -460,14 +556,40 @@ function DimGroup({
     });
   };
 
+  useEffect(() => {
+    invalidate();
+  }, [dimmed, reducedMotion, invalidate]);
+
   useFrame((_, delta) => {
     const target = dimmed ? 0.15 : 1;
-    factor.current = reducedMotion
-      ? target
-      : THREE.MathUtils.damp(factor.current, target, 6, Math.min(delta, 0.05));
-    if (Math.abs(factor.current - applied.current) < 0.002) return;
-    applied.current = factor.current;
-    apply(factor.current);
+    if (reducedMotion) {
+      factor.current = target;
+      if (Math.abs(applied.current - target) > 0.0001) {
+        applied.current = target;
+        apply(target);
+      }
+      return;
+    }
+    const next = THREE.MathUtils.damp(
+      factor.current,
+      target,
+      6,
+      Math.min(delta, 0.05),
+    );
+    if (Math.abs(next - target) < 0.002) {
+      factor.current = target;
+      if (Math.abs(applied.current - target) > 0.0001) {
+        applied.current = target;
+        apply(target);
+      }
+      return;
+    }
+    factor.current = next;
+    if (Math.abs(next - applied.current) >= 0.002) {
+      applied.current = next;
+      apply(next);
+    }
+    invalidate();
   });
 
   return <group ref={groupRef}>{children}</group>;
@@ -552,6 +674,7 @@ function SceneContents({
   focusNonce,
   view,
   running,
+  preview = false,
   dimNonActive = false,
   reducedMotion,
   hovered,
@@ -563,9 +686,13 @@ function SceneContents({
   onHover: (id: HardwareId | null) => void;
 }) {
   const tower = view === "tower";
-  const exploded = view === "exploded";
+  const exploded = view === "exploded" || (preview && !tower);
   const shadowTexture = useMemo(() => createShadowTexture(), []);
+  const invalidate = useThree((state) => state.invalidate);
   useEffect(() => () => shadowTexture.dispose(), [shadowTexture]);
+  useEffect(() => {
+    invalidate();
+  });
 
   return (
     <>
@@ -573,66 +700,56 @@ function SceneContents({
         <group rotation={[-Math.PI / 3, 0, 0]}>
           <Lightformer
             form="rect"
-            intensity={5}
-            color="#f4efe2"
+            intensity={4.4}
+            color="#cfe2ff"
             position={[0, 6, 0]}
             rotation-x={Math.PI / 2}
             scale={[14, 9, 1]}
           />
           <Lightformer
             form="rect"
-            intensity={2.2}
-            color="#f2c94c"
+            intensity={2.4}
+            color="#ffb35f"
             position={[-9, 2, 2]}
             rotation-y={Math.PI / 2}
             scale={[7, 5, 1]}
           />
           <Lightformer
             form="rect"
-            intensity={2.8}
-            color="#5c8dff"
+            intensity={3.2}
+            color="#6aa9ff"
             position={[9, 3, -4]}
             rotation-y={-Math.PI / 2}
             scale={[7, 6, 1]}
           />
-          <Lightformer form="rect" intensity={2} color="#f4efe2" position={[0, 3, -10]} scale={[6, 3, 1]} />
+          <Lightformer form="rect" intensity={1.8} color="#9cc6ff" position={[0, 3, -10]} scale={[6, 3, 1]} />
         </group>
       </Environment>
 
-      <ambientLight intensity={tower ? 0.42 : 0.34} color="#d8d2c4" />
+      <ambientLight intensity={tower ? 0.4 : 0.32} color="#a9c2e6" />
       <directionalLight
-        castShadow
         position={tower ? [-9, 30, 26] : [-7, 12, 8]}
-        intensity={tower ? 2.5 : 2.3}
-        color="#f4efe2"
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
-        shadow-camera-left={tower ? -19 : -9}
-        shadow-camera-right={tower ? 19 : 9}
-        shadow-camera-top={tower ? 19 : 9}
-        shadow-camera-bottom={tower ? -19 : -9}
-        shadow-camera-near={1}
-        shadow-camera-far={tower ? 90 : 34}
-        shadow-bias={-0.0004}
-        shadow-normalBias={tower ? 0.04 : 0.02}
+        intensity={tower ? 2.3 : 2.15}
+        color="#f1ead9"
       />
       <directionalLight
         position={tower ? [12, 22, 14] : [9, 6, -7]}
-        intensity={tower ? 0.55 : 0.85}
-        color={tower ? "#8fb4ff" : "#5c8dff"}
+        intensity={tower ? 0.7 : 1.05}
+        color={tower ? "#7fb4ff" : "#6aa9ff"}
       />
+      <directionalLight position={[-10, 5, -8]} intensity={0.45} color="#ffb35f" />
       <WorkloadLight running={running} reducedMotion={reducedMotion} tower={tower} />
 
-      {/* Fade the far edge of the workbench floor into the night backdrop. */}
-      <fog attach="fog" args={tower ? ["#141310", 40, 108] : ["#141310", 26, 47]} />
+      {/* Fade the far edge of the workbench floor into the midnight backdrop. */}
+      <fog attach="fog" args={tower ? ["#070d19", 40, 108] : ["#070d19", 26, 47]} />
 
       {/* workbench floor + contact shadow */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.26, 0]} receiveShadow>
         <planeGeometry args={[tower ? 110 : 46, tower ? 110 : 46]} />
         <meshStandardMaterial
-          color={tower ? "#0c0b09" : "#141310"}
-          roughness={0.96}
-          metalness={0.04}
+          color={tower ? "#060c17" : "#081120"}
+          roughness={0.94}
+          metalness={0.06}
         />
       </mesh>
       <mesh
@@ -643,46 +760,54 @@ function SceneContents({
         <meshBasicMaterial map={shadowTexture} transparent depthWrite={false} />
       </mesh>
 
-      {tower ? (
-        <>
-          <group position={TOWER_BOARD_ORIGIN} rotation={TOWER_BOARD_ROTATION}>
-            <BoardAssembly
+      <BoardYaw reducedMotion={reducedMotion}>
+        {tower ? (
+          <>
+            <group position={TOWER_BOARD_ORIGIN} rotation={TOWER_BOARD_ROTATION}>
+              <BoardAssembly
+                active={active}
+                hovered={hovered}
+                running={running}
+                exploded={false}
+                dimNonActive={dimNonActive}
+                reducedMotion={reducedMotion}
+                showRoutes={false}
+                onSelect={onSelect}
+                onHover={onHover}
+              />
+            </group>
+            <TowerBuild
               active={active}
               hovered={hovered}
               running={running}
-              exploded={false}
-              dimNonActive={dimNonActive}
               reducedMotion={reducedMotion}
-              showRoutes={false}
               onSelect={onSelect}
               onHover={onHover}
             />
-          </group>
-          <TowerBuild
+          </>
+        ) : (
+          <BoardAssembly
             active={active}
             hovered={hovered}
             running={running}
+            exploded={exploded}
+            dimNonActive={dimNonActive}
             reducedMotion={reducedMotion}
+            showRoutes
             onSelect={onSelect}
             onHover={onHover}
           />
-        </>
-      ) : (
-        <BoardAssembly
-          active={active}
-          hovered={hovered}
-          running={running}
-          exploded={exploded}
-          dimNonActive={dimNonActive}
-          reducedMotion={reducedMotion}
-          showRoutes
-          onSelect={onSelect}
-          onHover={onHover}
-        />
-      )}
+        )}
+      </BoardYaw>
 
-      <Dust reducedMotion={reducedMotion} lift={tower ? 11 : 0} />
-      <CameraRig focusId={focusId} focusNonce={focusNonce} view={view} reducedMotion={reducedMotion} />
+      <Dust lift={tower ? 11 : 0} />
+      <CameraRig
+        focusId={focusId}
+        focusNonce={focusNonce}
+        view={view}
+        preview={preview}
+        reducedMotion={reducedMotion}
+      />
     </>
   );
 }
@@ -713,12 +838,18 @@ export default function MachineScene(props: MachineSceneProps) {
       }}
     >
       <Canvas
-        shadows
-        dpr={[1, 1.75]}
+        frameloop="demand"
+        dpr={[1, 1.35]}
         camera={{ fov: 33, near: 0.1, far: 190, position: [8.5, 10.15, 11.8] }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: "high-performance",
+          stencil: false,
+        }}
         onCreated={({ gl }) => {
-          gl.toneMappingExposure = 1.06;
+          gl.toneMappingExposure = 1.04;
+          gl.shadowMap.enabled = false;
           gl.domElement.addEventListener("webglcontextlost", (event) => {
             event.preventDefault();
             props.onContextLost();

@@ -522,6 +522,27 @@ test.describe("mobile layout", () => {
     await expect(page.locator("#hero-title")).toBeVisible();
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
     await page.waitForTimeout(1500);
+    // On a 390px screen the board finishes its one intro spin upright and the
+    // compact telemetry card stays above the fixed dock.
+    await expect(page.locator(".journey")).toHaveAttribute("data-intro-state", "done", {
+      timeout: 15_000,
+    });
+    await expect(page.locator(".journey")).toHaveAttribute("data-yaw-mod", "0.00");
+    // On a 390px screen the compact telemetry card stays above the fixed dock.
+    const heroDock = await page.evaluate(() => {
+      const telemetry = document.querySelector(".telemetry-card")!.getBoundingClientRect();
+      const dock = document.querySelector(".chapter-rail")!.getBoundingClientRect();
+      return {
+        telemetryBottom: telemetry.bottom,
+        dockTop: dock.top,
+        dockLeft: dock.left,
+        dockRight: dock.right,
+        viewportWidth: window.innerWidth,
+      };
+    });
+    expect(heroDock.telemetryBottom).toBeLessThanOrEqual(heroDock.dockTop);
+    expect(heroDock.dockLeft).toBeGreaterThanOrEqual(0);
+    expect(heroDock.dockRight).toBeLessThanOrEqual(heroDock.viewportWidth + 1);
     await shot(page, "mobile-01-hero");
 
     // 3D workbench
@@ -542,6 +563,15 @@ test.describe("mobile layout", () => {
     await expect(page.locator(".plate-caption")).toContainText("Full build");
     await page.waitForTimeout(1600);
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+    // Dock the mobile stage explicitly; the board must finish its turn upright.
+    await page.locator(".workbench-stage").evaluate((node) => {
+      const top = node.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, Math.max(0, top - 180));
+    });
+    await expect(page.locator(".journey")).toHaveAttribute("data-docked", "true");
+    await expect(page.locator(".journey")).toHaveAttribute("data-yaw-mod", "0.00", {
+      timeout: 15_000,
+    });
     const mobileStage = await page.locator(".workbench-stage").boundingBox();
     expect(mobileStage).not.toBeNull();
     expect(mobileStage!.x).toBeGreaterThanOrEqual(0);
@@ -628,6 +658,29 @@ test.describe("reduced motion", () => {
       .evaluate((node) => getComputedStyle(node).animationName);
     expect(heroAnimation).toBe("none");
 
+    // The scroll journey snaps instead of morphing: still in the hero, then docked.
+    const reducedJourney = page.locator(".journey");
+    await expect(reducedJourney).toHaveAttribute("data-docked", "false");
+    // Reduced motion disables the intro spin and any animated scroll turn.
+    await expect(reducedJourney).toHaveAttribute("data-intro-state", "skipped");
+    await expect(reducedJourney).toHaveAttribute("data-yaw", "0.00");
+    await expect(reducedJourney).toHaveAttribute("data-yaw-mod", "0.00");
+    await expect(reducedJourney).toHaveAttribute("data-scroll-yaw", "0.00");
+    await page.evaluate(() => {
+      const root = document.documentElement;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, 320);
+    });
+    await page.waitForTimeout(200);
+    expect(
+      await page
+        .locator(".journey")
+        .evaluate((node) => Number(getComputedStyle(node).getPropertyValue("--journey"))),
+    ).toBe(0);
+    await expect(reducedJourney).toHaveAttribute("data-docked", "false");
+    await expect(reducedJourney).toHaveAttribute("data-yaw", "0.00");
+    await expect(reducedJourney).toHaveAttribute("data-scroll-yaw", "0.00");
+
     // Scroll reveals are already visible without waiting for the transition.
     const consoleReveal = page.locator("#console .reveal").first();
     await expect(consoleReveal).toHaveCSS("opacity", "1");
@@ -639,6 +692,29 @@ test.describe("reduced motion", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
 
     await page.locator("#machine .workbench-stage").scrollIntoViewIfNeeded();
+    await expect(reducedJourney).toHaveAttribute("data-docked", "true");
+    expect(
+      await page
+        .locator(".journey")
+        .evaluate((node) => Number(getComputedStyle(node).getPropertyValue("--journey"))),
+    ).toBe(1);
+    await expect(reducedJourney).toHaveAttribute("data-yaw", "360.00");
+    await expect(reducedJourney).toHaveAttribute("data-yaw-mod", "0.00");
+    await expect(reducedJourney).toHaveAttribute("data-scroll-yaw", "360.00");
+    const reducedFit = await page.evaluate(() => {
+      const stage = document.querySelector(".stage-canvas")!.getBoundingClientRect();
+      const slot = document.querySelector(".workbench-stage")!.getBoundingClientRect();
+      return {
+        dx: Math.abs(stage.x - slot.x),
+        dy: Math.abs(stage.y - slot.y),
+        dw: Math.abs(stage.width - slot.width),
+        dh: Math.abs(stage.height - slot.height),
+      };
+    });
+    expect(reducedFit.dx).toBeLessThanOrEqual(2);
+    expect(reducedFit.dy).toBeLessThanOrEqual(2);
+    expect(reducedFit.dw).toBeLessThanOrEqual(2);
+    expect(reducedFit.dh).toBeLessThanOrEqual(2);
     await expect(page.locator(".part-chip").first()).toBeVisible();
     const reducedFullBuild = page.getByRole("button", { name: "Full build" });
     await reducedFullBuild.click();
@@ -689,7 +765,14 @@ test("WebGL failure falls back to an accessible, fully working 2D schematic", as
 
   const fallback = page.getByTestId("machine-fallback");
   await expect(fallback).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(".journey")).toHaveAttribute("data-fallback", "true");
+  await expect(page.locator(".journey")).toHaveAttribute("data-intro-state", "skipped");
+  await expect(page.locator(".journey")).toHaveAttribute("data-yaw-mod", "0.00");
+  await expect(page.locator(".stage-canvas")).toHaveCount(0);
   await expect(page.locator(".stage-canvas canvas")).toHaveCount(0);
+  await expect(page.locator(".hero-tease")).toHaveClass(/is-fallback/);
+  await expect(page.locator(".hero-tease-fallback")).toBeVisible();
+  await expect(page.locator(".telemetry-card")).toContainText("Schematic view");
   await expect(page.locator(".stage-status")).toContainText("Schematic view");
   await expect(page.getByRole("button", { name: "Reset view" })).toBeDisabled();
   await expect(fallback.locator(".fallback-hotspot")).toHaveCount(6);

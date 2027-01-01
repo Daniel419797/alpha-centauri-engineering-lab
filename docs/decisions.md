@@ -339,3 +339,153 @@ enforced by an automated audit; any future copy edit that reintroduces them fail
 ADRs remain untouched; if physical-device testing shows the tower overloads low-end GPUs,
 the simplest lever is reducing `dpr` or dropping case-fan segment counts in
 `case-fan.tsx` without changing the component contract.
+
+## ADR-14 - Orbital Workshop redesign with one persistent scroll-docked 3D stage
+
+**Status.** Accepted
+
+**Context.** The owner approved the Orbital Workshop direction ("I love this, use it")
+from `test-results/orbital-workshop-hero.html`, with one amendment: replace the mockup's
+Instrument Serif / Manrope / JetBrains Mono pairing with a more distinctive self-hosted
+type system. The direction moves the site from the paper-and-ink Observatory Field Manual
+(ADR-8/ADR-10) to a midnight-navy mission-control room, and its core idea is that the 3D
+board is no longer a framed illustration in a separate section: it should appear in the
+hero, descend with scroll and dock into the machine workbench as one continuous object.
+All existing routes, voice, interactions, accessibility, reduced-motion, fallback, print
+and static-export invariants still apply.
+
+**Decision.**
+
+- **One committed visual language, not a theme toggle.** Root tokens in
+  `app/globals.css` are remapped to midnight ink `#050810`, deep navy `#081222`, glass
+  `rgba(9,17,31,0.68)`, ivory `#f5f0e4`, muted `#9caabd`, amber `#ffb35f`/`#ffd49c`,
+  ice `#8dccff`, blue `#5b95ff` and ice lines at 0.15/0.28 alpha. A clearly marked
+  Orbital Workshop override layer appended to the stylesheet (starting around line 6074)
+  restyles every semantic-variable component, with targeted overrides for the hero,
+  journey stage, workbench, dock, telemetry, subpages, 390px layout, reduced motion and
+  print reassertion. Daniel's opened letter, the certificate and Atlas print sheets keep
+  scoped warm-paper/ink tokens so meaning-bearing paper survives.
+- **Type system.** Fraunces Variable (roman + italic, full `opsz`/`wght` axes, Fontsource
+  6.0.3), Geist Variable and Geist Mono Variable (6.0.2) are stored in `app/fonts/` with
+  OFL license texts and wired through `next/font/local` as `--font-fraunces`,
+  `--font-geist` and `--font-geist-mono`. The superseded Instrument Serif, Manrope and
+  JetBrains Mono files are deleted. Zero runtime font requests remain.
+- **One persistent stage.** `components/workshop-experience.tsx` (client) owns all
+  workbench state and composes `Hero`, `MachineSection`, homepage children and the bottom
+  dock. A sticky full-viewport `.journey-stage` behind the `.journey-flow` holds the single
+  dynamically imported `MachineScene` (`preview` mode in the hero: exploded lift, drift and
+  overview framing). A rAF loop measures the hero anchor and the workbench slot and writes
+  `--journey` plus a `translate3d/scale` transform on `.stage-canvas`; raw progress
+  `clamp((0.92*vh - slotTop) / (0.47*vh), 0, 1)` is eased with smoothstep, and
+  `data-docked` flips at raw >= 0.995 after which the canvas matches `.workbench-stage`,
+  receives pointer events and settles into Assembled through the existing flight/damping.
+  React state is limited to `docked` and slot base size. Deep links to `#machine` open
+  docked; reduced motion snaps at the 0.55 viewport threshold; WebGL failure hides the
+  stage canvas and keeps the hero fallback emblem plus the interactive schematic workbench.
+- **Glass bottom dock.** `components/chapter-rail.tsx` becomes a fixed bottom glass bar
+  with the scroll progress rail, seven numbered chapters (01 Gift, 02 Machine, 03 Signal,
+  04 Atlas link, 05 Console, 06 Note, 07 Calibration) and the "Machine view" segmented
+  control (Assembled / Exploded / Full build) plus Reset view. Active chapter is tracked by
+  hashchange and an IntersectionObserver centre band with `aria-current="location"`.
+  Chapters renumber across console, interstitial, note and calibration pointer copy.
+- **HUD overlays.** The hero keeps its transparent `.hero-tease-frame` anchor, corners,
+  markers and caption, and adds an orbital telemetry card with static illustrative readings
+  (status mirroring Ready / Simulated workload / Schematic view, CPU clock gauge 72 MHz
+  Locked target 72 +/-2, Fabric 50 MHz, Board AC-01, State Simulated, eight-bar meter and
+  "Illustrative values only"). It uses `.telemetry-dot` rather than `.status-dot` so the
+  workbench `is-running` status semantics stay separate, and compacts to 152px on mobile.
+- **Scene and surface retint.** `components/machine-scene.tsx` uses navy fog `#070d19`,
+  floor `#081120`, ice rim light and amber accents, and the hero-feathered/docked-crisp
+  canvas mask. Signal Room, Atlas, Logbook, Overlord calibration and certificate, Proxima,
+  console, note ceremony, footer and 404 are restyled in the same glass-and-star-dust
+  language with CSS-only atmosphere (radial glows, masked grid, star dust, three rotating
+  orbital rings), not images or extra WebGL.
+- **Docs and evidence.** `docs/proposals/orbital-workshop.md` is expanded from proposal to
+  implemented record with the final type pairing, a scroll-descent storyboard, the
+  creative feature set and a dossier of considered/deferred/rejected ideas. Verification
+  adds a dedicated Orbital Workshop journey and refreshed desktop/mobile/print/reduced
+  captures.
+
+**Consequences.** The site reads as one designed instrument rather than a reskinned
+document. Three variable font families replace three older ones with OFL licenses
+alongside them; there are still no runtime external requests. The app shell keeps one
+WebGL canvas for the homepage; the scroll journey updates CSS variables and transforms
+per frame without React re-renders. `app/globals.css` grows to roughly 9,800 lines because
+the paper theme and the Orbital layer coexist; the override layer is clearly delimited and
+is the single place to tune the theme. The main risks are software-WebGL timing with a
+sticky transformed canvas and print regressions from the new dark tokens; both are
+covered by dedicated journeys and print reassertion rules. Reassess the override-layer
+strategy if the stylesheet grows past ~150 KB gzipped or a future redesign wants full
+removal rather than layering. Revisit the single-stage design if physical-device testing
+shows transform/scroll jank; lowering DPR or simplifying the sticky stage are the first
+levers.
+
+## ADR-15 - Single intro spin, scroll-driven 360-degree yaw and demand-rendered board
+
+**Status.** Accepted
+
+**Context.** After reviewing the Orbital Workshop build, the owner amended the hero
+motion: the board should spin once when the page loads instead of drifting continuously,
+rest completely still at idle, and then make one smooth clockwise 360-degree turn around
+its vertical axis as the visitor scrolls toward the workbench, finishing upright exactly
+as it docks. Scrolling back must reverse that turn smoothly. The owner also reported lag
+and frame jumps during idle, scrolling, docking and undocking. Profiling found the causes:
+an always-on R3F frame loop with idle fan, chipset, route-pulse, dust and light animations,
+continuous hero drift, OrbitControls auto-rotate and directional-light shadow maps; scroll
+handling that read `getBoundingClientRect` per frame and wrote React state; a timing gap
+between the timed intro and the scroll turn that could snap at the dock; and 18
+`backdrop-filter` declarations plus orbiting blur glows in CSS.
+
+**Decision.**
+
+- **Shared motion store.** `lib/board-motion.ts` is a framework-free external store holding
+  `scrollTurn` (0 to 1), `introDegrees`, `introState` (`idle` / `running` / `done` /
+  `skipped`) and `reducedMotion`. Total clockwise yaw is
+  `introDegrees + scrollTurn * 360`, applied as negative Y rotation in three.js. The intro
+  runs once for 1200 ms with an ease-out curve. `withIntroProgress` advances it by elapsed
+  time or scroll progress, whichever is further, and `setScrollTurn(1)` completes any
+  still-running intro in the same update, so fast scrollers dock upright without a snap.
+  The store emits to subscribers only; React never re-renders per frame. `BoardYaw`
+  subscribes and requests a single frame per change via `invalidate()`.
+- **Scroll-driven revolution.** Scroll turn is
+  `clamp01(scrollY / max(1, slotTop - 0.45 * vh))`, matching the exact raw-progress point
+  where docking occurs, so there is no dead zone before the turn starts and no residual
+  turn after docking; the final total is 720 degrees, equivalent to upright mod 0. Scrolling
+  back reverses the same function. Deep links to `#machine` skip the intro (`skipped`,
+  yaw 360, docked); reduced motion skips the intro and snaps between yaw 0 in the hero and
+  yaw 360 docked, using the 0.55 viewport threshold; WebGL fallback also marks the intro
+  skipped. `.journey` exposes `data-yaw`, `data-yaw-mod`, `data-scroll-yaw` and
+  `data-intro-state` through the store subscription for deterministic browser assertions.
+- **Demand rendering and gated animation.** The single `<Canvas>` uses
+  `frameloop="demand"`, `dpr={[1, 1.35]}` and `stencil: false`; `gl.shadowMap.enabled` is
+  false and `castShadow`/shadow-light props are removed; OrbitControls auto-rotate is
+  removed. Fan, chipset, route-pulse, dust, workload light, lift and glow animations run
+  only while active and call `invalidate()` only until settled, leaving zero WebGL draws
+  and clears at idle. The intro drives invalidation only while running.
+- **Cached layout and CSS cost cuts.** `components/workshop-experience.tsx` caches the
+  anchor, slot, journey and viewport geometry in document space and refreshes it on mount,
+  resize, orientation change, load, `transitionend`/`animationend`, `ResizeObserver`,
+  `document.fonts.ready` and 120/600/1400 ms settle timers. Slot document top uses the
+  offsetParent chain so the workbench reveal transform cannot shift the dock target. The
+  per-rAF path reads only `scrollY`, writes `--journey` and the canvas transform directly,
+  and stores base size in a ref (only the boolean `docked` is React state). CSS removes
+  `backdrop-filter` from 18 Orbital surfaces (keeping the glass look with more opaque
+  translucent gradients), keeps blur only on `.chapter-rail` (asserted by the theme test),
+  removes orbit spin keyframes, and replaces the journey glow blur filter with layered
+  radial gradients.
+- **Verification.** `tests/observatory.spec.ts` adds a dedicated journey that records
+  intro states/yaw via MutationObserver, asserts zero WebGL draws/clears after settle,
+  checks scroll yaw and total yaw at eight scroll fractions, docking continuity, upright
+  mod 0 at dock, and reverse scroll. Reduced-motion, fallback, mobile and Orbital theme
+  journeys assert intro skipped/snap/upright states. `test-results/motion-probe.mjs`
+  records intro/spin/idle/scroll/reverse/deep-link/reduced-motion timings.
+
+**Consequences.** The hero is calm at rest and the turn now reads as one deliberate full
+revolution that lands the board upright in the workbench. Software-WebGL probe results:
+idle after settle = 0 draws, 0 clears, ~61 fps; scroll turn linear from 360 to 720 degrees
+with mod 0 at dock; deep link and reduced motion skip the intro; rapid scripted scroll in
+SwiftShader measured 26.9 fps (median 33.4 ms, p95 66.6 ms, 522 draws/frame) up from
+20.8 fps before the layout/shadow/CSS cleanup. Real-GPU smoothness remains to be checked on
+physical hardware; if scroll still janks there, lowering DPR further or merging static
+board geometry are the next levers. A new load or remount gets one intro spin; within one
+page session the scroll journey owns the yaw.

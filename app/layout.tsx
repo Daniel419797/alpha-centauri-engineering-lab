@@ -4,26 +4,34 @@ import "./globals.css";
 
 const display = localFont({
   src: [
-    { path: "./fonts/instrument-serif-regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
+    {
+      path: "./fonts/fraunces-latin-full-normal.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/fraunces-latin-full-italic.woff2",
+      weight: "100 900",
+      style: "italic",
+    },
   ],
-  variable: "--font-instrument-serif",
+  variable: "--font-fraunces",
   display: "swap",
   fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
 const sans = localFont({
-  src: "./fonts/manrope-var.woff2",
-  weight: "400 800",
-  variable: "--font-manrope",
+  src: "./fonts/geist-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-geist",
   display: "swap",
   fallback: ["system-ui", "Segoe UI", "sans-serif"],
 });
 
 const mono = localFont({
-  src: "./fonts/jetbrains-mono-var.woff2",
-  weight: "400 700",
-  variable: "--font-jetbrains-mono",
+  src: "./fonts/geist-mono-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-geist-mono",
   display: "swap",
   fallback: ["ui-monospace", "Consolas", "monospace"],
 });
@@ -44,8 +52,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4efe2",
-  colorScheme: "light",
+  themeColor: "#050810",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

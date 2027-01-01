@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { RoundedBox } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import {
@@ -664,10 +664,25 @@ export function ChipsetModel({
 
   const spinRef = useRef<THREE.Group>(null);
   const speedRef = useRef(0);
+  const invalidate = useThree((state) => state.invalidate);
+
+  useEffect(() => {
+    invalidate();
+  }, [running, reducedMotion, invalidate]);
+
   useFrame((_, delta) => {
-    const target = reducedMotion ? 0 : running ? 22 : 1.6;
-    speedRef.current = THREE.MathUtils.damp(speedRef.current, target, 3, delta);
-    if (spinRef.current) spinRef.current.rotation.y += speedRef.current * delta;
+    const target = reducedMotion ? 0 : running ? 22 : 0;
+    if (reducedMotion) {
+      speedRef.current = 0;
+      return;
+    }
+    const next = THREE.MathUtils.damp(speedRef.current, target, 3, Math.min(delta, 0.06));
+    const settled = Math.abs(next - target) < 0.12;
+    speedRef.current = settled ? target : next;
+    if (spinRef.current && speedRef.current !== 0) {
+      spinRef.current.rotation.y += speedRef.current * delta;
+    }
+    if (!settled || target !== 0) invalidate();
   });
 
   const xFins = useMemo<InstanceTransform[]>(() => {

@@ -356,3 +356,110 @@ and the console.
 - **Deployment:** unchanged topology (GitHub Pages `gh-pages` legacy source while Actions
   is billing-locked, plus the Vercel project); `docs/operations.md` records the concrete
   steps and rollback.
+
+## Orbital Workshop and persistent journey stage (task `orbital-workshop-redesign`)
+
+### Composition and state ownership
+
+- **`app/page.tsx` (server)** now wraps the homepage in `WorkshopExperience` and passes
+  the post-journey children (`SignalInterstitial`, the console section, `NoteSection`,
+  `CalibrationPointer`) as `children`, keeping them server-rendered.
+- **`components/workshop-experience.tsx` (client orchestrator)** owns all workbench state
+  (`activePart`, `view`, `running`, workload values, `sceneFailed`, tour state, inspector
+  focus), the scroll journey rAF loop, the sticky stage and the bottom dock. It renders
+  `Hero`, `MachineSection` (controlled), the children and `ChapterRail`.
+- **`components/hero.tsx`** keeps the hero copy, meta and actions, adds the transparent
+  `.hero-tease-frame` in-flow anchor with corner brackets and markers, the orbital
+  telemetry card, and `.hero-tease-fallback` for WebGL failure. It no longer mounts its own
+  canvas; the old `hero-tease.tsx` / `hero-tease-scene.tsx` were deleted.
+- **`components/machine-section.tsx`** becomes a controlled workbench: stage status and
+  topbar tag, transparent stage slot overlaid by plate caption and hint, chips, tour bar,
+  inspector and workload cards as glass panels, plus `FallbackSchematic` when WebGL fails.
+  View controls moved out of this section into the dock.
+- **`components/chapter-rail.tsx`** is the fixed bottom dock: progress rail, seven
+  chapter links (hash links plus `Link` to `/atlas`), segmented `Machine view` group with
+  `aria-pressed`, and Reset view.
+- **`lib/board-motion.ts`** is the framework-free shared motion store: `scrollTurn`
+  (0 to 1), `introDegrees` and `introState` (`idle` / `running` / `done` / `skipped`).
+  Total clockwise yaw is `introDegrees + scrollTurn * 360`; the scene negates it on the
+  group's Y axis. Intro duration is 1200 ms; `withIntroProgress` advances the intro by
+  elapsed time or scroll progress, whichever is further, and `setScrollTurn(1)` finishes
+  any still-running intro in the same update so docking never snaps. `startIntro` is
+  claimed once; reduced motion, deep links and fallback call `skipIntro`.
+- **`components/machine-scene.tsx`** keeps the single R3F `<Canvas>` (dynamic import in
+  `workshop-experience.tsx`) with `frameloop="demand"`, `dpr={[1, 1.35]}` and
+  `stencil: false`; shadow maps are disabled and every idle loop (fan, chipset, route
+  pulses, dust, workload light) is gated to an active state and calls `invalidate()` only
+  until it settles. `BoardYaw` subscribes to the motion store and rotates the board group;
+  OrbitControls has no auto-rotate. A `preview` prop keeps the exploded lift and overview
+  framing until docked, and `glow`/`lift` helpers are gated. Wheel capture on the scene
+  shell stops OrbitControls zoom for plain wheel while letting the page scroll and
+  Ctrl+wheel zoom.
+
+### Scroll journey mechanics
+
+- DOM order: `.journey` > `.journey-stage` (sticky, `top: 0`, `height: 100svh`,
+  `margin-bottom: -100svh`, `overflow: hidden`, `z-index: 0`) + `.journey-flow` (relative,
+  `z-index: 1`, `pointer-events: none` with interactive children re-enabled) containing the
+  hero and machine sections. Following sections sit at `z-index: 2`, so the sticky stage
+  ends before the Signal interstitial.
+- The single `MachineScene` lives in `.stage-canvas` inside the sticky stage. Its logical
+  size is the dock slot size in CSS pixels. Layout (viewport, anchor, slot, journey top,
+  slot document top via the offsetParent chain so reveal transforms cannot contaminate the
+  dock target) is cached and refreshed on mount, resize, orientation change, load,
+  `transitionend`/`animationend`, `ResizeObserver`, `document.fonts.ready` and settle timers
+  (120/600/1400 ms); the per-rAF path reads only `scrollY`, never
+  `getBoundingClientRect`. Each frame computes raw progress
+  `clamp((0.92*vh - slotTop) / ((0.92 - 0.45)*vh), 0, 1)`, smoothsteps it, writes
+  `--journey` to `.journey` and `.chapter-rail`, applies
+  `translate3d(x,y,0) scale(s)` to `.stage-canvas` (hero anchor cover scale `* 1.06` to
+  slot scale 1) and sets the scroll turn to `clamp01(scrollY / max(1, slotTop - 0.45*vh))`
+  so the clockwise scroll yaw reaches 360 degrees exactly at the docking scroll position.
+  React state only flips `docked` at the threshold; the canvas base size is stored in a ref.
+  `boardMotion` writes `data-yaw`, `data-yaw-mod`, `data-scroll-yaw` and
+  `data-intro-state` on `.journey` for tests without React renders.
+- CSS uses `--journey` for the dock progress fill, atmosphere parallax/glow, hero copy
+  fade and `data-docked` / `data-fallback` styling (hero feather mask, docked radius 22px,
+  pointer events enabled only when docked). Performance-cost CSS keeps
+  `backdrop-filter` only on `.chapter-rail`; other glass surfaces use layered translucent
+  gradients, orbital ring spin animations are removed, and the journey glow uses layered
+  radial gradients instead of a blur filter.
+- Reduced motion snaps progress to 0 or 1 at the 0.55 viewport threshold without easing,
+  skips the intro spin (`introState="skipped"`), and snaps yaw between 0 (hero) and 360
+  (docked, upright). On WebGL failure `.stage-canvas` is not mounted; hero fallback and
+  workbench schematic remain, with intro state skipped.
+
+### Styling and type system
+
+- **Fonts:** `app/layout.tsx` loads Fraunces Variable (normal + italic, full axes), Geist
+  Variable and Geist Mono Variable from `app/fonts/` via `next/font/local`; root CSS
+  variables `--font-fraunces`, `--font-geist`, `--font-geist-mono` map to `--font-display`,
+  `--font-sans`, `--font-mono`. Licenses live in `app/fonts/licenses/`.
+- **Stylesheet:** `app/globals.css` keeps the earlier paper theme as the base token source
+  and appends a delimited Orbital Workshop override layer (from ~line 6074) that remaps
+  root tokens and restyles every surface, plus responsive and reduced-motion rules and a
+  `@media print` reassertion that restores light tokens, hides stage/atmosphere/dock and
+  keeps `.letter`/`.certificate` warm paper.
+- **Atmosphere** is pure CSS (radial studio glows, masked grid, star dust, three rotating
+  orbital rings and satellites, journey glow), marked `aria-hidden`; no images or extra
+  WebGL.
+
+### Verification and tradeoffs
+
+- `tests/observatory.spec.ts` adds "the Orbital Workshop theme carries the persistent
+  board from hero to docked workbench" (theme tokens, fonts, dock blur/gradient, hero
+  anchor centring, telemetry card, mid-scroll interpolation, docked geometry alignment,
+  deep-link docked state, return to hero, single canvas) and "the board plays one intro
+  spin and a continuous clockwise scroll turn that docks upright" (intro state/yaw
+  timeline, zero WebGL draws at idle after settle, scroll-yaw linearity from 0 to 360 at
+  the dock, total yaw upright at 720 / mod 0, monotonic turn, docking continuity, reverse
+  scroll) and reworks rail assertions for the fixed bottom dock. Existing hero/tour,
+  workbench, fallback, wheel, reduced-motion, mobile and subpage journeys remain in
+  `tests/gift.spec.ts`, `tests/observatory.spec.ts` and `tests/pages-mirror.spec.ts`.
+- **Tradeoffs:** a single committed visual language removes the paper theme outside
+  meaning-bearing surfaces instead of adding a toggle; the appended override layer avoids a
+  risky full rewrite of ~6,000 lines of working component CSS while keeping the theme
+  isolated and easy to remove; one sticky canvas simplifies persistence but relies on
+  transform measurement and rAF updates rather than layout; print must explicitly
+  re-assert light tokens. Reassess if the stylesheet grows too large or physical-GPU
+  scroll performance is poor.

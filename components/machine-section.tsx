@@ -1,29 +1,16 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import {
-  Box,
   ChevronLeft,
   ChevronRight,
   Footprints,
-  Layers,
   LoaderCircle,
   MonitorOff,
   MousePointer2,
-  PcCase,
   Play,
-  RotateCcw,
   X,
 } from "lucide-react";
-import {
-  Component,
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-import { subscribeToHandoff } from "@/lib/gift-events";
+import type { RefObject } from "react";
 import {
   HARDWARE,
   HARDWARE_BY_ID,
@@ -34,41 +21,27 @@ import {
   WORKLOAD_DURATION_MS,
   type HardwareId,
 } from "./hardware-data";
-import type { MachineSceneProps, MachineView } from "./machine-scene";
+import type { MachineView } from "./machine-scene";
 import { Reveal } from "./reveal";
 
-const MachineScene = dynamic<MachineSceneProps>(() => import("./machine-scene"), {
-  ssr: false,
-  loading: () => <SceneLoader />,
-});
-
-function SceneLoader() {
-  return (
-    <div className="scene-loader" role="status">
-      <span className="scene-loader-ring" aria-hidden="true" />
-      <span>Loading the board…</span>
-    </div>
-  );
-}
-
-class SceneBoundary extends Component<
-  { onFail: () => void; children: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  componentDidCatch() {
-    this.props.onFail();
-  }
-
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
+export type MachineSectionProps = {
+  active: HardwareId;
+  view: MachineView;
+  running: boolean;
+  sceneFailed: boolean;
+  tourActive: boolean;
+  tourStep: number;
+  receiving: boolean;
+  runId: number;
+  runButtonRef: RefObject<HTMLButtonElement | null>;
+  tourStartRef: RefObject<HTMLButtonElement | null>;
+  onSelectPart: (id: HardwareId) => void;
+  onRunWorkload: () => void;
+  onStartTour: () => void;
+  onPrevTour: () => void;
+  onNextTour: () => void;
+  onFinishTour: () => void;
+};
 
 function FallbackSchematic({
   active,
@@ -129,7 +102,7 @@ function arcPath(cx: number, cy: number, radius: number, fromDeg: number, toDeg:
 
 const GAUGE_TICKS = Array.from({ length: 13 }, (_, index) => -120 + index * 20);
 
-/** A printed dial on paper: readable, honest about being a readout, not a brass prop. */
+/** An instrument dial on glass: readable, honest about being a readout, not a brass prop. */
 function Gauge({
   label,
   value,
@@ -219,132 +192,29 @@ function Gauge({
   );
 }
 
-export function MachineSection() {
-  const [active, setActive] = useState<HardwareId>("cpu");
-  const [focusId, setFocusId] = useState<HardwareId | null>(null);
-  const [focusNonce, setFocusNonce] = useState(0);
-  const [view, setView] = useState<MachineView>("assembled");
-  const [running, setRunning] = useState(false);
-  const [runId, setRunId] = useState(0);
-  const [sceneFailed, setSceneFailed] = useState(false);
-  const [tourActive, setTourActive] = useState(false);
-  const [tourStep, setTourStep] = useState(0);
-  const [receiving, setReceiving] = useState(false);
-  const runButtonRef = useRef<HTMLButtonElement>(null);
-  const tourStartRef = useRef<HTMLButtonElement>(null);
-  const wasRunningRef = useRef(false);
-  const tourActiveRef = useRef(false);
-  const receivingTimer = useRef<number | null>(null);
-
+export function MachineSection({
+  active,
+  view,
+  running,
+  sceneFailed,
+  tourActive,
+  tourStep,
+  receiving,
+  runId,
+  runButtonRef,
+  tourStartRef,
+  onSelectPart,
+  onRunWorkload,
+  onStartTour,
+  onPrevTour,
+  onNextTour,
+  onFinishTour,
+}: MachineSectionProps) {
   const part = HARDWARE_BY_ID[active];
   const lastStep = HARDWARE.length - 1;
-
-  // Probe for WebGL up front so devices without 3D still get the working schematic.
-  useEffect(() => {
-    try {
-      const probe = document.createElement("canvas");
-      const gl = probe.getContext("webgl2") ?? probe.getContext("webgl");
-      if (!gl) {
-        setSceneFailed(true);
-        return;
-      }
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
-    } catch {
-      setSceneFailed(true);
-    }
-  }, []);
-
-  // Hero handoff: briefly wake the stage with a sweep when arriving from the hero.
-  useEffect(() => {
-    const unsubscribe = subscribeToHandoff(() => {
-      setReceiving(true);
-      if (receivingTimer.current) window.clearTimeout(receivingTimer.current);
-      receivingTimer.current = window.setTimeout(() => setReceiving(false), 1800);
-    });
-    return () => {
-      unsubscribe();
-      if (receivingTimer.current) window.clearTimeout(receivingTimer.current);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!running) return;
-    wasRunningRef.current = true;
-    const timeout = window.setTimeout(() => setRunning(false), WORKLOAD_DURATION_MS);
-    return () => window.clearTimeout(timeout);
-  }, [running, runId]);
-
-  // Once the run finishes (and the button is re-enabled), hand focus back.
-  useEffect(() => {
-    if (running || !wasRunningRef.current) return;
-    wasRunningRef.current = false;
-    runButtonRef.current?.focus({ preventScroll: true });
-  }, [running]);
-
-  const selectPart = useCallback((id: HardwareId) => {
-    setActive(id);
-    setFocusId(id);
-    setFocusNonce((nonce) => nonce + 1);
-    if (tourActiveRef.current) {
-      const step = HARDWARE.findIndex((item) => item.id === id);
-      if (step >= 0) setTourStep(step);
-    }
-  }, []);
-
-  const resetView = useCallback(() => {
-    setFocusId(null);
-    setFocusNonce((nonce) => nonce + 1);
-  }, []);
-
-  const changeView = useCallback((next: MachineView) => {
-    setView(next);
-    setFocusId(null);
-    setFocusNonce((nonce) => nonce + 1);
-  }, []);
-
-  const handleContextLost = useCallback(() => setSceneFailed(true), []);
-  const handleBoundaryFail = useCallback(() => setSceneFailed(true), []);
-
-  const startTour = useCallback(() => {
-    tourActiveRef.current = true;
-    setTourActive(true);
-    setTourStep(0);
-    selectPart(HARDWARE[0].id);
-  }, [selectPart]);
-
-  const goToTourStep = useCallback(
-    (step: number) => {
-      const bounded = Math.min(lastStep, Math.max(0, step));
-      setTourStep(bounded);
-      selectPart(HARDWARE[bounded].id);
-    },
-    [lastStep, selectPart],
-  );
-
-  const finishTour = useCallback(() => {
-    tourActiveRef.current = false;
-    setTourActive(false);
-    window.requestAnimationFrame(() => tourStartRef.current?.focus({ preventScroll: true }));
-  }, []);
-
-  const nextTourStep = useCallback(() => {
-    if (tourStep >= lastStep) {
-      finishTour();
-      return;
-    }
-    goToTourStep(tourStep + 1);
-  }, [finishTour, goToTourStep, lastStep, tourStep]);
-
-  const prevTourStep = useCallback(() => goToTourStep(tourStep - 1), [goToTourStep, tourStep]);
-
-  function runWorkload() {
-    if (running) return;
-    setRunId((id) => id + 1);
-    setRunning(true);
-  }
-
   const load = running ? RUNNING_LOAD : IDLE_LOAD;
   const memory = running ? RUNNING_MEMORY : IDLE_MEMORY;
+  const statusText = sceneFailed ? "Schematic view" : running ? "Simulated workload" : "Ready";
 
   return (
     <section
@@ -375,88 +245,39 @@ export function MachineSection() {
 
         <Reveal delay={90}>
           <div className="workbench">
-            <div className={`workbench-stage ${receiving ? "is-receiving" : ""}`}>
+            <div
+              className={`workbench-stage ${receiving ? "is-receiving" : ""} ${
+                sceneFailed ? "is-fallback" : ""
+              }`}
+            >
               <div className="stage-topbar">
                 <div className="stage-status">
                   <span
                     className={`status-dot ${running ? "is-running" : ""}`}
                     aria-hidden="true"
                   />
-                  <span>
-                    {sceneFailed
-                      ? "Schematic view"
-                      : running
-                        ? "Simulated workload"
-                        : "Ready"}
-                  </span>
+                  <span>{statusText}</span>
                 </div>
-                <div className="stage-tools">
-                  <div className="segmented" role="group" aria-label="Machine view">
-                    <button
-                      type="button"
-                      aria-pressed={view === "assembled"}
-                      onClick={() => changeView("assembled")}
-                    >
-                      <Box size={13} aria-hidden="true" />
-                      Assembled
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={view === "exploded"}
-                      onClick={() => changeView("exploded")}
-                    >
-                      <Layers size={13} aria-hidden="true" />
-                      Exploded
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={view === "tower"}
-                      onClick={() => changeView("tower")}
-                    >
-                      <PcCase size={13} aria-hidden="true" />
-                      Full build
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    className="stage-tool-btn"
-                    onClick={resetView}
-                    disabled={sceneFailed}
-                  >
-                    <RotateCcw size={13} aria-hidden="true" />
-                    Reset view
-                  </button>
-                </div>
+                <span className="stage-topbar-tag" aria-hidden="true">
+                  AC-01 <i>/</i>{" "}
+                  {view === "tower"
+                    ? "Showcase build"
+                    : view === "exploded"
+                      ? "Exploded view"
+                      : "Assembled"}
+                </span>
               </div>
 
-              <div
-                className={`stage-canvas ${sceneFailed ? "is-fallback" : ""}`}
-                role="group"
-                aria-label="Interactive 3D model of the concept motherboard and showcase tower"
-              >
-                {sceneFailed ? (
-                  <FallbackSchematic active={active} running={running} onSelect={selectPart} />
-                ) : (
-                  <SceneBoundary onFail={handleBoundaryFail}>
-                    <MachineScene
-                      active={active}
-                      focusId={focusId}
-                      focusNonce={focusNonce}
-                      view={view}
-                      running={running}
-                      dimNonActive={tourActive}
-                      onSelect={selectPart}
-                      onContextLost={handleContextLost}
-                    />
-                  </SceneBoundary>
-                )}
-                <div className="plate-caption" aria-hidden="true">
-                  <strong>{view === "tower" ? "AC-01 showcase build" : "AC-01 concept board"}</strong>
-                  <span>
-                    {view === "tower" ? "Full build" : view === "exploded" ? "Exploded view" : "Assembled"}{" "}
-                    · {tourActive ? "Guided tour" : "Illustrative simulation"}
-                  </span>
-                </div>
+              {sceneFailed && (
+                <FallbackSchematic active={active} running={running} onSelect={onSelectPart} />
+              )}
+
+              <div className="plate-caption" aria-hidden="true">
+                <strong>{view === "tower" ? "AC-01 showcase build" : "AC-01 concept board"}</strong>
+                <span>
+                  {view === "tower" ? "Full build" : view === "exploded" ? "Exploded view" : "Assembled"}{" "}
+                  · {tourActive ? "Guided tour" : "Illustrative simulation"}
+                </span>
               </div>
 
               <p className="stage-hint">
@@ -464,6 +285,7 @@ export function MachineSection() {
                 Drag to turn <i aria-hidden="true" /> Pinch or Ctrl + scroll to zoom{" "}
                 <i aria-hidden="true" /> Click a part or pick one below
               </p>
+              {receiving && <span className="stage-sweep" aria-hidden="true" />}
             </div>
 
             {tourActive && (
@@ -482,7 +304,7 @@ export function MachineSection() {
                   <button
                     type="button"
                     className="tour-btn"
-                    onClick={prevTourStep}
+                    onClick={onPrevTour}
                     disabled={tourStep === 0}
                   >
                     <ChevronLeft size={15} aria-hidden="true" />
@@ -491,12 +313,12 @@ export function MachineSection() {
                   <button
                     type="button"
                     className="tour-btn tour-btn-primary"
-                    onClick={nextTourStep}
+                    onClick={onNextTour}
                   >
                     {tourStep === lastStep ? "Finish tour" : "Next stop"}
                     <ChevronRight size={15} aria-hidden="true" />
                   </button>
-                  <button type="button" className="tour-btn tour-btn-quiet" onClick={finishTour}>
+                  <button type="button" className="tour-btn tour-btn-quiet" onClick={onFinishTour}>
                     <X size={13} aria-hidden="true" />
                     Exit tour
                   </button>
@@ -530,7 +352,7 @@ export function MachineSection() {
                     ref={tourStartRef}
                     type="button"
                     className="tour-start-btn"
-                    onClick={startTour}
+                    onClick={onStartTour}
                   >
                     <Footprints size={14} aria-hidden="true" />
                     Walk me through it
@@ -550,7 +372,7 @@ export function MachineSection() {
                       tourActive && active === item.id ? "is-focused" : ""
                     }`}
                     aria-pressed={active === item.id}
-                    onClick={() => selectPart(item.id)}
+                    onClick={() => onSelectPart(item.id)}
                   >
                     <span className="part-chip-top">
                       <span className="part-chip-index">{item.index}</span>
@@ -610,7 +432,7 @@ export function MachineSection() {
                     ref={runButtonRef}
                     type="button"
                     className="run-btn"
-                    onClick={runWorkload}
+                    onClick={onRunWorkload}
                     disabled={running}
                     aria-describedby="workload-fine"
                   >

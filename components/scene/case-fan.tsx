@@ -1,6 +1,6 @@
 "use client";
 
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -126,6 +126,7 @@ export function CaseFan({
   );
   const spinRef = useRef<THREE.Group>(null);
   const speedRef = useRef(0);
+  const invalidate = useThree((state) => state.invalidate);
   const glow = useGlow(active, hovered, running, reducedMotion, ledColor, {
     base: ledBase,
     active: ledActive,
@@ -135,12 +136,23 @@ export function CaseFan({
 
   useEffect(() => () => glow.dispose(), [glow]);
 
+  useEffect(() => {
+    invalidate();
+  }, [running, reducedMotion, speedScale, invalidate]);
+
   useFrame((_, delta) => {
-    const target = reducedMotion ? 0 : (running ? 7.4 : 1.05) * speedScale;
-    speedRef.current = reducedMotion
-      ? 0
-      : THREE.MathUtils.damp(speedRef.current, target, 2.2, Math.min(delta, 0.06));
-    if (spinRef.current) spinRef.current.rotation.z -= speedRef.current * delta;
+    const target = reducedMotion ? 0 : running ? 7.4 * speedScale : 0;
+    if (reducedMotion) {
+      speedRef.current = 0;
+      return;
+    }
+    const next = THREE.MathUtils.damp(speedRef.current, target, 2.8, Math.min(delta, 0.06));
+    const settled = Math.abs(next - target) < 0.04;
+    speedRef.current = settled ? target : next;
+    if (spinRef.current && speedRef.current !== 0) {
+      spinRef.current.rotation.z -= speedRef.current * delta;
+    }
+    if (!settled || target !== 0) invalidate();
   });
 
   const hubRadius = radius * 0.3;

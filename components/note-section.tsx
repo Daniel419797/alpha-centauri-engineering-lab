@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { subscribeToOpenNote } from "@/lib/gift-events";
 import { readNoteProgress, writeNoteProgress } from "@/lib/progress";
@@ -105,7 +106,7 @@ function EnvelopeArt() {
             x="260"
             y="213"
             textAnchor="middle"
-            fontFamily="var(--font-instrument-serif), Georgia, serif"
+            fontFamily="var(--font-fraunces), Georgia, serif"
             fontStyle="italic"
             fontSize="50"
             fill="#f8f3e6"
@@ -121,7 +122,7 @@ function EnvelopeArt() {
             x="260"
             y="213"
             textAnchor="middle"
-            fontFamily="var(--font-instrument-serif), Georgia, serif"
+            fontFamily="var(--font-fraunces), Georgia, serif"
             fontStyle="italic"
             fontSize="50"
             fill="#f8f3e6"
@@ -234,7 +235,7 @@ export function NoteSection() {
       <div className="note-inner">
         <div className="note-copy">
           <p className="eyebrow">
-            <span className="eyebrow-index">05</span> A note from Daniel
+            <span className="eyebrow-index">06</span> A note from Daniel
           </p>
           <h2 id="note-section-title">
             Some things are <em>better on paper.</em>
@@ -261,78 +262,81 @@ export function NoteSection() {
         </div>
       </div>
 
-      {open && (
-        <div
-          className="note-backdrop"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeDialog();
-          }}
-        >
-          <article
-            ref={dialogRef}
-            className="letter"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="note-title"
-            aria-describedby="note-body"
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="note-backdrop"
+            role="presentation"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) closeDialog();
+            }}
           >
-            <span className="letter-crease letter-crease-a" aria-hidden="true" />
-            <span className="letter-crease letter-crease-b" aria-hidden="true" />
-            <button ref={closeRef} type="button" className="letter-close" onClick={closeDialog} aria-label="Close dialog">
-              <X size={18} aria-hidden="true" />
-            </button>
-            <div className="letter-letterhead">
-              <span className="letter-seal" aria-hidden="true">
-                α
-              </span>
-              <div>
-                <p className="letter-from">FROM DANIEL · TO JEFFREY</p>
-                <p className="letter-date">CHRISTMAS · 25 DECEMBER 2026</p>
+            <article
+              ref={dialogRef}
+              className="letter"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="note-title"
+              aria-describedby="note-body"
+            >
+              <span className="letter-crease letter-crease-a" aria-hidden="true" />
+              <span className="letter-crease letter-crease-b" aria-hidden="true" />
+              <button ref={closeRef} type="button" className="letter-close" onClick={closeDialog} aria-label="Close dialog">
+                <X size={18} aria-hidden="true" />
+              </button>
+              <div className="letter-letterhead">
+                <span className="letter-seal" aria-hidden="true">
+                  α
+                </span>
+                <div>
+                  <p className="letter-from">FROM DANIEL · TO JEFFREY</p>
+                  <p className="letter-date">CHRISTMAS · 25 DECEMBER 2026</p>
+                </div>
               </div>
-            </div>
-            <h2 id="note-title">Jeffrey,</h2>
-            <div id="note-body" className="letter-body">
-              <p>Merry Christmas, bro.</p>
-              <p>
-                I wanted to make you something you could actually get lost in, not a card you
-                read once, but a little workshop full of the things you love: a machine to take
-                apart, a console to poke at, some pages to wander through, and a certificate with
-                your name on it.
-              </p>
-              <p>
-                You have this way of looking at things. You notice how they fit together, you ask
-                the question after the obvious one, and you care enough to see what&apos;s really
-                going on underneath. That&apos;s one of my favourite things about you, and honestly
-                the world is better for it. So I built Alpha Centauri for you. Take your time with
-                it. There&apos;s no right order. Pull the machine apart, try the console, come back
-                to this letter whenever you like. It&apos;s yours.
-              </p>
-              <p>
-                Thank you for being such a good friend. This year I hope you get to work on things
-                that light you up, build things you&apos;re proud of, and spend your days with
-                people who see how much you give.
-              </p>
-              <p>Merry Christmas, Jeffrey. I hope you have the best day.</p>
-            </div>
-            <div className="letter-signoff">
-              <span className="letter-signature">Daniel</span>
-              <span className="letter-signature-note">Christmas 2026</span>
-            </div>
-            <div className="letter-footer">
-              <span>ALPHA CENTAURI · ENGINEERING DIVISION</span>
-              <div className="letter-footer-actions">
-                <button type="button" className="letter-reseal" onClick={sealAgain}>
-                  Seal it again
-                </button>
-                <button type="button" className="letter-dismiss" onClick={closeDialog}>
-                  Close note
-                </button>
+              <h2 id="note-title">Jeffrey,</h2>
+              <div id="note-body" className="letter-body">
+                <p>Merry Christmas, bro.</p>
+                <p>
+                  I wanted to make you something you could actually get lost in, not a card you
+                  read once, but a little workshop full of the things you love: a machine to take
+                  apart, a console to poke at, some pages to wander through, and a certificate with
+                  your name on it.
+                </p>
+                <p>
+                  You have this way of looking at things. You notice how they fit together, you ask
+                  the question after the obvious one, and you care enough to see what&apos;s really
+                  going on underneath. That&apos;s one of my favourite things about you, and honestly
+                  the world is better for it. So I built Alpha Centauri for you. Take your time with
+                  it. There&apos;s no right order. Pull the machine apart, try the console, come back
+                  to this letter whenever you like. It&apos;s yours.
+                </p>
+                <p>
+                  Thank you for being such a good friend. This year I hope you get to work on things
+                  that light you up, build things you&apos;re proud of, and spend your days with
+                  people who see how much you give.
+                </p>
+                <p>Merry Christmas, Jeffrey. I hope you have the best day.</p>
               </div>
-            </div>
-          </article>
-        </div>
-      )}
+              <div className="letter-signoff">
+                <span className="letter-signature">Daniel</span>
+                <span className="letter-signature-note">Christmas 2026</span>
+              </div>
+              <div className="letter-footer">
+                <span>ALPHA CENTAURI · ENGINEERING DIVISION</span>
+                <div className="letter-footer-actions">
+                  <button type="button" className="letter-reseal" onClick={sealAgain}>
+                    Seal it again
+                  </button>
+                  <button type="button" className="letter-dismiss" onClick={closeDialog}>
+                    Close note
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>,
+          document.body,
+        )}
     </section>
   );
 }

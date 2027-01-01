@@ -76,7 +76,7 @@ export function ProximaView() {
                 <circle cx="238" cy="214" r="6" fill="#f4efe2" />
                 <circle cx="264" cy="228" r="4.2" fill="#f2c94c" />
                 <g
-                  fontFamily="var(--font-manrope), sans-serif"
+                  fontFamily="var(--font-geist), sans-serif"
                   fill="rgba(244,239,226,0.78)"
                   fontSize="10"
                   fontWeight="600"
@@ -109,7 +109,7 @@ export function ProximaView() {
                 )}
                 <circle cx="438" cy="154" r="6" fill="#e0603f" />
                 <circle cx="438" cy="154" r="2.2" fill="#f4efe2" />
-                <g fontFamily="var(--font-manrope), sans-serif" fontSize="10" fontWeight="600" fill="#f0a48d">
+                <g fontFamily="var(--font-geist), sans-serif" fontSize="10" fontWeight="600" fill="#f0a48d">
                   <text x="438" y="184" textAnchor="middle">
                     Proxima Centauri
                   </text>
@@ -127,7 +127,7 @@ export function ProximaView() {
                 <text
                   x="28"
                   y="396"
-                  fontFamily="var(--font-manrope), sans-serif"
+                  fontFamily="var(--font-geist), sans-serif"
                   fontSize="8.5"
                   fontWeight="500"
                   letterSpacing="0.3"

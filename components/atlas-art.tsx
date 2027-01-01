@@ -17,7 +17,7 @@ function Label({ x, y, children }: { x: number; y: number; children: string }) {
       x={x}
       y={y}
       textAnchor="middle"
-      fontFamily="var(--font-manrope), sans-serif"
+      fontFamily="var(--font-geist), sans-serif"
       fontSize="9.5"
       fontWeight="600"
       letterSpacing="0.6"
@@ -82,7 +82,7 @@ function CpuArt() {
         x="260"
         y="267"
         textAnchor="middle"
-        fontFamily="var(--font-instrument-serif), Georgia, serif"
+        fontFamily="var(--font-fraunces), Georgia, serif"
         fontStyle="italic"
         fontSize="27"
         fill="#1a1813"
@@ -117,7 +117,7 @@ function MemoryArt() {
               x={x + 30}
               y="102"
               textAnchor="middle"
-              fontFamily="var(--font-manrope), sans-serif"
+              fontFamily="var(--font-geist), sans-serif"
               fontSize="9"
               fontWeight="700"
               fill={INK}
@@ -176,7 +176,7 @@ function StorageArt() {
           x="242"
           y="262"
           textAnchor="middle"
-          fontFamily="var(--font-manrope), sans-serif"
+          fontFamily="var(--font-geist), sans-serif"
           fontSize="9"
           fontWeight="700"
           fill={CREAM}
@@ -187,7 +187,7 @@ function StorageArt() {
         <rect x="298" y="214" width="62" height="42" rx="5" fill={PANEL} stroke={LINE} />
         <rect x="298" y="264" width="62" height="38" rx="5" fill={PANEL} stroke={LINE} />
         <rect x="376" y="214" width="52" height="88" rx="5" fill={PANEL} stroke={LINE} />
-        <g fontFamily="var(--font-manrope), sans-serif" fontSize="7.5" fontWeight="600" fill={MUTED}>
+        <g fontFamily="var(--font-geist), sans-serif" fontSize="7.5" fontWeight="600" fill={MUTED}>
           <text x="329" y="239" textAnchor="middle">
             NAND
           </text>
@@ -204,7 +204,7 @@ function StorageArt() {
           x="260"
           y="164"
           textAnchor="middle"
-          fontFamily="var(--font-manrope), sans-serif"
+          fontFamily="var(--font-geist), sans-serif"
           fontSize="9.5"
           fontWeight="600"
           fill={MUTED}
@@ -278,7 +278,7 @@ function FabricArt() {
         x="260"
         y="265"
         textAnchor="middle"
-        fontFamily="var(--font-manrope), sans-serif"
+        fontFamily="var(--font-geist), sans-serif"
         fontSize="11"
         fontWeight="700"
         fill={COBALT}
@@ -335,7 +335,7 @@ function IoArt() {
         </g>
       ))}
       <path d="M122 320h272" stroke={LINE} strokeDasharray="3 5" />
-      <g fontFamily="var(--font-manrope), sans-serif" fontSize="8" fontWeight="600" letterSpacing="0.4" fill={MUTED}>
+      <g fontFamily="var(--font-geist), sans-serif" fontSize="8" fontWeight="600" letterSpacing="0.4" fill={MUTED}>
         <text x="150" y="222" textAnchor="middle">
           USB-C
         </text>
@@ -380,7 +380,7 @@ function PowerArt() {
       <text
         x="102"
         y="128"
-        fontFamily="var(--font-manrope), sans-serif"
+        fontFamily="var(--font-geist), sans-serif"
         fontSize="10"
         fontWeight="700"
         fill={CREAM}
@@ -430,7 +430,7 @@ function PowerArt() {
             x={150 + index * 84}
             y="400"
             textAnchor="middle"
-            fontFamily="var(--font-manrope), sans-serif"
+            fontFamily="var(--font-geist), sans-serif"
             fontSize="8.5"
             fontWeight="600"
             fill={MUTED}

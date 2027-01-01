@@ -65,7 +65,7 @@ export function SignalInterstitial() {
         </p>
 
         <ChapterNext
-          index="04"
+          index="05"
           title="Ask the machine"
           href="#console"
           blurb="A little terminal that lives in this page. Say hello, look around, and try a few commands."

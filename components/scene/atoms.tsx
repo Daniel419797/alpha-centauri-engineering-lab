@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useFrame, type ThreeEvent } from "@react-three/fiber";
+import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { type ReactNode, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { HardwareId } from "@/components/hardware-data";
@@ -61,11 +61,27 @@ export function Selectable({ id, onSelect, onHover, children }: SelectableProps)
 /** Smoothly lifts an exploded-view sub-assembly (and a touch on hover). */
 export function useLift(target: number, hovered: boolean, reducedMotion: boolean, hoverAmount = 0.055) {
   const ref = useRef<THREE.Group>(null);
+  const invalidate = useThree((state) => state.invalidate);
+
+  useEffect(() => {
+    invalidate();
+  }, [target, hovered, reducedMotion, invalidate]);
+
   useFrame((_, delta) => {
     const group = ref.current;
     if (!group) return;
     const goal = target + (hovered ? hoverAmount : 0);
-    group.position.y = reducedMotion ? goal : THREE.MathUtils.damp(group.position.y, goal, 6.5, delta);
+    if (reducedMotion) {
+      group.position.y = goal;
+      return;
+    }
+    const next = THREE.MathUtils.damp(group.position.y, goal, 6.5, Math.min(delta, 0.1));
+    if (Math.abs(next - goal) < 0.0008) {
+      group.position.y = goal;
+      return;
+    }
+    group.position.y = next;
+    invalidate();
   });
   return ref;
 }
@@ -98,6 +114,11 @@ export function useGlow(
     [color],
   );
   useEffect(() => () => material.dispose(), [material]);
+  const invalidate = useThree((state) => state.invalidate);
+
+  useEffect(() => {
+    invalidate();
+  }, [active, hovered, running, reducedMotion, options.pulse, invalidate]);
 
   useFrame(({ clock }, delta) => {
     const base = options.base ?? 0.55;
@@ -105,13 +126,24 @@ export function useGlow(
     const runningLevel = options.running ?? 4.2;
     let goal = active ? activeLevel : base;
     if (hovered) goal += 0.5;
+    const pulsing = running && !reducedMotion && options.pulse !== false;
     if (running) {
-      const pulse = reducedMotion || options.pulse === false ? 0 : Math.sin(clock.elapsedTime * 8) * 0.7;
+      const pulse = pulsing ? Math.sin(clock.elapsedTime * 8) * 0.7 : 0;
       goal = (active ? runningLevel : runningLevel * 0.72) + pulse;
     }
-    material.emissiveIntensity = reducedMotion
-      ? goal
-      : THREE.MathUtils.damp(material.emissiveIntensity, goal, 6, delta);
+    if (reducedMotion) {
+      material.emissiveIntensity = goal;
+      return;
+    }
+    const next = THREE.MathUtils.damp(
+      material.emissiveIntensity,
+      goal,
+      6,
+      Math.min(delta, 0.1),
+    );
+    const settled = Math.abs(next - goal) < 0.0008;
+    material.emissiveIntensity = settled ? goal : next;
+    if (pulsing || !settled) invalidate();
   });
 
   return material;

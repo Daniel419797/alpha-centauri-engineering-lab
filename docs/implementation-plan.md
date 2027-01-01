@@ -48,3 +48,24 @@ Each milestone is a vertical slice with an observable result and its own verific
 | RoundedBox radius larger than half thickness | Broken/inverted geometry | Audited all RoundedBox calls and clamped radii below half minimum dimension | Resolved |
 | Em/en dash regressions | Copy audit drift | `npm run check:copy` wired into `verify` and contract | Resolved |
 | Stale release records | Handoff/ops drift | `npm run check:docs` wired into `verify` and contract | Resolved |
+
+## Orbital Workshop redesign (`orbital-workshop-redesign`)
+
+| Milestone | User-visible outcome | Requirements | Verification | Status |
+|---|---|---|---|---|
+| O1 Fonts and tokens | Fraunces Variable (roman + italic), Geist Variable and Geist Mono Variable self-hosted with OFL licenses; superseded fonts removed; midnight/ice/amber token layer applied | FR-1, FR-2, NFR-3 | lint, typecheck, loaded-font and token assertions, `pages-mirror` font loading | Complete |
+| O2 Persistent journey stage and motion | Sticky full-viewport stage with the single dynamic `MachineScene`; exploded hero preview with one 1.2 s load-in intro spin and no idle spin; scroll-driven clockwise 360-degree yaw plus scale/translate docking into the workbench slot, upright at dock and reversible on scroll back; demand rendering, gated idle loops, cached layout and zero idle frames; deep-link and reduced-motion snap behavior | FR-3, NFR-1, NFR-2 | Orbital Workshop and dedicated intro/scroll-yaw journeys, hero/tour, reduced-motion and fallback journeys, motion probe | Complete |
+| O3 Dock, telemetry and overlays | Fixed glass bottom dock with progress rail, seven chapters and view controls; orbital telemetry card; stage markers, captions, status pills and handoff glow; chapter renumbering | FR-1, FR-3, FR-5, NFR-2 | Dock and telemetry assertions in Orbital Workshop journey + captures | Complete |
+| O4 Subpages, letter and print | Signal Room, Atlas, Logbook, Overlord calibration/certificate, Proxima, console, note ceremony, footer and 404 restyled; opened letter and print sheets retain paper tokens | FR-6, NFR-2 | Subpage, print and mobile journeys + refreshed captures | Complete |
+| O5 Proposal and dossier | Expanded `docs/proposals/orbital-workshop.md` with final type pairing, storyboard, creative feature set and considered/deferred/rejected ideas | FR-4 | Document review | Complete |
+| O6 Verification and release | Full checks and Playwright suite, independent EDID evaluation, docs updated, `main` pushed, `out/` regenerated and republished to `gh-pages`, mirror verified | FR-7, FR-8 | Contract checks, Harness Evaluate, mirror verification | In progress |
+
+### Risks and mitigations
+
+| Item | Impact | Mitigation | Status |
+|---|---|---|---|
+| Sticky transformed canvas on software WebGL | Slow slide-to-dock capture and scroll timing | Demand rendering and gated idle loops (0 draws at idle); cached layout with only scrollY read per rAF; no per-frame React state; shadows and auto-rotate off; DPR capped at 1.35; backdrop blur removed except rail; dedicated journey with generous budgets | Mitigated (verified in software-WebGL Chrome; 26.9 fps median 33.4 ms during a rapid scripted scroll; physical GPU unbenchmarked) |
+| Dark tokens leaking into print or the letter | Unreadable certificate/Atlas print or letter | Scoped paper tokens for `.letter`/`.certificate`; explicit `@media print` reassertion block; print captures reviewed | Resolved |
+| Fixed bottom dock overlapping stage or telemetry on 390px | Clipped board, covered telemetry or horizontal overflow | Measured dock/stage/telemetry bounds in journeys; mobile telemetry card compacted to 152px and hidden secondary rows | Resolved |
+| `next dev` holding default `.next` during builds | Build fails with missing chunks (seen as `MODULE_NOT_FOUND`) | Stop dev server before `npm run build` / evaluation; `build:pages` swaps `.next` aside and restores it | Environmental note |
+| GitHub Actions billing lock | Pushes do not update the public mirror | Manual `gh-pages` republish from `out/` (ADR-12) | External gate |

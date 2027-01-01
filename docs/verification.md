@@ -489,3 +489,96 @@ Full build chunk. Strongest evidenced state: implemented, locally verified by in
 evaluation, and live on the public GitHub Pages mirror. Production-proven is not claimed
 (GitHub Actions remains billing-locked, physical GPU/touch/audio checks remain unrun, and
 the GitHub Dependabot advisory remains external).
+
+# Orbital Workshop redesign verification (2027-01-01)
+
+All checks below were run locally on Windows 11 (Node.js 25.8.2, npm 11.11.1) against the
+working tree for task `orbital-workshop-redesign` (contract revision 1), with system
+Chrome (`channel: "chrome"`, `--enable-unsafe-swiftshader --ignore-gpu-blocklist`). A
+`next dev` server is running in the same working tree on the default `.next` directory
+(the owner's preview server). During the first build attempt that dev server was still
+writing `.next`, which caused the known missing-chunk prerender failure (`MODULE_NOT_FOUND`
+for vendor chunks, `PageNotFoundError`); the run was stopped and the build repeated
+cleanly. A later full Playwright run against the default `.next` was invalidated midway
+when the dev server restarted and rewrote `.next` (16 false failures showing unstyled HTML
+with no client JS). All final verification builds, the Pages export, the Playwright suite
+and the independent evaluation therefore use `NEXT_DIST_DIR=.next-verify`, which keeps the
+owner's dev server's `.next` untouched, exactly as documented for earlier tasks.
+Playwright's webServer starts `next start -p 3100` itself against `.next-verify`.
+
+## Acceptance matrix
+
+| Requirement | Acceptance evidence | Result | Date |
+|---|---|---|---|
+| FR-1 Orbital Workshop visual system | `tests/observatory.spec.ts` "the Orbital Workshop theme carries the persistent board from hero to docked workbench" asserts remapped root tokens (`--paper #050810`, `--ink #f5f0e4`, `--amber #ffb35f`, `--ice #8dccff`), midnight `rgb(5, 8, 16)` background, fixed dock with `backdrop-filter: blur` and gradient glass, and the telemetry card; refreshed desktop/mobile/print captures reviewed in `test-results/visual/orbital/` | Pass | 2027-01-01 |
+| FR-2 New type system | `app/fonts/` holds `fraunces-latin-full-normal.woff2`, `fraunces-latin-full-italic.woff2`, `geist-latin-wght-normal.woff2`, `geist-mono-latin-wght-normal.woff2` and `app/fonts/licenses/Fraunces-OFL.txt` / `Geist-OFL.txt`; Instrument Serif, Manrope and JetBrains Mono files removed; journey asserts distinct computed `h1`/body/telemetry family stacks and >= 3 loaded self-hosted faces; `tests/pages-mirror.spec.ts` confirms WOFF2 loads from prefixed `_next/static/media/` with zero external requests | Pass | 2027-01-01 |
+| FR-3 Persistent scroll-docked stage | Journey asserts initial `data-docked="false"` and `--journey` < 0.05, hero anchor centring (<= 2px) and canvas covering `.hero-tease-frame`, single `.stage-canvas canvas` with 0 canvases inside `.hero-tease-frame`, mid-scroll progress between 0.05 and 0.95 with growing canvas and `pointer-events: none`, docked `data-docked="true"`/`--journey` > 0.99 with canvas matching `.workbench-stage` x/y/w/h within 2px and `pointer-events: auto`, `/#machine` deep link opening docked, scroll to top returning to hero; reduced-motion test asserts snap 0 -> 1 and exact fit; WebGL fallback test asserts no `.stage-canvas` canvas, `.hero-tease.is-fallback`, `.hero-tease-fallback` visible, `Schematic view` telemetry/status and disabled Reset view | Pass | 2027-01-01 |
+| FR-4 Proposal and reference mockup | `docs/proposals/orbital-workshop.md` updated to implemented status with final Fraunces/Geist/Geist Mono table, scroll-descent storyboard, creative feature set (telemetry card, journey meter, markers/captions, glass dock views, status pills, CSS atmosphere), trade-offs and considered/deferred/rejected dossier; `docs/proposals/orbital-workshop-hero.html` tracks the reference mockup with @font-face URLs pointed at the final WOFF2 files alongside `orbital-workshop-hero.png` | Pass | 2027-01-01 |
+| FR-5 Preserved functionality | Existing 10 `tests/gift.spec.ts` journeys and 10 earlier `tests/observatory.spec.ts` journeys pass with updated selectors (hero copy, letter text, console, note focus trap, guided tour, workbench, Full build, wheel/Ctrl+wheel, 390px, reduced motion, fallback, Signal Room, Atlas, Calibration, Logbook/Proxima, console commands, note ceremony, mobile subpages); `check:copy` reports no em/en dashes in `app/`, `components/`, `lib/` | Pass | 2027-01-01 |
+| FR-6 Subpages and print | Subpage journeys (Signal, Atlas, Calibration, Logbook, Proxima, console, note, 404) pass; print-media captures `print-atlas-memory.png` and `print-overlord-certificate.png` show ink-on-paper plates/certificate with stage, atmosphere, dock and telemetry hidden; opened letter remains warm ivory; request logging shows zero external requests | Pass | 2027-01-01 |
+| FR-7 Verification coverage and captures | 22 Playwright journeys pass across `gift.spec.ts`, `observatory.spec.ts`, `pages-mirror.spec.ts`; fresh captures in `test-results/visual/orbital/` (desktop hero/mid/docked/tools/lower/signal/console/note/post-note/footer/full, subpages, print, reduced-motion; mobile hero/docked/lower/signal/note/full/subpages) reviewed with zero horizontal overflow on every desktop/mobile capture and no unexpected console errors (only the intentional 404 resource on `/atlas/not-a-part`) | Pass | 2027-01-01 |
+| FR-8 Release records and mirror | ADR-14 appended; requirements, architecture, implementation plan, README, handoff, proposal and this verification log updated; `check:docs` passes; lint, typecheck, copy audit, production build and Pages export pass; `main` committed/pushed; `out/` regenerated and republished to `gh-pages`; live mirror verified (details in Public mirror verification below) | Pass | 2027-01-01 |
+| NFR-1 Performance and resilience | Three.js stays in the single dynamically imported `MachineScene` chunk; `--journey` and the canvas transform are written in a rAF loop without per-frame React state (state limited to `docked` and slot base size); DPR capped at 1.6; production build 16 static pages, `/` 17.9 kB / 128 kB first load, shared 103 kB; Pages export has 67 files (14 HTML), `.nojekyll`, zero `.jpg`/`.png` and all routes/assets 200 with no external requests | Pass (no physical-GPU FPS benchmark) | 2027-01-01 |
+| NFR-2 Accessibility and responsiveness | Dock links/view buttons are native buttons/links in a labelled group; keyboard/tour/note/console journeys pass; reduced-motion snap and hero animation-off assertions pass; 390px mobile test asserts telemetry bottom <= dock top and dock inside viewport, zero horizontal overflow through hero, machine, workload, console, note and footer; subpage mobile test passes; print media separates cleanly | Pass | 2027-01-01 |
+| NFR-3 Security and privacy | Lint and strict typecheck exit 0; no backend, telemetry, secrets or untrusted HTML; only local WOFF2 fonts and OFL license texts added; all journeys and the Pages mirror test report zero external requests | Pass | 2027-01-01 |
+| NFR-4 Maintainability | Workbench state lifted into `components/workshop-experience.tsx`; `hero.tsx`, `machine-section.tsx`, `chapter-rail.tsx` stay presentational; Orbital theme isolated in a clearly marked override layer appended to `app/globals.css`; ESLint and strict TypeScript clean | Pass | 2027-01-01 |
+
+## Observed runs (2027-01-01)
+
+| Check | Observed result |
+|---|---|
+| `npm run lint` | Exit 0, no errors or warnings |
+| `npx tsc --noEmit` | Exit 0, no type errors |
+| `npm run check:copy` | Pass: "no em/en dashes in app/, components/ or lib/" |
+| `npm run check:docs` | Pass |
+| `NEXT_DIST_DIR=.next-verify npm run build` | Exit 0; Next.js 15.5.31 compiled; 16 static pages generated; `/` 17.9 kB page / 128 kB first load, shared 103 kB, `/signal` 116 kB, `/atlas` and plates 116 kB, `/overlord` 115 kB, `/proxima` 112 kB, `/logbook` 109 kB |
+| `NEXT_DIST_DIR=.next-verify npm run build:pages` | Exit 0; static export into `out/` (67 files, 14 HTML, `.nojekyll`, zero `.jpg`/`.png`, prefixed `/alpha-centauri-engineering-lab/_next/` assets); production `.next-verify` restored |
+| `npx playwright test --list` | 22 tests in 3 files (`gift.spec.ts` 10, `observatory.spec.ts` 11, `pages-mirror.spec.ts` 1) |
+| Targeted Orbital journey | "the Orbital Workshop theme carries the persistent board from hero to docked workbench" passed (53.9s) before the full run |
+| Targeted hero/tour journey | "hero hands off to the workbench and the guided tour walks all six stops" passed (1.2m) after dock assertion rewrite |
+| Default `.next` full-suite attempt (invalidated) | 6 passed / 16 failed when the dev server restarted and overwrote `.next` mid-run; failed pages rendered unstyled HTML with no client JS and no code assertion had failed beforehand |
+| Isolated `.next-verify` full-suite attempt (pre-fix) | 19 passed / 3 failed: Daniel's note backdrop click hit the fixed header, mobile "Close note" was covered by the fixed dock, and "Seal it again" was covered by the later Calibration section. Root cause: the Orbital rule giving `.note-section` `position: relative; z-index: 2` created a stacking context that trapped the fixed `.note-backdrop` (z 120) inside it. Fixed by rendering the backdrop and letter through `createPortal(..., document.body)` in `components/note-section.tsx` so the dialog joins the root stacking context at z 120 while keeping warm-paper tokens, focus trap and dismissal behaviour |
+| Targeted note reruns after portal fix | "Daniel's note opens from the hero and the envelope, traps focus and closes", "mobile layout / 390px viewport has no horizontal overflow and every section stays usable" and "note ceremony seals again, persists the cracked seal and points to calibration" (see final full-suite row) |
+
+# Hero motion and smoothness refinement verification (2027-01-01)
+
+The Orbital Workshop verification above records the contract revision 1 run. This section
+records the owner-approved motion amendment and final release verification against
+contract revision 2, superseding the earlier test count, DPR cap, bundle sizes and
+performance claims for the released build. Environment: Windows 11, Node.js 25.8.2, npm
+11.11.1, system Chrome (`channel: "chrome"`,
+`--enable-unsafe-swiftshader --ignore-gpu-blocklist`), isolated `NEXT_DIST_DIR=.next-verify`
+so the owner's `next dev` preview server on default `.next` is untouched.
+
+## Acceptance matrix
+
+| Requirement | Acceptance evidence | Result | Date |
+|---|---|---|---|
+| Motion: single intro spin, no idle spin | "the board plays one intro spin and a continuous clockwise scroll turn that docks upright" logs `data-intro-state`/`data-yaw` with a MutationObserver: states contain `running` and end `done` (not `skipped`), sampled yaw rises monotonically to >= 359.99 and settles at 360.00 / mod 0.00; after settling, instrumented WebGL `draw*` and `clear` counts are 0 across a 350 ms poll and a further 600 ms wait. Reduced-motion, fallback, mobile and Orbital journeys deny any idle/extra intro. Motion probe confirms intro yaw samples 61 -> 147 -> ... -> 360 with `running`/`done`, then `idleDraws { draws: 0, clears: 0 }` and 61.0 fps. | Pass | 2027-01-01 |
+| Motion: continuous clockwise scroll-driven 360-degree yaw ending upright at dock | Dedicated journey samples 8 positions from 0 through 0.25/0.5/0.75/0.9 of `dockY` to `dockY - 25` and `dockY + 40`; `data-scroll-yaw` matches `clamp(y/dockY)*360` within 1.5 degrees at every sample, `data-yaw = 360 + scrollYaw` within 0.05 degrees, turns are strictly increasing, and at/after dock `scrollYaw=360.00`, `yaw=720.00`, `yaw-mod=0.00`. Probe samples every 40 px show linear yaw 360.00 -> 720.00 with mod returning to 0 at dock. | Pass | 2027-01-01 |
+| Motion: docking continuity (no snap) | `withIntroProgress` advances the intro using `max(elapsed/duration, scrollTurn)` and `setScrollTurn(1)` completes any running intro in the same update. Dedicated journey asserts the persistent stage moves continuously toward the workbench slot: center-to-slot distance shrinks between 75% and `dockY-25`, near-dock and docked stage centers/widths stay within 80 px, and docked stage matches `.workbench-stage` within 2 px in center and width with `pointer-events: auto`. Orbit yaw at dock is upright mod 0. | Pass | 2027-01-01 |
+| Motion: reverse scrolling | Dedicated journey scrolls back to `dockY * 0.5` and expects `scrollYaw` near 180 with `docked=false` and mod between 170 and 190, then to top and expects `scrollYaw=0`, yaw 360 / mod 0, `docked=false`. Probe reverse samples show yaw 720 -> 718.94 -> ... -> 381.11 -> 360 with no discontinuity. | Pass | 2027-01-01 |
+| Reduced motion | `tests/gift.spec.ts` reduced-motion journey asserts intro `skipped`, yaw 0.00 / mod 0.00 / scrollYaw 0.00 in hero, `--journey` unchanged 0 after 200 ms, then docked `data-docked=true`, `--journey=1`, yaw 360.00 / mod 0.00 / scrollYaw 360.00; probe timeline shows one intro state `skipped`, yaws `[0]`, reduced scroll p/yaw only `{0,0}`, `{1,360}` and back. No animated turn is played. | Pass | 2027-01-01 |
+| WebGL fallback | `WebGL failure falls back to an accessible, fully working 2D schematic` asserts fallback visible, `data-fallback=true`, `data-intro-state=skipped`, `data-yaw-mod=0.00`, no `.stage-canvas` and no canvas. | Pass | 2027-01-01 |
+| Deep link and return | Orbital journey asserts `/#machine` opens `data-docked=true`, `data-intro-state=skipped`, yaw 360.00 / mod 0.00 / scrollYaw 360.00, and jumping to top returns yaw 0.00 / mod 0.00 / scrollYaw 0.00 without replaying the intro. Probe deep link matches (intro skipped, yaw 360, docked, progress 1). | Pass | 2027-01-01 |
+| Mobile and preserved journeys | 390px mobile journey adds intro `done` and upright `data-yaw-mod=0.00` in hero plus docked mod 0 after explicit scroll; all 10 gift, 12 observatory and 1 pages-mirror journeys pass (23/23). Console, note portal, guided tour, Full build, workload, wheel/Ctrl+wheel, subpages, print, calibration, logbook, Proxima, fallback and Pages mirror remain green. | Pass | 2027-01-01 |
+| Performance: demand rendering, cached layout, CSS cost | Canvas uses `frameloop="demand"`, `dpr={[1, 1.35]}`, `stencil: false`, shadow maps disabled, no auto-rotate; all idle loops gated until settled. Scroll effect caches layout and reads only `scrollY` per rAF; canvas base size in ref; `.journey` data attributes updated by store subscription, not React renders. `backdrop-filter` remains only on `.chapter-rail`; orbit spin animations removed; journey glow uses layered radial gradients. Idle after settle: 0 draws, 0 clears, 61.0 fps under SwiftShader. Rapid scripted scroll (0 -> 760 px in 18 px rAF steps): 26.9 fps, median 33.4 ms, p95 66.6 ms, max 150.1 ms, 22,470 draws over 43 frames, 88 clears (up from 20.8 fps before the layout/shadow/CSS cleanup). | Pass (software WebGL only; physical GPU FPS not measured) | 2027-01-01 |
+| Visual evidence | `node test-results/orbital-capture.mjs` refreshed 39 screenshots in `test-results/visual/orbital/` (desktop hero/mid/docked/tools/lower/signal/console/note/post-note/footer/full and subpages, mobile hero/docked/tools/lower/signal/note/full and subpages, print Atlas/certificate, reduced-motion hero). All report overflow 0 and no unexpected errors; only `/atlas/not-a-part` logs the intentional 404 resource error. Capture metrics show desktop hero `introState=done`, yaw 360.00, docked mid yaw 619.71 / scrollYaw 259.71, docked yaw 720.00 / mod 0.00; mobile docked yaw 720.00 / mod 0.00 and stage matching slot within 2 px. | Pass | 2027-01-01 |
+| Release records and build | Contract revision 2; ADR-15; requirements, architecture, implementation plan, proposal, README, handoff and verification updated. `npx tsc --noEmit`, `npm run lint`, `npm run check:copy`, `npm run check:docs` pass. Production build 16 static pages, `/` 18.8 kB / 129 kB first load, shared 103 kB; Pages export `out/` 67 files, 14 HTML, `.nojekyll`, zero `.jpg`/`.png`, prefixed `/alpha-centauri-engineering-lab/_next/` assets. | Pass | 2027-01-01 |
+| Note dialog portal and encoding | Targeted note journeys pass ("Daniel's note opens from the hero and the envelope, traps focus and closes", "note ceremony seals again, persists the cracked seal and points to calibration", mobile journey); portal renders backdrop/letter in `document.body`; mojibake scan clean across source tree. | Pass | 2027-01-01 |
+
+## Observed runs (2027-01-01 final tree)
+
+| Check | Observed result |
+|---|---|
+| `npx tsc --noEmit` | Exit 0, no type errors |
+| `npm run lint` | Exit 0, no errors or warnings |
+| `npm run check:copy` | Pass: no em/en dashes in `app/`, `components/` or `lib/` |
+| `npm run check:docs` | Pass |
+| `NEXT_DIST_DIR=.next-verify npm run build` | Exit 0; Next.js 15.5.31; 16 static pages; `/` 18.8 kB / 129 kB first load; shared 103 kB; `/logbook` 110 kB, `/proxima` 113 kB, `/overlord` 115 kB, `/atlas` and plates 116 kB, `/signal` 116 kB |
+| `NEXT_DIST_DIR=.next-verify npm run build:pages` | Exit 0; static export into `out/` with 67 files, 14 HTML, `.nojekyll`, zero `.jpg`/`.png`, prefixed `/alpha-centauri-engineering-lab/_next/` assets; production `.next-verify` restored |
+| `npx playwright test --list` | 23 tests in 3 files (`gift.spec.ts` 10, `observatory.spec.ts` 12, `pages-mirror.spec.ts` 1) |
+| `NEXT_DIST_DIR=.next-verify npx playwright test` | 23 passed (6.7m), 1 worker, system Chrome + SwiftShader; includes new dedicated intro/scroll-yaw journey, extended Orbital theme journey, reduced-motion, fallback, mobile and Pages mirror tests |
+| `node test-results/motion-probe.mjs` | Intro states `[running, done]`, yaw 0 -> 360; idle after settle 0 draws/0 clears at 61.0 fps; scroll samples linear 360 -> 720 with mod 0, docked true at y >= 720, reverse 720 -> 360; deep link intro skipped yaw 360 docked; reduced motion skipped yaw 0 and snap 0/360; scroll perf 26.9 fps / median 33.4 ms / p95 66.6 ms / max 150.1 ms / 22,470 draws / 88 clears |
+| `node test-results/orbital-capture.mjs` | 39 captures refreshed; desktop/mobile/subpage overflow 0; no unexpected console errors (only intentional 404 resource on `/atlas/not-a-part`); desktop hero yaw 360.00 / intro done, desktop docked yaw 720.00 / mod 0.00, mobile docked yaw 720.00 / mod 0.00 |
+| Note portal + encoding reruns | Targeted note tests passed after portal fix and mojibake repair; whole-tree scan clean |

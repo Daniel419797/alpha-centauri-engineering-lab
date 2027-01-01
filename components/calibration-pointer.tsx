@@ -18,7 +18,7 @@ export function CalibrationPointer() {
         </div>
         <div className="post-note-copy">
           <p className="eyebrow">
-            <span className="eyebrow-index">06</span> Calibration
+            <span className="eyebrow-index">07</span> Calibration
           </p>
           <h2 id="calibration-pointer-title">
             A small ceremony, <em>and a certificate.</em>

@@ -149,7 +149,9 @@ test("GitHub Pages export serves every route and asset under the project subpath
 
     await page.goto(baseURL);
     await expect(page.locator("#hero-title")).toContainText("For the mind that takes");
-    await expect(page.locator(".hero-tease-frame canvas")).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator(".stage-canvas canvas")).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator(".chapter-rail")).toBeVisible();
+    await expect(page.locator(".telemetry-card")).toContainText("Illustrative values only");
 
     // The exported JS must be the current build, not a stale out/ folder: the
     // Full build view only exists in the hardware-realism build.
