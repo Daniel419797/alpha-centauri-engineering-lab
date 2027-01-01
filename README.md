@@ -197,9 +197,11 @@ The live mirror is currently served by GitHub Pages from the generated **`gh-pag
 branch (**Deploy from a branch**, `gh-pages` / `/`), because GitHub Actions jobs are
 blocked by an account billing lock (ADR-12). `.github/workflows/deploy-pages.yml` is kept
 as the intended automated path: once Actions is available, set the Pages source to
-**GitHub Actions** and pushes to `main` will deploy `out/` automatically.
+**GitHub Actions** and pushes to `main` will deploy `out/` automatically. Until then, keep
+the source on the `gh-pages` branch: a source set to `main` renders `README.md` with Jekyll
+instead of the exported site, and **GitHub Actions** while billing-locked publishes nothing.
 
-Until then, publishing a site update is a build plus a branch publish:
+Publishing a site update is a build plus a branch publish:
 
 ```powershell
 npm run build:pages

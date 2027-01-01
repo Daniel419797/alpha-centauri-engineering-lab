@@ -58,7 +58,7 @@ Each milestone is a vertical slice with an observable result and its own verific
 | O3 Dock, telemetry and overlays | Fixed glass bottom dock with progress rail, seven chapters and view controls; orbital telemetry card; stage markers, captions, status pills and handoff glow; chapter renumbering | FR-1, FR-3, FR-5, NFR-2 | Dock and telemetry assertions in Orbital Workshop journey + captures | Complete |
 | O4 Subpages, letter and print | Signal Room, Atlas, Logbook, Overlord calibration/certificate, Proxima, console, note ceremony, footer and 404 restyled; opened letter and print sheets retain paper tokens | FR-6, NFR-2 | Subpage, print and mobile journeys + refreshed captures | Complete |
 | O5 Proposal and dossier | Expanded `docs/proposals/orbital-workshop.md` with final type pairing, storyboard, creative feature set and considered/deferred/rejected ideas | FR-4 | Document review | Complete |
-| O6 Verification and release | Full checks and Playwright suite, independent EDID evaluation, docs updated, `main` pushed, `out/` regenerated and republished to `gh-pages`, mirror verified | FR-7, FR-8 | Contract checks, Harness Evaluate, mirror verification | In progress |
+| O6 Verification and release | Full checks and Playwright suite, independent EDID evaluation, docs updated, `main` pushed, `out/` regenerated and republished to `gh-pages`, mirror verified | FR-7, FR-8 | Contract checks, Harness Evaluate, mirror verification | Complete |
 
 ### Risks and mitigations
 

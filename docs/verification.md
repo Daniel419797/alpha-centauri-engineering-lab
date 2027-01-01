@@ -607,3 +607,20 @@ The earlier evaluation `20270101T191827268Z-orbital-workshop-redesign` failed on
 `pages-static-export` with `Invariant: no direct app page entry found for /_not-found`
 while the dev server and `.next` directory were in a disturbed state; repair packet
 `orbital-workshop-redesign-repair-1` was resolved and the isolated rerun passed above.
+
+## Public mirror and Vercel verification (2027-01-02)
+
+| Item | Observed result |
+|---|---|
+| `git push origin main` | `6ce63a5..0154520 main -> main`; `origin/main` = `01545203d1942e56b5fe1ca12e44dd1f1ffe024f` |
+| Pages source reconciliation | GitHub Pages API showed `build_type: legacy` with `source.branch: main`, so pushes to `main` ran Jekyll and served the README as HTML (`last-modified 23:12:29Z`, title `ALPHA CENTAURI // Engineering Division`). Restored `source: {branch: "gh-pages", path: "/"}`, requested a Pages build; `pages build and deployment` run `53215451349` built `gh-pages` `50429ea` at 2027-01-01T23:20:50Z with status `built` |
+| `gh-pages` publish | Orphan commit `50429ea9cb154ad9e971cde6f3f7d18086055515` containing 67 files (14 HTML, `.nojekyll`, zero `.jpg`/`.png`), force-pushed from fresh `out/` built with `NEXT_DIST_DIR=.next-verify`; remote `refs/heads/gh-pages` = `50429ea9cb154ad9e971cde6f3f7d18086055515` |
+| `node test-results/public-http-check-orbital.mjs` | 16/16 passed: home and 7 routes HTTP 200 with live prefixed asset URLs matching the fresh `out/` export exactly, all home assets 200, favicon/icon/`.nojekyll` 200, CSS/JS asset 200, unknown path HTTP 404 with the Orbital custom 404 page |
+| `node test-results/public-mirror-smoke-orbital.mjs` | 30/30 live browser checks passed (desktop 1440x900, system Chrome + SwiftShader): html background `rgb(5, 8, 16)`, Fraunces display + 4 self-hosted font files loaded from mirror, canvas attached, intro spin yaw 360 / mod 0 / scrollYaw 0, idle 0 draws / 0 clears, midpoint yaw 540.53 / scrollYaw 180.53 / docked false, docked yaw 720 / mod 0 / scrollYaw 360, canvas aligned to workbench slot (cx 0, cy 1, w 0, h 0), Full build caption `AC-01 showcase build FULL BUILD · ILLUSTRATIVE SIMULATION`, note dialog opens/letter copy present/Escape closes, `/signal/`, `/atlas/`, `/atlas/memory/`, `/overlord/`, `/logbook/`, `/proxima/` 200 with expected h1 and zero overflow, unknown route HTTP 404 with custom copy, zero external or failed requests, only the intentional 404 response, no unexpected console errors, no page errors; screenshots `test-results/visual/review/public-home-orbital.png`, `public-full-build.png`, `public-404.png` |
+| Vercel deployments | GitHub commit statuses for `0154520`: `Vercel - alpha-centauri-engineering-lab-rge6` success at 2027-01-01T23:12:31Z (deployment `FjNA2RocPsUCKd3nevSwSEBnnScR`) and `Vercel - alpha-centauri-engineering-lab` success at 2027-01-01T23:13:11Z (deployment `EAypf495KYhNscRCDKFT4VpMsbep`) |
+| Vercel live content | Direct HTTPS from this PC to `*.vercel.app` edge IPs (`216.198.79.3`, `64.29.17.3`, earlier `.67`/`.131`/`.195`) completed TCP but timed out during TLS handshake, while `vercel.com`, `nextjs.org` and `api.vercel.com` were reachable. Verified externally via `r.jina.ai` raw-HTML render (`x-respond-with: html`): `https://alpha-centauri-engineering-lab-rge6.vercel.app/` returned title `Alpha Centauri · A Christmas gift for Jeffrey`, Orbital telemetry/dock markup (`Illustrative values only`, `CPU clock`, `journey-orbit`) and 23 hashed `_next` references; visible text matched the local production build except the hydration-only loading label. `node test-results/vercel-smoke-jina.mjs` passed 10/10 checks across `/`, `/signal/`, `/atlas/`, `/atlas/cpu/`, `/atlas/memory/`, `/overlord/`, `/logbook/` and `/proxima/` (raw capture `test-results/vercel-jina-html.txt`) |
+
+Interactive Vercel browser checks (WebGL intro spin, note dialog, 404 status) were not run
+directly from this PC because of the local TLS timeout to the Vercel edge; those interactions
+are covered by the isolated local Playwright suite and the live GitHub Pages mirror browser
+smoke above.

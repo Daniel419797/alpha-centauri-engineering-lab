@@ -2,8 +2,8 @@
 
 - Project state: locally_verified
 - Phase: release
-- Active task: hardware-realism-full-build
-- Generated: 2026-12-31T16:58:18.4918414Z
+- Active task: orbital-workshop-redesign
+- Generated: 2027-01-01T23:25:41.0469997Z
 
 ## Tasks
 
@@ -11,6 +11,7 @@
 - observatory-expansion: complete (standard, risk medium) - Implement the full observatory expansion: Signal Room, Atlas, Calibration, Logbook, Proxima, homepage 2.0 and console
 - editorial-overhaul-pages-mirror: complete (standard, risk medium) - Overhaul copy and visual design in a human editorial direction; add permanent GitHub Pages mirror
 - hardware-realism-full-build: complete (standard, risk medium) - Overhaul 3D hardware realism, add a full PC build view, clean live copy punctuation and refresh release docs
+- orbital-workshop-redesign: complete (standard, risk medium) - Redesign the site in the approved Orbital Workshop direction with a scroll-docked persistent 3D stage and new self-hosted type
 
 ## Open repairs
 

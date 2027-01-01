@@ -15,7 +15,11 @@ Next.js 15 gift site: no backend, database, API routes, telemetry or paid servic
   `https://alpha-centauri-engineering-lab-rge6.vercel.app/` builds `main` on the platform as
   a second live address. `.github/workflows/deploy-pages.yml` is the intended automated
   Pages path; when the Actions billing lock is cleared, set the Pages source to **GitHub
-  Actions** and pushes to `main` deploy `out/` without manual publishing. `gh-pages` is
+  Actions** and pushes to `main` deploy `out/` without manual publishing. Keep the Pages
+  source set to **Deploy from a branch: `gh-pages` / (root)**: if it is switched to `main`,
+  GitHub Pages renders `README.md` through Jekyll instead of the exported site, and if it is
+  switched to **GitHub Actions** while the billing lock is active, the workflow fails and no
+  site is published. `gh-pages` is
   generated output and must never be edited by hand. Local preview: `npm run build` then
   `npm run start` (default port 3000; Playwright uses port 3100).
 - Configuration and secret names: none required at runtime and none stored in the repository.
@@ -39,7 +43,12 @@ Next.js 15 gift site: no backend, database, API routes, telemetry or paid servic
   `npx playwright test tests/pages-mirror.spec.ts` renders the exported tree under the
   Pages subpath and checks zero failed or external requests. GitHub Pages build status is
   visible at `https://api.github.com/repos/Daniel419797/alpha-centauri-engineering-lab/pages/builds/latest`
-  and on the repository's Pages settings; Vercel exposes deployment status in its dashboard.
+  and on the repository's Pages settings; Vercel deployment status appears on the GitHub
+  commit statuses for the pushed SHA (`Vercel - alpha-centauri-engineering-lab-rge6` and
+  `Vercel - alpha-centauri-engineering-lab`) and in its dashboard. If this PC's network cannot
+  complete a TLS handshake to the `*.vercel.app` edge IPs, verify the live Vercel content
+  through an external raw-HTML fetch/renderer and record the network caveat in
+  `docs/verification.md` rather than treating the local timeout as a site outage.
 - Logs, metrics, and alerts: no application logs, metrics, analytics, RUM or alerting exist by
   design (privacy and zero-cost constraints). Only static-host request logs and platform
   build logs are available (GitHub Pages/Vercel dashboards). Verification evidence is kept in
@@ -67,10 +76,16 @@ Next.js 15 gift site: no backend, database, API routes, telemetry or paid servic
 - Restore procedure and last drill: clone the repository (or use the existing checkout),
   run `npm ci`, then `npm run build:pages`, publish `out/` as a fresh orphan `gh-pages` commit
   exactly as in `README.md`, and run the health check above against the public URL. Last
-  drilled on 2026-12-31 for the `hardware-realism-full-build` task: fresh `out/` export (69
-  files, 14 HTML) was published to `gh-pages` commit
-  `3c4becf95f9d4a0ae31c1d30e7396c7f033569df`; live HTML matched all 9 asset hashes from the
-  fresh export and its page chunk contained the new Full build view; 13/13 HTTP checks
-  passed (routes and prefixed assets 200, `.nojekyll` 200, unknown path 404 with the custom
-  page); and a 24/24 live browser smoke pass covered Full build, the note dialog and all
-  routes with zero failed or external requests (evidence in `docs/verification.md`).
+  drilled on 2027-01-02 for the `orbital-workshop-redesign` release: fresh `out/` export (67
+  files, 14 HTML) was published to orphan `gh-pages` commit
+  `50429ea9cb154ad9e971cde6f3f7d18086055515`. The Pages source had drifted to `main` / (root)
+  (legacy Jekyll served the README as HTML); it was restored to branch `gh-pages` / root,
+  the build completed for `50429ea`, and the live home and seven route HTML files matched
+  all fresh-export asset hashes: 16/16 public HTTP checks passed (routes and prefixed assets
+  200, `.nojekyll` 200, CSS/JS assets 200, unknown path 404 with the custom page) and a 30/30
+  live browser smoke covered the Orbital intro spin, zero idle WebGL draws, scroll turn to
+  720 degrees upright at dock, Full build, the note dialog, all routes, 404 and zero
+  failed/external requests. Vercel deployments for `main` commit `0154520` completed
+  successfully and the live page plus seven routes rendered the Orbital content through an
+  external raw-HTML fetch/renderer because local TLS to `*.vercel.app` edge IPs timed out
+  (evidence in `docs/verification.md`).
