@@ -88,9 +88,11 @@ polite live regions. Print styles isolate the Atlas plate and the Calibration ce
   Full build tower geometry only mounts while that view is active.
 - **Performance and code splitting:** the 3D scenes (the persistent homepage stage and the
   Signal Room) are dynamically imported on the client with `ssr: false`; subpages are their
-  own statically rendered routes with small first-load JS (roughly 109–126 kB in the
-  verified paper-era build). Scroll progress updates CSS variables and transforms without
-  React re-renders; device pixel ratio is capped at 1.6.
+  own statically rendered routes with small first-load JS (roughly 109–116 kB; homepage
+  129 kB and shared 103 kB in the Orbital build). Scroll progress updates CSS variables and
+  transforms without
+  React re-renders. The persistent homepage canvas renders on demand with a bounded DPR of
+  1.35 and zero idle WebGL draws.
 - **Fallback:** if WebGL is unavailable, or the context is lost later, the workbench swaps to
   a fully interactive 2D board schematic with the same six hotspots, inspector, views and
   simulated workload, and the Signal Room shows a labelled 2D signal schematic with the same
@@ -228,10 +230,10 @@ app/
   logbook/page.tsx       The Logbook
   proxima/page.tsx       hidden epilogue
 components/
-  workshop-experience.tsx  workbench state, scroll journey stage, bottom dock orchestration
+  workshop-experience.tsx  workbench state, cached scroll journey stage, bottom dock orchestration
   hero.tsx               gift copy, transparent stage anchor, telemetry card, fallback
   machine-section.tsx    workbench UI, tour, inspector, workload, 2D fallback
-  machine-scene.tsx      single R3F Canvas, preview drift, tower/board camera rigs, lighting
+  machine-scene.tsx      single demand-rendered Canvas, board yaw, preview/tower rigs, lighting
   chapter-rail.tsx       fixed glass bottom dock: progress, chapters, view controls, reset
   scene/                 procedural models (board, CPU, RAM, SSD, chipset, I/O, VRM),
                          tower-build.tsx (showcase case, GPU, cooler, shroud, cables),
@@ -247,6 +249,7 @@ components/
   chapter-next.tsx, reveal.tsx
   hardware-data.ts       the six components, copy, hotspot geometry, tour text, constants
 lib/
+  board-motion.ts        shared intro-spin + scroll-driven yaw store
   gift-events.ts         tiny pub/sub for note opening + hero/workbench handoff
   progress.ts            guarded versioned localStorage helpers + PROGRESS_EVENT
   signal-data.ts, atlas-data.ts, calibration.ts, logbook-data.ts   typed content

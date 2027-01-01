@@ -1,7 +1,7 @@
 {
     "version":  1,
     "project_state":  "locally_verified",
-    "phase":  "evaluate",
+    "phase":  "release",
     "active_task_id":  "orbital-workshop-redesign",
     "tasks":  [
                   {
@@ -106,7 +106,7 @@
                       "scope":  "product",
                       "risk":  "medium",
                       "mode":  "standard",
-                      "status":  "evaluating",
+                      "status":  "complete",
                       "depends_on":  [
                                          "hardware-realism-full-build"
                                      ],
@@ -122,7 +122,7 @@
                                            "credentials"
                                        ],
                       "created_at":  "2026-12-31T17:57:30.9610040Z",
-                      "updated_at":  "2026-12-31T17:57:30.9774020Z"
+                      "updated_at":  "2027-01-01T23:10:43.0207303Z"
                   }
               ],
     "evidence":  [
@@ -515,6 +515,206 @@
                          "summary":  "Exit code 0; expected 0",
                          "artifact_path":  ".edid/evidence/20261231T164515222Z-hardware-realism-full-build/browser-journeys.log",
                          "recorded_at":  "2026-12-31T16:57:58.8815083Z"
+                     },
+                     {
+                         "id":  "304c61c8ccd743c49d85deb92f8fd2a6",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T191827268Z-orbital-workshop-redesign/lint",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/lint.log",
+                         "recorded_at":  "2027-01-01T19:18:56.0312656Z"
+                     },
+                     {
+                         "id":  "af146c6ad9714b9389235177c7b3f488",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T191827268Z-orbital-workshop-redesign/typecheck",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  "",
+                         "recorded_at":  "2027-01-01T19:19:11.4894061Z"
+                     },
+                     {
+                         "id":  "196d329a5cd34bbaa24864a39dc6bf59",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T191827268Z-orbital-workshop-redesign/copy-punctuation-audit",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/copy-punctuation-audit.log",
+                         "recorded_at":  "2027-01-01T19:19:14.0464737Z"
+                     },
+                     {
+                         "id":  "1b7fa9026b894262bf9b0f42822d9e21",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T191827268Z-orbital-workshop-redesign/docs-records-audit",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/docs-records-audit.log",
+                         "recorded_at":  "2027-01-01T19:19:17.4898856Z"
+                     },
+                     {
+                         "id":  "5be123c225084cf7bc2767823dea8fde",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T191827268Z-orbital-workshop-redesign/font-files",
+                         "result":  "pass",
+                         "summary":  "File check passed: app/fonts/fraunces-latin-full-normal.woff2",
+                         "artifact_path":  "",
+                         "recorded_at":  "2027-01-01T19:19:17.5040426Z"
+                     },
+                     {
+                         "id":  "d9178241524347c99aadaeb78865e991",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T191827268Z-orbital-workshop-redesign/font-licenses",
+                         "result":  "pass",
+                         "summary":  "File check passed: app/fonts/licenses/Fraunces-OFL.txt",
+                         "artifact_path":  "",
+                         "recorded_at":  "2027-01-01T19:19:17.5105504Z"
+                     },
+                     {
+                         "id":  "393713340230422084e7d1d7de2db146",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T191827268Z-orbital-workshop-redesign/proposal-record",
+                         "result":  "pass",
+                         "summary":  "File check passed: docs/proposals/orbital-workshop.md",
+                         "artifact_path":  "",
+                         "recorded_at":  "2027-01-01T19:19:17.5141182Z"
+                     },
+                     {
+                         "id":  "f1df519ed54041eaa41982a9a2734300",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "build",
+                         "source":  "harness:20270101T191827268Z-orbital-workshop-redesign/production-build",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/production-build.log",
+                         "recorded_at":  "2027-01-01T19:21:03.0684905Z"
+                     },
+                     {
+                         "id":  "019d7329292142f89e2c6501cc9e9e76",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "build",
+                         "source":  "harness:20270101T191827268Z-orbital-workshop-redesign/pages-static-export",
+                         "result":  "fail",
+                         "summary":  "Exit code 1; expected 0",
+                         "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/pages-static-export.log",
+                         "recorded_at":  "2027-01-01T19:22:40.8446702Z"
+                     },
+                     {
+                         "id":  "c0df693a69054ca18895aadd7e156420",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "browser",
+                         "source":  "harness:20270101T191827268Z-orbital-workshop-redesign/browser-journeys",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/browser-journeys.log",
+                         "recorded_at":  "2027-01-01T19:32:18.7900921Z"
+                     },
+                     {
+                         "id":  "8e02ca7ad8b94f8c818928aa70221ee0",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T230102681Z-orbital-workshop-redesign/lint",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20270101T230102681Z-orbital-workshop-redesign/lint.log",
+                         "recorded_at":  "2027-01-01T23:01:23.1091756Z"
+                     },
+                     {
+                         "id":  "49fcbd6e95fc40b8940c6897bf183f10",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T230102681Z-orbital-workshop-redesign/typecheck",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  "",
+                         "recorded_at":  "2027-01-01T23:01:54.8792113Z"
+                     },
+                     {
+                         "id":  "fb29f50e47b94226b190bb367439751e",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T230102681Z-orbital-workshop-redesign/copy-punctuation-audit",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20270101T230102681Z-orbital-workshop-redesign/copy-punctuation-audit.log",
+                         "recorded_at":  "2027-01-01T23:01:56.3821639Z"
+                     },
+                     {
+                         "id":  "6f925be56d924e8299302e58cc798960",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T230102681Z-orbital-workshop-redesign/docs-records-audit",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20270101T230102681Z-orbital-workshop-redesign/docs-records-audit.log",
+                         "recorded_at":  "2027-01-01T23:01:57.7428932Z"
+                     },
+                     {
+                         "id":  "9c46b4209b3a4c869a20e457a2eae617",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T230102681Z-orbital-workshop-redesign/font-files",
+                         "result":  "pass",
+                         "summary":  "File check passed: app/fonts/fraunces-latin-full-normal.woff2",
+                         "artifact_path":  "",
+                         "recorded_at":  "2027-01-01T23:01:57.7643922Z"
+                     },
+                     {
+                         "id":  "2bc1be7866f3476ebbe53d3e95556856",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T230102681Z-orbital-workshop-redesign/font-licenses",
+                         "result":  "pass",
+                         "summary":  "File check passed: app/fonts/licenses/Fraunces-OFL.txt",
+                         "artifact_path":  "",
+                         "recorded_at":  "2027-01-01T23:01:57.7694607Z"
+                     },
+                     {
+                         "id":  "00dc624491a3467f924873109b24f84e",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "tests",
+                         "source":  "harness:20270101T230102681Z-orbital-workshop-redesign/proposal-record",
+                         "result":  "pass",
+                         "summary":  "File check passed: docs/proposals/orbital-workshop.md",
+                         "artifact_path":  "",
+                         "recorded_at":  "2027-01-01T23:01:57.7729762Z"
+                     },
+                     {
+                         "id":  "5f6cf3aafa3f4a7ba5dffb8cbd62736d",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "build",
+                         "source":  "harness:20270101T230102681Z-orbital-workshop-redesign/production-build",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20270101T230102681Z-orbital-workshop-redesign/production-build.log",
+                         "recorded_at":  "2027-01-01T23:03:20.0078962Z"
+                     },
+                     {
+                         "id":  "93439431442d44ba85334f30a2145282",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "build",
+                         "source":  "harness:20270101T230102681Z-orbital-workshop-redesign/pages-static-export",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20270101T230102681Z-orbital-workshop-redesign/pages-static-export.log",
+                         "recorded_at":  "2027-01-01T23:04:33.6203273Z"
+                     },
+                     {
+                         "id":  "1ff483f5c5214e68af952aec130cb98e",
+                         "task_id":  "orbital-workshop-redesign",
+                         "kind":  "browser",
+                         "source":  "harness:20270101T230102681Z-orbital-workshop-redesign/browser-journeys",
+                         "result":  "pass",
+                         "summary":  "Exit code 0; expected 0",
+                         "artifact_path":  ".edid/evidence/20270101T230102681Z-orbital-workshop-redesign/browser-journeys.log",
+                         "recorded_at":  "2027-01-01T23:10:22.8989199Z"
                      }
                  ],
     "evaluation_runs":  [
@@ -938,6 +1138,208 @@
                                                 }
                                             ],
                                 "evaluated_at":  "2026-12-31T16:57:58.9007818Z"
+                            },
+                            {
+                                "id":  "20270101T191827268Z-orbital-workshop-redesign",
+                                "task_id":  "orbital-workshop-redesign",
+                                "builder_id":  "opencode-builder",
+                                "evaluator_id":  "opencode-evaluator",
+                                "independent":  true,
+                                "verdict":  "fail",
+                                "results":  [
+                                                {
+                                                    "check_id":  "lint",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/lint.log"
+                                                },
+                                                {
+                                                    "check_id":  "typecheck",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "copy-punctuation-audit",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/copy-punctuation-audit.log"
+                                                },
+                                                {
+                                                    "check_id":  "docs-records-audit",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/docs-records-audit.log"
+                                                },
+                                                {
+                                                    "check_id":  "font-files",
+                                                    "type":  "file",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "File check passed: app/fonts/fraunces-latin-full-normal.woff2",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "font-licenses",
+                                                    "type":  "file",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "File check passed: app/fonts/licenses/Fraunces-OFL.txt",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "proposal-record",
+                                                    "type":  "file",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "File check passed: docs/proposals/orbital-workshop.md",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "production-build",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/production-build.log"
+                                                },
+                                                {
+                                                    "check_id":  "pages-static-export",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "fail",
+                                                    "summary":  "Exit code 1; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/pages-static-export.log"
+                                                },
+                                                {
+                                                    "check_id":  "browser-journeys",
+                                                    "type":  "adapter",
+                                                    "required":  true,
+                                                    "evidence_kind":  "browser",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/browser-journeys.log"
+                                                }
+                                            ],
+                                "evaluated_at":  "2027-01-01T19:32:18.8219505Z"
+                            },
+                            {
+                                "id":  "20270101T230102681Z-orbital-workshop-redesign",
+                                "task_id":  "orbital-workshop-redesign",
+                                "builder_id":  "opencode-builder",
+                                "evaluator_id":  "opencode-evaluator",
+                                "independent":  true,
+                                "verdict":  "pass",
+                                "results":  [
+                                                {
+                                                    "check_id":  "lint",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T230102681Z-orbital-workshop-redesign/lint.log"
+                                                },
+                                                {
+                                                    "check_id":  "typecheck",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "copy-punctuation-audit",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T230102681Z-orbital-workshop-redesign/copy-punctuation-audit.log"
+                                                },
+                                                {
+                                                    "check_id":  "docs-records-audit",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T230102681Z-orbital-workshop-redesign/docs-records-audit.log"
+                                                },
+                                                {
+                                                    "check_id":  "font-files",
+                                                    "type":  "file",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "File check passed: app/fonts/fraunces-latin-full-normal.woff2",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "font-licenses",
+                                                    "type":  "file",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "File check passed: app/fonts/licenses/Fraunces-OFL.txt",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "proposal-record",
+                                                    "type":  "file",
+                                                    "required":  true,
+                                                    "evidence_kind":  "tests",
+                                                    "result":  "pass",
+                                                    "summary":  "File check passed: docs/proposals/orbital-workshop.md",
+                                                    "artifact_path":  null
+                                                },
+                                                {
+                                                    "check_id":  "production-build",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T230102681Z-orbital-workshop-redesign/production-build.log"
+                                                },
+                                                {
+                                                    "check_id":  "pages-static-export",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T230102681Z-orbital-workshop-redesign/pages-static-export.log"
+                                                },
+                                                {
+                                                    "check_id":  "browser-journeys",
+                                                    "type":  "adapter",
+                                                    "required":  true,
+                                                    "evidence_kind":  "browser",
+                                                    "result":  "pass",
+                                                    "summary":  "Exit code 0; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T230102681Z-orbital-workshop-redesign/browser-journeys.log"
+                                                }
+                                            ],
+                                "evaluated_at":  "2027-01-01T23:10:22.9193798Z"
                             }
                         ],
     "repair_packets":  [
@@ -1015,8 +1417,27 @@
                                                 }
                                             ],
                                "created_at":  "2026-12-30T14:10:58.4200067Z"
+                           },
+                           {
+                               "id":  "orbital-workshop-redesign-repair-1",
+                               "task_id":  "orbital-workshop-redesign",
+                               "evaluation_run_id":  "20270101T191827268Z-orbital-workshop-redesign",
+                               "attempt":  1,
+                               "status":  "resolved",
+                               "failures":  [
+                                                {
+                                                    "check_id":  "pages-static-export",
+                                                    "type":  "command",
+                                                    "required":  true,
+                                                    "evidence_kind":  "build",
+                                                    "result":  "fail",
+                                                    "summary":  "Exit code 1; expected 0",
+                                                    "artifact_path":  ".edid/evidence/20270101T191827268Z-orbital-workshop-redesign/pages-static-export.log"
+                                                }
+                                            ],
+                               "created_at":  "2027-01-01T19:32:18.9107045Z"
                            }
                        ],
     "last_handoff_at":  "2026-12-31T16:58:18.5149300Z",
-    "updated_at":  "2027-01-01T19:18:27.0970670Z"
+    "updated_at":  "2027-01-01T23:10:43.0475591Z"
 }

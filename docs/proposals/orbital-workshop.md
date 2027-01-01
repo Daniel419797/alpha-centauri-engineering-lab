@@ -213,9 +213,10 @@ reserves bottom padding so the final links can scroll above it.
 - `body::before` paints the blue/amber radial studio glow; `body::after` and
   `.journey-atmos::before` scatter star dust with tiny CSS radial gradients (no images).
 - `.journey-atmos::after` adds a faint blueprint grid masked by a radial ellipse.
-- Three `.journey-orbit` rings (790 / 1090 / 1390 px) rotate slowly in alternating
-  directions with glowing amber and ice satellites; `.journey-glow` shifts with
-  `--journey` and `.journey-atmos` drifts slightly for parallax.
+- Three `.journey-orbit` rings (790 / 1090 / 1390 px) are static decorative rings with
+  glowing amber and ice satellites; `.journey-glow` shifts with `--journey` and
+  `.journey-atmos` drifts slightly for parallax. Ring spin animations were removed in the
+  smoothness revision.
 - All decorative atmosphere is `aria-hidden` and stops under reduced motion.
 
 ### 7. Supporting surfaces and print

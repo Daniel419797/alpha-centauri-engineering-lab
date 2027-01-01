@@ -23,7 +23,7 @@ Security, correctness/data integrity, and reliability are hard gates.
 | Security and privacy | No secrets, no `dangerouslySetInnerHTML`, no third-party runtime requests; external links use `rel="noreferrer"`; terminal output escaped by React | Code review + lint/typecheck |
 | Correctness and data integrity | Six components share one typed data source for 3D, selector, inspector, and console; workload state resets deterministically | Playwright journeys |
 | Reliability and recovery | 3D chunk failure/WebGL failure shows a 2D schematic fallback; inspector, selector, workload meters, console, and note remain functional; reduced motion supported | Playwright fallback + reduced-motion tests |
-| Performance | three.js/R3F code-split behind `dynamic(..., { ssr: false })`; DPR capped `[1, 1.75]`; procedural textures/geometry; no network fetches after static assets | Build output, Playwright network/console assertions |
+| Performance | three.js/R3F code-split behind `dynamic(..., { ssr: false })`; Orbital stage demand-rendered with gated idle loops, no shadow maps, DPR capped `[1, 1.35]`; cached scroll layout; procedural textures/geometry; no network fetches after static assets | Build output, motion probe, Playwright network/console assertions |
 | Scalability | Static page, no server state; model complexity bounded (~hundreds of meshes) | Architecture review |
 | Delivery speed and collaboration | Feature-oriented components; one data module; docs and E2E tests in repo | Repo structure |
 | Readability and maintainability | Typed props, named design tokens, grouped CSS sections, colocated scene helpers | tsc, lint |
@@ -60,8 +60,10 @@ Security, correctness/data integrity, and reliability are hard gates.
   `<Lightformer>` children (rendered locally, no HDR fetch); all textures are generated on
   `<canvas>` at runtime.
 - Performance and scale strategy: dynamic import splits the ~three.js chunk from the
-  initial document; single directional shadow map (1024); shared geometry where practical;
-  `dpr={[1, 1.75]}`; camera flights use damped interpolation in `useFrame`.
+  initial document; the Orbital stage uses demand rendering with gated idle animation,
+  shadow maps disabled, shared/instanced geometry, `dpr={[1, 1.35]}` and cached layout
+  (details in the Orbital Workshop section below); camera flights use damped interpolation
+  in `useFrame`.
 - Deployment, observability, backup, and rollback: static/Node hosting chosen by owner;
   no telemetry. Rollback is a git revert of the task commit.
 

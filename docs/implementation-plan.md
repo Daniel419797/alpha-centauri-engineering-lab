@@ -19,7 +19,7 @@ Each milestone is a vertical slice with an observable result and its own verific
 | Custom fonts offline | Build failure if remote | woff2 subsets stored in `app/fonts/` and loaded via `next/font/local` | Mitigated |
 | Mobile console overflow | Terminal clipped at 390px | `minmax(0, 1fr)` grid track + `min-width: 0` on `.console-window`; regression assertion added | Resolved |
 | Bundled postcss advisory (Next 15.5.31 pins postcss 8.4.31) | `npm audit` 1 moderate + 1 high (build-time) | npm `overrides` lifts postcss to 8.5.35 (8.x-compatible) instead of forcing Next 16; audit now clean; revisit on Next upgrade | Resolved (ADR-4) |
-| No touch/real-GPU testing | Unknown perf on low-end devices | Procedural geometry, DPR capped at 1.75, shadow map 1024; manual device check recommended | Open |
+| No touch/real-GPU testing | Unknown perf on low-end devices | Procedural geometry, demand rendering with gated idle loops, no shadow maps, DPR capped at 1.35 (Orbital revision); manual device check recommended | Open |
 
 ## Post-MVP / next steps
 

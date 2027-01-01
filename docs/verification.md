@@ -582,3 +582,28 @@ so the owner's `next dev` preview server on default `.next` is untouched.
 | `node test-results/motion-probe.mjs` | Intro states `[running, done]`, yaw 0 -> 360; idle after settle 0 draws/0 clears at 61.0 fps; scroll samples linear 360 -> 720 with mod 0, docked true at y >= 720, reverse 720 -> 360; deep link intro skipped yaw 360 docked; reduced motion skipped yaw 0 and snap 0/360; scroll perf 26.9 fps / median 33.4 ms / p95 66.6 ms / max 150.1 ms / 22,470 draws / 88 clears |
 | `node test-results/orbital-capture.mjs` | 39 captures refreshed; desktop/mobile/subpage overflow 0; no unexpected console errors (only intentional 404 resource on `/atlas/not-a-part`); desktop hero yaw 360.00 / intro done, desktop docked yaw 720.00 / mod 0.00, mobile docked yaw 720.00 / mod 0.00 |
 | Note portal + encoding reruns | Targeted note tests passed after portal fix and mojibake repair; whole-tree scan clean |
+
+## Independent evaluation and release verification (2027-01-02)
+
+Independent EDID evaluation `20270101T230102681Z-orbital-workshop-redesign` returned
+`pass` (`independent: true`, builder `opencode-builder`, evaluator `opencode-evaluator`,
+evaluated_at `2027-01-01T23:10:22Z`). Task `orbital-workshop-redesign` moved to `complete`
+with 0 open repair packets; `Validate` reports `Valid=True TaskCount=5 Errors={}`.
+
+| Check | Required | Result | Evidence |
+|---|---|---|---|
+| `lint` | yes | pass | `.edid/evidence/20270101T230102681Z-orbital-workshop-redesign/lint.log` |
+| `typecheck` | yes | pass | evaluator shell output |
+| `copy-punctuation-audit` | yes | pass | `.edid/evidence/20270101T230102681Z-orbital-workshop-redesign/copy-punctuation-audit.log` |
+| `docs-records-audit` | yes | pass | `.edid/evidence/20270101T230102681Z-orbital-workshop-redesign/docs-records-audit.log` |
+| `font-files` | yes | pass | `app/fonts/fraunces-latin-full-normal.woff2` file check |
+| `font-licenses` | yes | pass | `app/fonts/licenses/Fraunces-OFL.txt` file check |
+| `proposal-record` | yes | pass | `docs/proposals/orbital-workshop.md` file check |
+| `production-build` | yes | pass | `.edid/evidence/20270101T230102681Z-orbital-workshop-redesign/production-build.log` |
+| `pages-static-export` | yes | pass | `.edid/evidence/20270101T230102681Z-orbital-workshop-redesign/pages-static-export.log` |
+| `browser-journeys` | yes | pass | browser adapter `20270101T230434222Z-browser`; `.edid/adapter-evidence/20270101T230434222Z-browser/critical-user-journeys.log` shows 23 passed (5.7m) |
+
+The earlier evaluation `20270101T191827268Z-orbital-workshop-redesign` failed only
+`pages-static-export` with `Invariant: no direct app page entry found for /_not-found`
+while the dev server and `.next` directory were in a disturbed state; repair packet
+`orbital-workshop-redesign-repair-1` was resolved and the isolated rerun passed above.
